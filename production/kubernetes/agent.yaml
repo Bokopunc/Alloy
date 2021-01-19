@@ -176,29 +176,6 @@ data:
                 tls_config:
                     ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
                     insecure_skip_verify: false
-              - bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
-                job_name: default/kubernetes
-                kubernetes_sd_configs:
-                  - role: endpoints
-                metric_relabel_configs:
-                  - action: drop
-                    regex: apiserver_admission_controller_admission_latencies_seconds_.*
-                    source_labels:
-                      - __name__
-                  - action: drop
-                    regex: apiserver_admission_step_admission_latencies_seconds_.*
-                    source_labels:
-                      - __name__
-                relabel_configs:
-                  - action: keep
-                    regex: apiserver
-                    source_labels:
-                      - __meta_kubernetes_service_label_component
-                scheme: https
-                tls_config:
-                    ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
-                    insecure_skip_verify: false
-                    server_name: kubernetes
         global:
             scrape_interval: 15s
         wal_directory: /var/lib/agent/data
