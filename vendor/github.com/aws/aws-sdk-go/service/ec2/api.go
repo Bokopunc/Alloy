@@ -88,6 +88,80 @@ func (c *EC2) AcceptReservedInstancesExchangeQuoteWithContext(ctx aws.Context, i
 	return out, req.Send()
 }
 
+const opAcceptTransitGatewayMulticastDomainAssociations = "AcceptTransitGatewayMulticastDomainAssociations"
+
+// AcceptTransitGatewayMulticastDomainAssociationsRequest generates a "aws/request.Request" representing the
+// client's request for the AcceptTransitGatewayMulticastDomainAssociations operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See AcceptTransitGatewayMulticastDomainAssociations for more information on using the AcceptTransitGatewayMulticastDomainAssociations
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the AcceptTransitGatewayMulticastDomainAssociationsRequest method.
+//    req, resp := client.AcceptTransitGatewayMulticastDomainAssociationsRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewayMulticastDomainAssociations
+func (c *EC2) AcceptTransitGatewayMulticastDomainAssociationsRequest(input *AcceptTransitGatewayMulticastDomainAssociationsInput) (req *request.Request, output *AcceptTransitGatewayMulticastDomainAssociationsOutput) {
+	op := &request.Operation{
+		Name:       opAcceptTransitGatewayMulticastDomainAssociations,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &AcceptTransitGatewayMulticastDomainAssociationsInput{}
+	}
+
+	output = &AcceptTransitGatewayMulticastDomainAssociationsOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// AcceptTransitGatewayMulticastDomainAssociations API operation for Amazon Elastic Compute Cloud.
+//
+// Accepts a request to associate subnets with a transit gateway multicast domain.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation AcceptTransitGatewayMulticastDomainAssociations for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewayMulticastDomainAssociations
+func (c *EC2) AcceptTransitGatewayMulticastDomainAssociations(input *AcceptTransitGatewayMulticastDomainAssociationsInput) (*AcceptTransitGatewayMulticastDomainAssociationsOutput, error) {
+	req, out := c.AcceptTransitGatewayMulticastDomainAssociationsRequest(input)
+	return out, req.Send()
+}
+
+// AcceptTransitGatewayMulticastDomainAssociationsWithContext is the same as AcceptTransitGatewayMulticastDomainAssociations with the addition of
+// the ability to pass a context and additional request options.
+//
+// See AcceptTransitGatewayMulticastDomainAssociations for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) AcceptTransitGatewayMulticastDomainAssociationsWithContext(ctx aws.Context, input *AcceptTransitGatewayMulticastDomainAssociationsInput, opts ...request.Option) (*AcceptTransitGatewayMulticastDomainAssociationsOutput, error) {
+	req, out := c.AcceptTransitGatewayMulticastDomainAssociationsRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opAcceptTransitGatewayPeeringAttachment = "AcceptTransitGatewayPeeringAttachment"
 
 // AcceptTransitGatewayPeeringAttachmentRequest generates a "aws/request.Request" representing the
@@ -2039,7 +2113,7 @@ func (c *EC2) AttachVolumeRequest(input *AttachVolumeInput) (req *request.Reques
 // the instance with the specified device name.
 //
 // Encrypted EBS volumes must be attached to instances that support Amazon EBS
-// encryption. For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// encryption. For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // After you attach an EBS volume, you must make it available. For more information,
@@ -5448,6 +5522,84 @@ func (c *EC2) CreateNetworkAclEntryWithContext(ctx aws.Context, input *CreateNet
 	return out, req.Send()
 }
 
+const opCreateNetworkInsightsPath = "CreateNetworkInsightsPath"
+
+// CreateNetworkInsightsPathRequest generates a "aws/request.Request" representing the
+// client's request for the CreateNetworkInsightsPath operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See CreateNetworkInsightsPath for more information on using the CreateNetworkInsightsPath
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the CreateNetworkInsightsPathRequest method.
+//    req, resp := client.CreateNetworkInsightsPathRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateNetworkInsightsPath
+func (c *EC2) CreateNetworkInsightsPathRequest(input *CreateNetworkInsightsPathInput) (req *request.Request, output *CreateNetworkInsightsPathOutput) {
+	op := &request.Operation{
+		Name:       opCreateNetworkInsightsPath,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &CreateNetworkInsightsPathInput{}
+	}
+
+	output = &CreateNetworkInsightsPathOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// CreateNetworkInsightsPath API operation for Amazon Elastic Compute Cloud.
+//
+// Creates a path to analyze for reachability.
+//
+// Reachability Analyzer enables you to analyze and debug network reachability
+// between two resources in your virtual private cloud (VPC). For more information,
+// see What is Reachability Analyzer (https://docs.aws.amazon.com/vpc/latest/reachability/).
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation CreateNetworkInsightsPath for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateNetworkInsightsPath
+func (c *EC2) CreateNetworkInsightsPath(input *CreateNetworkInsightsPathInput) (*CreateNetworkInsightsPathOutput, error) {
+	req, out := c.CreateNetworkInsightsPathRequest(input)
+	return out, req.Send()
+}
+
+// CreateNetworkInsightsPathWithContext is the same as CreateNetworkInsightsPath with the addition of
+// the ability to pass a context and additional request options.
+//
+// See CreateNetworkInsightsPath for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) CreateNetworkInsightsPathWithContext(ctx aws.Context, input *CreateNetworkInsightsPathInput, opts ...request.Option) (*CreateNetworkInsightsPathOutput, error) {
+	req, out := c.CreateNetworkInsightsPathRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opCreateNetworkInterface = "CreateNetworkInterface"
 
 // CreateNetworkInterfaceRequest generates a "aws/request.Request" representing the
@@ -6108,7 +6260,7 @@ func (c *EC2) CreateSnapshotRequest(input *CreateSnapshotInput) (req *request.Re
 //
 // You can take a snapshot of an attached volume that is in use. However, snapshots
 // only capture data that has been written to your EBS volume at the time the
-// snapshot command is issued; this may exclude any data that has been cached
+// snapshot command is issued; this might exclude any data that has been cached
 // by any applications or the operating system. If you can pause any file systems
 // on the volume long enough to take a snapshot, your snapshot should be complete.
 // However, if you cannot pause all file writes to the volume, you should unmount
@@ -6129,7 +6281,7 @@ func (c *EC2) CreateSnapshotRequest(input *CreateSnapshotInput) (req *request.Re
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // For more information, see Amazon Elastic Block Store (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html)
-// and Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// and Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -6916,6 +7068,166 @@ func (c *EC2) CreateTransitGatewayWithContext(ctx aws.Context, input *CreateTran
 	return out, req.Send()
 }
 
+const opCreateTransitGatewayConnect = "CreateTransitGatewayConnect"
+
+// CreateTransitGatewayConnectRequest generates a "aws/request.Request" representing the
+// client's request for the CreateTransitGatewayConnect operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See CreateTransitGatewayConnect for more information on using the CreateTransitGatewayConnect
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the CreateTransitGatewayConnectRequest method.
+//    req, resp := client.CreateTransitGatewayConnectRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateTransitGatewayConnect
+func (c *EC2) CreateTransitGatewayConnectRequest(input *CreateTransitGatewayConnectInput) (req *request.Request, output *CreateTransitGatewayConnectOutput) {
+	op := &request.Operation{
+		Name:       opCreateTransitGatewayConnect,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &CreateTransitGatewayConnectInput{}
+	}
+
+	output = &CreateTransitGatewayConnectOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// CreateTransitGatewayConnect API operation for Amazon Elastic Compute Cloud.
+//
+// Creates a Connect attachment from a specified transit gateway attachment.
+// A Connect attachment is a GRE-based tunnel attachment that you can use to
+// establish a connection between a transit gateway and an appliance.
+//
+// A Connect attachment uses an existing VPC or AWS Direct Connect attachment
+// as the underlying transport mechanism.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation CreateTransitGatewayConnect for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateTransitGatewayConnect
+func (c *EC2) CreateTransitGatewayConnect(input *CreateTransitGatewayConnectInput) (*CreateTransitGatewayConnectOutput, error) {
+	req, out := c.CreateTransitGatewayConnectRequest(input)
+	return out, req.Send()
+}
+
+// CreateTransitGatewayConnectWithContext is the same as CreateTransitGatewayConnect with the addition of
+// the ability to pass a context and additional request options.
+//
+// See CreateTransitGatewayConnect for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) CreateTransitGatewayConnectWithContext(ctx aws.Context, input *CreateTransitGatewayConnectInput, opts ...request.Option) (*CreateTransitGatewayConnectOutput, error) {
+	req, out := c.CreateTransitGatewayConnectRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+const opCreateTransitGatewayConnectPeer = "CreateTransitGatewayConnectPeer"
+
+// CreateTransitGatewayConnectPeerRequest generates a "aws/request.Request" representing the
+// client's request for the CreateTransitGatewayConnectPeer operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See CreateTransitGatewayConnectPeer for more information on using the CreateTransitGatewayConnectPeer
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the CreateTransitGatewayConnectPeerRequest method.
+//    req, resp := client.CreateTransitGatewayConnectPeerRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateTransitGatewayConnectPeer
+func (c *EC2) CreateTransitGatewayConnectPeerRequest(input *CreateTransitGatewayConnectPeerInput) (req *request.Request, output *CreateTransitGatewayConnectPeerOutput) {
+	op := &request.Operation{
+		Name:       opCreateTransitGatewayConnectPeer,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &CreateTransitGatewayConnectPeerInput{}
+	}
+
+	output = &CreateTransitGatewayConnectPeerOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// CreateTransitGatewayConnectPeer API operation for Amazon Elastic Compute Cloud.
+//
+// Creates a Connect peer for a specified transit gateway Connect attachment
+// between a transit gateway and an appliance.
+//
+// The peer address and transit gateway address must be the same IP address
+// family (IPv4 or IPv6).
+//
+// For more information, see Connect peers (https://docs.aws.amazon.com/vpc/latest/tgw/tgw-connect.html#tgw-connect-peer)
+// in the Transit Gateways Guide.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation CreateTransitGatewayConnectPeer for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateTransitGatewayConnectPeer
+func (c *EC2) CreateTransitGatewayConnectPeer(input *CreateTransitGatewayConnectPeerInput) (*CreateTransitGatewayConnectPeerOutput, error) {
+	req, out := c.CreateTransitGatewayConnectPeerRequest(input)
+	return out, req.Send()
+}
+
+// CreateTransitGatewayConnectPeerWithContext is the same as CreateTransitGatewayConnectPeer with the addition of
+// the ability to pass a context and additional request options.
+//
+// See CreateTransitGatewayConnectPeer for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) CreateTransitGatewayConnectPeerWithContext(ctx aws.Context, input *CreateTransitGatewayConnectPeerInput, opts ...request.Option) (*CreateTransitGatewayConnectPeerOutput, error) {
+	req, out := c.CreateTransitGatewayConnectPeerRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opCreateTransitGatewayMulticastDomain = "CreateTransitGatewayMulticastDomain"
 
 // CreateTransitGatewayMulticastDomainRequest generates a "aws/request.Request" representing the
@@ -7423,8 +7735,7 @@ func (c *EC2) CreateVolumeRequest(input *CreateVolumeInput) (req *request.Reques
 // CreateVolume API operation for Amazon Elastic Compute Cloud.
 //
 // Creates an EBS volume that can be attached to an instance in the same Availability
-// Zone. The volume is created in the regional endpoint that you send the HTTP
-// request to. For more information see Regions and Endpoints (https://docs.aws.amazon.com/general/latest/gr/rande.html).
+// Zone.
 //
 // You can create a new empty volume or restore a volume from an EBS snapshot.
 // Any AWS Marketplace product codes from the snapshot are propagated to the
@@ -7433,7 +7744,7 @@ func (c *EC2) CreateVolumeRequest(input *CreateVolumeInput) (req *request.Reques
 // You can create encrypted volumes. Encrypted volumes must be attached to instances
 // that support Amazon EBS encryption. Volumes that are created from encrypted
 // snapshots are also automatically encrypted. For more information, see Amazon
-// EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // You can tag your volumes during creation. For more information, see Tagging
@@ -9631,6 +9942,154 @@ func (c *EC2) DeleteNetworkAclEntryWithContext(ctx aws.Context, input *DeleteNet
 	return out, req.Send()
 }
 
+const opDeleteNetworkInsightsAnalysis = "DeleteNetworkInsightsAnalysis"
+
+// DeleteNetworkInsightsAnalysisRequest generates a "aws/request.Request" representing the
+// client's request for the DeleteNetworkInsightsAnalysis operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DeleteNetworkInsightsAnalysis for more information on using the DeleteNetworkInsightsAnalysis
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DeleteNetworkInsightsAnalysisRequest method.
+//    req, resp := client.DeleteNetworkInsightsAnalysisRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteNetworkInsightsAnalysis
+func (c *EC2) DeleteNetworkInsightsAnalysisRequest(input *DeleteNetworkInsightsAnalysisInput) (req *request.Request, output *DeleteNetworkInsightsAnalysisOutput) {
+	op := &request.Operation{
+		Name:       opDeleteNetworkInsightsAnalysis,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &DeleteNetworkInsightsAnalysisInput{}
+	}
+
+	output = &DeleteNetworkInsightsAnalysisOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DeleteNetworkInsightsAnalysis API operation for Amazon Elastic Compute Cloud.
+//
+// Deletes the specified network insights analysis.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DeleteNetworkInsightsAnalysis for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteNetworkInsightsAnalysis
+func (c *EC2) DeleteNetworkInsightsAnalysis(input *DeleteNetworkInsightsAnalysisInput) (*DeleteNetworkInsightsAnalysisOutput, error) {
+	req, out := c.DeleteNetworkInsightsAnalysisRequest(input)
+	return out, req.Send()
+}
+
+// DeleteNetworkInsightsAnalysisWithContext is the same as DeleteNetworkInsightsAnalysis with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DeleteNetworkInsightsAnalysis for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DeleteNetworkInsightsAnalysisWithContext(ctx aws.Context, input *DeleteNetworkInsightsAnalysisInput, opts ...request.Option) (*DeleteNetworkInsightsAnalysisOutput, error) {
+	req, out := c.DeleteNetworkInsightsAnalysisRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+const opDeleteNetworkInsightsPath = "DeleteNetworkInsightsPath"
+
+// DeleteNetworkInsightsPathRequest generates a "aws/request.Request" representing the
+// client's request for the DeleteNetworkInsightsPath operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DeleteNetworkInsightsPath for more information on using the DeleteNetworkInsightsPath
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DeleteNetworkInsightsPathRequest method.
+//    req, resp := client.DeleteNetworkInsightsPathRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteNetworkInsightsPath
+func (c *EC2) DeleteNetworkInsightsPathRequest(input *DeleteNetworkInsightsPathInput) (req *request.Request, output *DeleteNetworkInsightsPathOutput) {
+	op := &request.Operation{
+		Name:       opDeleteNetworkInsightsPath,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &DeleteNetworkInsightsPathInput{}
+	}
+
+	output = &DeleteNetworkInsightsPathOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DeleteNetworkInsightsPath API operation for Amazon Elastic Compute Cloud.
+//
+// Deletes the specified path.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DeleteNetworkInsightsPath for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteNetworkInsightsPath
+func (c *EC2) DeleteNetworkInsightsPath(input *DeleteNetworkInsightsPathInput) (*DeleteNetworkInsightsPathOutput, error) {
+	req, out := c.DeleteNetworkInsightsPathRequest(input)
+	return out, req.Send()
+}
+
+// DeleteNetworkInsightsPathWithContext is the same as DeleteNetworkInsightsPath with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DeleteNetworkInsightsPath for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DeleteNetworkInsightsPathWithContext(ctx aws.Context, input *DeleteNetworkInsightsPathInput, opts ...request.Option) (*DeleteNetworkInsightsPathOutput, error) {
+	req, out := c.DeleteNetworkInsightsPathRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opDeleteNetworkInterface = "DeleteNetworkInterface"
 
 // DeleteNetworkInterfaceRequest generates a "aws/request.Request" representing the
@@ -10857,6 +11316,155 @@ func (c *EC2) DeleteTransitGateway(input *DeleteTransitGatewayInput) (*DeleteTra
 // for more information on using Contexts.
 func (c *EC2) DeleteTransitGatewayWithContext(ctx aws.Context, input *DeleteTransitGatewayInput, opts ...request.Option) (*DeleteTransitGatewayOutput, error) {
 	req, out := c.DeleteTransitGatewayRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+const opDeleteTransitGatewayConnect = "DeleteTransitGatewayConnect"
+
+// DeleteTransitGatewayConnectRequest generates a "aws/request.Request" representing the
+// client's request for the DeleteTransitGatewayConnect operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DeleteTransitGatewayConnect for more information on using the DeleteTransitGatewayConnect
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DeleteTransitGatewayConnectRequest method.
+//    req, resp := client.DeleteTransitGatewayConnectRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteTransitGatewayConnect
+func (c *EC2) DeleteTransitGatewayConnectRequest(input *DeleteTransitGatewayConnectInput) (req *request.Request, output *DeleteTransitGatewayConnectOutput) {
+	op := &request.Operation{
+		Name:       opDeleteTransitGatewayConnect,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &DeleteTransitGatewayConnectInput{}
+	}
+
+	output = &DeleteTransitGatewayConnectOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DeleteTransitGatewayConnect API operation for Amazon Elastic Compute Cloud.
+//
+// Deletes the specified Connect attachment. You must first delete any Connect
+// peers for the attachment.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DeleteTransitGatewayConnect for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteTransitGatewayConnect
+func (c *EC2) DeleteTransitGatewayConnect(input *DeleteTransitGatewayConnectInput) (*DeleteTransitGatewayConnectOutput, error) {
+	req, out := c.DeleteTransitGatewayConnectRequest(input)
+	return out, req.Send()
+}
+
+// DeleteTransitGatewayConnectWithContext is the same as DeleteTransitGatewayConnect with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DeleteTransitGatewayConnect for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DeleteTransitGatewayConnectWithContext(ctx aws.Context, input *DeleteTransitGatewayConnectInput, opts ...request.Option) (*DeleteTransitGatewayConnectOutput, error) {
+	req, out := c.DeleteTransitGatewayConnectRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+const opDeleteTransitGatewayConnectPeer = "DeleteTransitGatewayConnectPeer"
+
+// DeleteTransitGatewayConnectPeerRequest generates a "aws/request.Request" representing the
+// client's request for the DeleteTransitGatewayConnectPeer operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DeleteTransitGatewayConnectPeer for more information on using the DeleteTransitGatewayConnectPeer
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DeleteTransitGatewayConnectPeerRequest method.
+//    req, resp := client.DeleteTransitGatewayConnectPeerRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteTransitGatewayConnectPeer
+func (c *EC2) DeleteTransitGatewayConnectPeerRequest(input *DeleteTransitGatewayConnectPeerInput) (req *request.Request, output *DeleteTransitGatewayConnectPeerOutput) {
+	op := &request.Operation{
+		Name:       opDeleteTransitGatewayConnectPeer,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &DeleteTransitGatewayConnectPeerInput{}
+	}
+
+	output = &DeleteTransitGatewayConnectPeerOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DeleteTransitGatewayConnectPeer API operation for Amazon Elastic Compute Cloud.
+//
+// Deletes the specified Connect peer.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DeleteTransitGatewayConnectPeer for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteTransitGatewayConnectPeer
+func (c *EC2) DeleteTransitGatewayConnectPeer(input *DeleteTransitGatewayConnectPeerInput) (*DeleteTransitGatewayConnectPeerOutput, error) {
+	req, out := c.DeleteTransitGatewayConnectPeerRequest(input)
+	return out, req.Send()
+}
+
+// DeleteTransitGatewayConnectPeerWithContext is the same as DeleteTransitGatewayConnectPeer with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DeleteTransitGatewayConnectPeer for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DeleteTransitGatewayConnectPeerWithContext(ctx aws.Context, input *DeleteTransitGatewayConnectPeerInput, opts ...request.Option) (*DeleteTransitGatewayConnectPeerOutput, error) {
+	req, out := c.DeleteTransitGatewayConnectPeerRequest(input)
 	req.SetContext(ctx)
 	req.ApplyOptions(opts...)
 	return out, req.Send()
@@ -19584,6 +20192,270 @@ func (c *EC2) DescribeNetworkAclsPagesWithContext(ctx aws.Context, input *Descri
 	return p.Err()
 }
 
+const opDescribeNetworkInsightsAnalyses = "DescribeNetworkInsightsAnalyses"
+
+// DescribeNetworkInsightsAnalysesRequest generates a "aws/request.Request" representing the
+// client's request for the DescribeNetworkInsightsAnalyses operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DescribeNetworkInsightsAnalyses for more information on using the DescribeNetworkInsightsAnalyses
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DescribeNetworkInsightsAnalysesRequest method.
+//    req, resp := client.DescribeNetworkInsightsAnalysesRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeNetworkInsightsAnalyses
+func (c *EC2) DescribeNetworkInsightsAnalysesRequest(input *DescribeNetworkInsightsAnalysesInput) (req *request.Request, output *DescribeNetworkInsightsAnalysesOutput) {
+	op := &request.Operation{
+		Name:       opDescribeNetworkInsightsAnalyses,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+		Paginator: &request.Paginator{
+			InputTokens:     []string{"NextToken"},
+			OutputTokens:    []string{"NextToken"},
+			LimitToken:      "MaxResults",
+			TruncationToken: "",
+		},
+	}
+
+	if input == nil {
+		input = &DescribeNetworkInsightsAnalysesInput{}
+	}
+
+	output = &DescribeNetworkInsightsAnalysesOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DescribeNetworkInsightsAnalyses API operation for Amazon Elastic Compute Cloud.
+//
+// Describes one or more of your network insights analyses.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DescribeNetworkInsightsAnalyses for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeNetworkInsightsAnalyses
+func (c *EC2) DescribeNetworkInsightsAnalyses(input *DescribeNetworkInsightsAnalysesInput) (*DescribeNetworkInsightsAnalysesOutput, error) {
+	req, out := c.DescribeNetworkInsightsAnalysesRequest(input)
+	return out, req.Send()
+}
+
+// DescribeNetworkInsightsAnalysesWithContext is the same as DescribeNetworkInsightsAnalyses with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DescribeNetworkInsightsAnalyses for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeNetworkInsightsAnalysesWithContext(ctx aws.Context, input *DescribeNetworkInsightsAnalysesInput, opts ...request.Option) (*DescribeNetworkInsightsAnalysesOutput, error) {
+	req, out := c.DescribeNetworkInsightsAnalysesRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+// DescribeNetworkInsightsAnalysesPages iterates over the pages of a DescribeNetworkInsightsAnalyses operation,
+// calling the "fn" function with the response data for each page. To stop
+// iterating, return false from the fn function.
+//
+// See DescribeNetworkInsightsAnalyses method for more information on how to use this operation.
+//
+// Note: This operation can generate multiple requests to a service.
+//
+//    // Example iterating over at most 3 pages of a DescribeNetworkInsightsAnalyses operation.
+//    pageNum := 0
+//    err := client.DescribeNetworkInsightsAnalysesPages(params,
+//        func(page *ec2.DescribeNetworkInsightsAnalysesOutput, lastPage bool) bool {
+//            pageNum++
+//            fmt.Println(page)
+//            return pageNum <= 3
+//        })
+//
+func (c *EC2) DescribeNetworkInsightsAnalysesPages(input *DescribeNetworkInsightsAnalysesInput, fn func(*DescribeNetworkInsightsAnalysesOutput, bool) bool) error {
+	return c.DescribeNetworkInsightsAnalysesPagesWithContext(aws.BackgroundContext(), input, fn)
+}
+
+// DescribeNetworkInsightsAnalysesPagesWithContext same as DescribeNetworkInsightsAnalysesPages except
+// it takes a Context and allows setting request options on the pages.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeNetworkInsightsAnalysesPagesWithContext(ctx aws.Context, input *DescribeNetworkInsightsAnalysesInput, fn func(*DescribeNetworkInsightsAnalysesOutput, bool) bool, opts ...request.Option) error {
+	p := request.Pagination{
+		NewRequest: func() (*request.Request, error) {
+			var inCpy *DescribeNetworkInsightsAnalysesInput
+			if input != nil {
+				tmp := *input
+				inCpy = &tmp
+			}
+			req, _ := c.DescribeNetworkInsightsAnalysesRequest(inCpy)
+			req.SetContext(ctx)
+			req.ApplyOptions(opts...)
+			return req, nil
+		},
+	}
+
+	for p.Next() {
+		if !fn(p.Page().(*DescribeNetworkInsightsAnalysesOutput), !p.HasNextPage()) {
+			break
+		}
+	}
+
+	return p.Err()
+}
+
+const opDescribeNetworkInsightsPaths = "DescribeNetworkInsightsPaths"
+
+// DescribeNetworkInsightsPathsRequest generates a "aws/request.Request" representing the
+// client's request for the DescribeNetworkInsightsPaths operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DescribeNetworkInsightsPaths for more information on using the DescribeNetworkInsightsPaths
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DescribeNetworkInsightsPathsRequest method.
+//    req, resp := client.DescribeNetworkInsightsPathsRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeNetworkInsightsPaths
+func (c *EC2) DescribeNetworkInsightsPathsRequest(input *DescribeNetworkInsightsPathsInput) (req *request.Request, output *DescribeNetworkInsightsPathsOutput) {
+	op := &request.Operation{
+		Name:       opDescribeNetworkInsightsPaths,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+		Paginator: &request.Paginator{
+			InputTokens:     []string{"NextToken"},
+			OutputTokens:    []string{"NextToken"},
+			LimitToken:      "MaxResults",
+			TruncationToken: "",
+		},
+	}
+
+	if input == nil {
+		input = &DescribeNetworkInsightsPathsInput{}
+	}
+
+	output = &DescribeNetworkInsightsPathsOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DescribeNetworkInsightsPaths API operation for Amazon Elastic Compute Cloud.
+//
+// Describes one or more of your paths.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DescribeNetworkInsightsPaths for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeNetworkInsightsPaths
+func (c *EC2) DescribeNetworkInsightsPaths(input *DescribeNetworkInsightsPathsInput) (*DescribeNetworkInsightsPathsOutput, error) {
+	req, out := c.DescribeNetworkInsightsPathsRequest(input)
+	return out, req.Send()
+}
+
+// DescribeNetworkInsightsPathsWithContext is the same as DescribeNetworkInsightsPaths with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DescribeNetworkInsightsPaths for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeNetworkInsightsPathsWithContext(ctx aws.Context, input *DescribeNetworkInsightsPathsInput, opts ...request.Option) (*DescribeNetworkInsightsPathsOutput, error) {
+	req, out := c.DescribeNetworkInsightsPathsRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+// DescribeNetworkInsightsPathsPages iterates over the pages of a DescribeNetworkInsightsPaths operation,
+// calling the "fn" function with the response data for each page. To stop
+// iterating, return false from the fn function.
+//
+// See DescribeNetworkInsightsPaths method for more information on how to use this operation.
+//
+// Note: This operation can generate multiple requests to a service.
+//
+//    // Example iterating over at most 3 pages of a DescribeNetworkInsightsPaths operation.
+//    pageNum := 0
+//    err := client.DescribeNetworkInsightsPathsPages(params,
+//        func(page *ec2.DescribeNetworkInsightsPathsOutput, lastPage bool) bool {
+//            pageNum++
+//            fmt.Println(page)
+//            return pageNum <= 3
+//        })
+//
+func (c *EC2) DescribeNetworkInsightsPathsPages(input *DescribeNetworkInsightsPathsInput, fn func(*DescribeNetworkInsightsPathsOutput, bool) bool) error {
+	return c.DescribeNetworkInsightsPathsPagesWithContext(aws.BackgroundContext(), input, fn)
+}
+
+// DescribeNetworkInsightsPathsPagesWithContext same as DescribeNetworkInsightsPathsPages except
+// it takes a Context and allows setting request options on the pages.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeNetworkInsightsPathsPagesWithContext(ctx aws.Context, input *DescribeNetworkInsightsPathsInput, fn func(*DescribeNetworkInsightsPathsOutput, bool) bool, opts ...request.Option) error {
+	p := request.Pagination{
+		NewRequest: func() (*request.Request, error) {
+			var inCpy *DescribeNetworkInsightsPathsInput
+			if input != nil {
+				tmp := *input
+				inCpy = &tmp
+			}
+			req, _ := c.DescribeNetworkInsightsPathsRequest(inCpy)
+			req.SetContext(ctx)
+			req.ApplyOptions(opts...)
+			return req, nil
+		},
+	}
+
+	for p.Next() {
+		if !fn(p.Page().(*DescribeNetworkInsightsPathsOutput), !p.HasNextPage()) {
+			break
+		}
+	}
+
+	return p.Err()
+}
+
 const opDescribeNetworkInterfaceAttribute = "DescribeNetworkInterfaceAttribute"
 
 // DescribeNetworkInterfaceAttributeRequest generates a "aws/request.Request" representing the
@@ -21620,7 +22492,7 @@ func (c *EC2) DescribeSnapshotAttributeRequest(input *DescribeSnapshotAttributeI
 // Describes the specified attribute of the specified snapshot. You can specify
 // only one attribute at a time.
 //
-// For more information about EBS snapshots, see Amazon EBS Snapshots (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html)
+// For more information about EBS snapshots, see Amazon EBS snapshots (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -21749,7 +22621,7 @@ func (c *EC2) DescribeSnapshotsRequest(input *DescribeSnapshotsInput) (req *requ
 //
 // To get the state of fast snapshot restores for a snapshot, use DescribeFastSnapshotRestores.
 //
-// For more information about EBS snapshots, see Amazon EBS Snapshots (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html)
+// For more information about EBS snapshots, see Amazon EBS snapshots (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -23420,6 +24292,270 @@ func (c *EC2) DescribeTransitGatewayAttachmentsPagesWithContext(ctx aws.Context,
 	return p.Err()
 }
 
+const opDescribeTransitGatewayConnectPeers = "DescribeTransitGatewayConnectPeers"
+
+// DescribeTransitGatewayConnectPeersRequest generates a "aws/request.Request" representing the
+// client's request for the DescribeTransitGatewayConnectPeers operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DescribeTransitGatewayConnectPeers for more information on using the DescribeTransitGatewayConnectPeers
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DescribeTransitGatewayConnectPeersRequest method.
+//    req, resp := client.DescribeTransitGatewayConnectPeersRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeTransitGatewayConnectPeers
+func (c *EC2) DescribeTransitGatewayConnectPeersRequest(input *DescribeTransitGatewayConnectPeersInput) (req *request.Request, output *DescribeTransitGatewayConnectPeersOutput) {
+	op := &request.Operation{
+		Name:       opDescribeTransitGatewayConnectPeers,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+		Paginator: &request.Paginator{
+			InputTokens:     []string{"NextToken"},
+			OutputTokens:    []string{"NextToken"},
+			LimitToken:      "MaxResults",
+			TruncationToken: "",
+		},
+	}
+
+	if input == nil {
+		input = &DescribeTransitGatewayConnectPeersInput{}
+	}
+
+	output = &DescribeTransitGatewayConnectPeersOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DescribeTransitGatewayConnectPeers API operation for Amazon Elastic Compute Cloud.
+//
+// Describes one or more Connect peers.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DescribeTransitGatewayConnectPeers for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeTransitGatewayConnectPeers
+func (c *EC2) DescribeTransitGatewayConnectPeers(input *DescribeTransitGatewayConnectPeersInput) (*DescribeTransitGatewayConnectPeersOutput, error) {
+	req, out := c.DescribeTransitGatewayConnectPeersRequest(input)
+	return out, req.Send()
+}
+
+// DescribeTransitGatewayConnectPeersWithContext is the same as DescribeTransitGatewayConnectPeers with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DescribeTransitGatewayConnectPeers for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeTransitGatewayConnectPeersWithContext(ctx aws.Context, input *DescribeTransitGatewayConnectPeersInput, opts ...request.Option) (*DescribeTransitGatewayConnectPeersOutput, error) {
+	req, out := c.DescribeTransitGatewayConnectPeersRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+// DescribeTransitGatewayConnectPeersPages iterates over the pages of a DescribeTransitGatewayConnectPeers operation,
+// calling the "fn" function with the response data for each page. To stop
+// iterating, return false from the fn function.
+//
+// See DescribeTransitGatewayConnectPeers method for more information on how to use this operation.
+//
+// Note: This operation can generate multiple requests to a service.
+//
+//    // Example iterating over at most 3 pages of a DescribeTransitGatewayConnectPeers operation.
+//    pageNum := 0
+//    err := client.DescribeTransitGatewayConnectPeersPages(params,
+//        func(page *ec2.DescribeTransitGatewayConnectPeersOutput, lastPage bool) bool {
+//            pageNum++
+//            fmt.Println(page)
+//            return pageNum <= 3
+//        })
+//
+func (c *EC2) DescribeTransitGatewayConnectPeersPages(input *DescribeTransitGatewayConnectPeersInput, fn func(*DescribeTransitGatewayConnectPeersOutput, bool) bool) error {
+	return c.DescribeTransitGatewayConnectPeersPagesWithContext(aws.BackgroundContext(), input, fn)
+}
+
+// DescribeTransitGatewayConnectPeersPagesWithContext same as DescribeTransitGatewayConnectPeersPages except
+// it takes a Context and allows setting request options on the pages.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeTransitGatewayConnectPeersPagesWithContext(ctx aws.Context, input *DescribeTransitGatewayConnectPeersInput, fn func(*DescribeTransitGatewayConnectPeersOutput, bool) bool, opts ...request.Option) error {
+	p := request.Pagination{
+		NewRequest: func() (*request.Request, error) {
+			var inCpy *DescribeTransitGatewayConnectPeersInput
+			if input != nil {
+				tmp := *input
+				inCpy = &tmp
+			}
+			req, _ := c.DescribeTransitGatewayConnectPeersRequest(inCpy)
+			req.SetContext(ctx)
+			req.ApplyOptions(opts...)
+			return req, nil
+		},
+	}
+
+	for p.Next() {
+		if !fn(p.Page().(*DescribeTransitGatewayConnectPeersOutput), !p.HasNextPage()) {
+			break
+		}
+	}
+
+	return p.Err()
+}
+
+const opDescribeTransitGatewayConnects = "DescribeTransitGatewayConnects"
+
+// DescribeTransitGatewayConnectsRequest generates a "aws/request.Request" representing the
+// client's request for the DescribeTransitGatewayConnects operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DescribeTransitGatewayConnects for more information on using the DescribeTransitGatewayConnects
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DescribeTransitGatewayConnectsRequest method.
+//    req, resp := client.DescribeTransitGatewayConnectsRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeTransitGatewayConnects
+func (c *EC2) DescribeTransitGatewayConnectsRequest(input *DescribeTransitGatewayConnectsInput) (req *request.Request, output *DescribeTransitGatewayConnectsOutput) {
+	op := &request.Operation{
+		Name:       opDescribeTransitGatewayConnects,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+		Paginator: &request.Paginator{
+			InputTokens:     []string{"NextToken"},
+			OutputTokens:    []string{"NextToken"},
+			LimitToken:      "MaxResults",
+			TruncationToken: "",
+		},
+	}
+
+	if input == nil {
+		input = &DescribeTransitGatewayConnectsInput{}
+	}
+
+	output = &DescribeTransitGatewayConnectsOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DescribeTransitGatewayConnects API operation for Amazon Elastic Compute Cloud.
+//
+// Describes one or more Connect attachments.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DescribeTransitGatewayConnects for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeTransitGatewayConnects
+func (c *EC2) DescribeTransitGatewayConnects(input *DescribeTransitGatewayConnectsInput) (*DescribeTransitGatewayConnectsOutput, error) {
+	req, out := c.DescribeTransitGatewayConnectsRequest(input)
+	return out, req.Send()
+}
+
+// DescribeTransitGatewayConnectsWithContext is the same as DescribeTransitGatewayConnects with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DescribeTransitGatewayConnects for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeTransitGatewayConnectsWithContext(ctx aws.Context, input *DescribeTransitGatewayConnectsInput, opts ...request.Option) (*DescribeTransitGatewayConnectsOutput, error) {
+	req, out := c.DescribeTransitGatewayConnectsRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+// DescribeTransitGatewayConnectsPages iterates over the pages of a DescribeTransitGatewayConnects operation,
+// calling the "fn" function with the response data for each page. To stop
+// iterating, return false from the fn function.
+//
+// See DescribeTransitGatewayConnects method for more information on how to use this operation.
+//
+// Note: This operation can generate multiple requests to a service.
+//
+//    // Example iterating over at most 3 pages of a DescribeTransitGatewayConnects operation.
+//    pageNum := 0
+//    err := client.DescribeTransitGatewayConnectsPages(params,
+//        func(page *ec2.DescribeTransitGatewayConnectsOutput, lastPage bool) bool {
+//            pageNum++
+//            fmt.Println(page)
+//            return pageNum <= 3
+//        })
+//
+func (c *EC2) DescribeTransitGatewayConnectsPages(input *DescribeTransitGatewayConnectsInput, fn func(*DescribeTransitGatewayConnectsOutput, bool) bool) error {
+	return c.DescribeTransitGatewayConnectsPagesWithContext(aws.BackgroundContext(), input, fn)
+}
+
+// DescribeTransitGatewayConnectsPagesWithContext same as DescribeTransitGatewayConnectsPages except
+// it takes a Context and allows setting request options on the pages.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeTransitGatewayConnectsPagesWithContext(ctx aws.Context, input *DescribeTransitGatewayConnectsInput, fn func(*DescribeTransitGatewayConnectsOutput, bool) bool, opts ...request.Option) error {
+	p := request.Pagination{
+		NewRequest: func() (*request.Request, error) {
+			var inCpy *DescribeTransitGatewayConnectsInput
+			if input != nil {
+				tmp := *input
+				inCpy = &tmp
+			}
+			req, _ := c.DescribeTransitGatewayConnectsRequest(inCpy)
+			req.SetContext(ctx)
+			req.ApplyOptions(opts...)
+			return req, nil
+		},
+	}
+
+	for p.Next() {
+		if !fn(p.Page().(*DescribeTransitGatewayConnectsOutput), !p.HasNextPage()) {
+			break
+		}
+	}
+
+	return p.Err()
+}
+
 const opDescribeTransitGatewayMulticastDomains = "DescribeTransitGatewayMulticastDomains"
 
 // DescribeTransitGatewayMulticastDomainsRequest generates a "aws/request.Request" representing the
@@ -24130,7 +25266,7 @@ func (c *EC2) DescribeVolumeAttributeRequest(input *DescribeVolumeAttributeInput
 // Describes the specified attribute of the specified volume. You can specify
 // only one attribute at a time.
 //
-// For more information about EBS volumes, see Amazon EBS Volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html)
+// For more information about EBS volumes, see Amazon EBS volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -24226,19 +25362,19 @@ func (c *EC2) DescribeVolumeStatusRequest(input *DescribeVolumeStatusInput) (req
 // Status: Reflects the current status of the volume. The possible values are
 // ok, impaired , warning, or insufficient-data. If all checks pass, the overall
 // status of the volume is ok. If the check fails, the overall status is impaired.
-// If the status is insufficient-data, then the checks may still be taking place
-// on your volume at the time. We recommend that you retry the request. For
-// more information about volume status, see Monitoring the status of your volumes
-// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-volume-status.html)
+// If the status is insufficient-data, then the checks might still be taking
+// place on your volume at the time. We recommend that you retry the request.
+// For more information about volume status, see Monitoring the status of your
+// volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-volume-status.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
-// Events: Reflect the cause of a volume status and may require you to take
+// Events: Reflect the cause of a volume status and might require you to take
 // action. For example, if your volume returns an impaired status, then the
 // volume event might be potential-data-inconsistency. This means that your
 // volume has been affected by an issue with the underlying host, has all I/O
-// operations disabled, and may have inconsistent data.
+// operations disabled, and might have inconsistent data.
 //
-// Actions: Reflect the actions you may have to take in response to an event.
+// Actions: Reflect the actions you might have to take in response to an event.
 // For example, if the status of the volume is impaired and the volume event
 // shows potential-data-inconsistency, then the action shows enable-volume-io.
 // This means that you may want to enable the I/O operations for the volume
@@ -24387,7 +25523,7 @@ func (c *EC2) DescribeVolumesRequest(input *DescribeVolumesInput) (req *request.
 // with a NextToken value that can be passed to a subsequent DescribeVolumes
 // request to retrieve the remaining results.
 //
-// For more information about EBS volumes, see Amazon EBS Volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html)
+// For more information about EBS volumes, see Amazon EBS volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -26511,7 +27647,7 @@ func (c *EC2) DisableEbsEncryptionByDefaultRequest(input *DisableEbsEncryptionBy
 // Disabling encryption by default does not change the encryption status of
 // your existing volumes.
 //
-// For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -27678,7 +28814,7 @@ func (c *EC2) EnableEbsEncryptionByDefaultRequest(input *EnableEbsEncryptionByDe
 //
 // After you enable encryption by default, the EBS volumes that you create are
 // are always encrypted, either using the default CMK or the CMK that you specified
-// when you created each volume. For more information, see Amazon EBS Encryption
+// when you created each volume. For more information, see Amazon EBS encryption
 // (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
@@ -29155,7 +30291,7 @@ func (c *EC2) GetEbsDefaultKmsKeyIdRequest(input *GetEbsDefaultKmsKeyIdInput) (r
 // for your account in this Region. You can change the default CMK for encryption
 // by default using ModifyEbsDefaultKmsKeyId or ResetEbsDefaultKmsKeyId.
 //
-// For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -29233,7 +30369,7 @@ func (c *EC2) GetEbsEncryptionByDefaultRequest(input *GetEbsEncryptionByDefaultI
 // Describes whether EBS encryption by default is enabled for your account in
 // the current Region.
 //
-// For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -31498,7 +32634,7 @@ func (c *EC2) ModifyEbsDefaultKmsKeyIdRequest(input *ModifyEbsDefaultKmsKeyIdInp
 // If you delete or disable the customer managed CMK that you specified for
 // use with encryption by default, your instances will fail to launch.
 //
-// For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -33642,7 +34778,7 @@ func (c *EC2) ModifyVolumeRequest(input *ModifyVolumeInput) (req *request.Reques
 //
 // You can modify several parameters of an existing EBS volume, including volume
 // size, volume type, and IOPS capacity. If your EBS volume is attached to a
-// current-generation EC2 instance type, you may be able to apply these changes
+// current-generation EC2 instance type, you might be able to apply these changes
 // without stopping the instance or detaching the volume from it. For more information
 // about modifying an EBS volume running Linux, see Modifying the size, IOPS,
 // or type of an EBS volume on Linux (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-expand-volume.html).
@@ -33663,11 +34799,11 @@ func (c *EC2) ModifyVolumeRequest(input *ModifyVolumeInput) (req *request.Reques
 // For information about tracking status changes using either method, see Monitoring
 // volume modifications (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-expand-volume.html#monitoring_mods).
 //
-// With previous-generation instance types, resizing an EBS volume may require
+// With previous-generation instance types, resizing an EBS volume might require
 // detaching and reattaching the volume or stopping and restarting the instance.
-// For more information, see Modifying the size, IOPS, or type of an EBS volume
-// on Linux (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-expand-volume.html)
-// and Modifying the size, IOPS, or type of an EBS volume on Windows (https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ebs-expand-volume.html).
+// For more information, see Amazon EBS Elastic Volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-modify-volume.html)
+// (Linux) or Amazon EBS Elastic Volumes (https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ebs-modify-volume.html)
+// (Windows).
 //
 // If you reach the maximum volume modification rate per volume limit, you will
 // need to wait at least six hours before applying further modifications to
@@ -35639,6 +36775,81 @@ func (c *EC2) RegisterTransitGatewayMulticastGroupSourcesWithContext(ctx aws.Con
 	return out, req.Send()
 }
 
+const opRejectTransitGatewayMulticastDomainAssociations = "RejectTransitGatewayMulticastDomainAssociations"
+
+// RejectTransitGatewayMulticastDomainAssociationsRequest generates a "aws/request.Request" representing the
+// client's request for the RejectTransitGatewayMulticastDomainAssociations operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See RejectTransitGatewayMulticastDomainAssociations for more information on using the RejectTransitGatewayMulticastDomainAssociations
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the RejectTransitGatewayMulticastDomainAssociationsRequest method.
+//    req, resp := client.RejectTransitGatewayMulticastDomainAssociationsRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewayMulticastDomainAssociations
+func (c *EC2) RejectTransitGatewayMulticastDomainAssociationsRequest(input *RejectTransitGatewayMulticastDomainAssociationsInput) (req *request.Request, output *RejectTransitGatewayMulticastDomainAssociationsOutput) {
+	op := &request.Operation{
+		Name:       opRejectTransitGatewayMulticastDomainAssociations,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &RejectTransitGatewayMulticastDomainAssociationsInput{}
+	}
+
+	output = &RejectTransitGatewayMulticastDomainAssociationsOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// RejectTransitGatewayMulticastDomainAssociations API operation for Amazon Elastic Compute Cloud.
+//
+// Rejects a request to associate cross-account subnets with a transit gateway
+// multicast domain.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation RejectTransitGatewayMulticastDomainAssociations for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewayMulticastDomainAssociations
+func (c *EC2) RejectTransitGatewayMulticastDomainAssociations(input *RejectTransitGatewayMulticastDomainAssociationsInput) (*RejectTransitGatewayMulticastDomainAssociationsOutput, error) {
+	req, out := c.RejectTransitGatewayMulticastDomainAssociationsRequest(input)
+	return out, req.Send()
+}
+
+// RejectTransitGatewayMulticastDomainAssociationsWithContext is the same as RejectTransitGatewayMulticastDomainAssociations with the addition of
+// the ability to pass a context and additional request options.
+//
+// See RejectTransitGatewayMulticastDomainAssociations for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) RejectTransitGatewayMulticastDomainAssociationsWithContext(ctx aws.Context, input *RejectTransitGatewayMulticastDomainAssociationsInput, opts ...request.Option) (*RejectTransitGatewayMulticastDomainAssociationsOutput, error) {
+	req, out := c.RejectTransitGatewayMulticastDomainAssociationsRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opRejectTransitGatewayPeeringAttachment = "RejectTransitGatewayPeeringAttachment"
 
 // RejectTransitGatewayPeeringAttachmentRequest generates a "aws/request.Request" representing the
@@ -36897,7 +38108,7 @@ func (c *EC2) ResetEbsDefaultKmsKeyIdRequest(input *ResetEbsDefaultKmsKeyIdInput
 //
 // After resetting the default CMK to the AWS managed CMK, you can continue
 // to encrypt by a customer managed CMK by specifying it when you create the
-// volume. For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+// volume. For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
@@ -38467,6 +39678,81 @@ func (c *EC2) StartInstancesWithContext(ctx aws.Context, input *StartInstancesIn
 	return out, req.Send()
 }
 
+const opStartNetworkInsightsAnalysis = "StartNetworkInsightsAnalysis"
+
+// StartNetworkInsightsAnalysisRequest generates a "aws/request.Request" representing the
+// client's request for the StartNetworkInsightsAnalysis operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See StartNetworkInsightsAnalysis for more information on using the StartNetworkInsightsAnalysis
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the StartNetworkInsightsAnalysisRequest method.
+//    req, resp := client.StartNetworkInsightsAnalysisRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/StartNetworkInsightsAnalysis
+func (c *EC2) StartNetworkInsightsAnalysisRequest(input *StartNetworkInsightsAnalysisInput) (req *request.Request, output *StartNetworkInsightsAnalysisOutput) {
+	op := &request.Operation{
+		Name:       opStartNetworkInsightsAnalysis,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &StartNetworkInsightsAnalysisInput{}
+	}
+
+	output = &StartNetworkInsightsAnalysisOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// StartNetworkInsightsAnalysis API operation for Amazon Elastic Compute Cloud.
+//
+// Starts analyzing the specified path. If the path is reachable, the operation
+// returns the shortest feasible path.
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation StartNetworkInsightsAnalysis for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/StartNetworkInsightsAnalysis
+func (c *EC2) StartNetworkInsightsAnalysis(input *StartNetworkInsightsAnalysisInput) (*StartNetworkInsightsAnalysisOutput, error) {
+	req, out := c.StartNetworkInsightsAnalysisRequest(input)
+	return out, req.Send()
+}
+
+// StartNetworkInsightsAnalysisWithContext is the same as StartNetworkInsightsAnalysis with the addition of
+// the ability to pass a context and additional request options.
+//
+// See StartNetworkInsightsAnalysis for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) StartNetworkInsightsAnalysisWithContext(ctx aws.Context, input *StartNetworkInsightsAnalysisInput, opts ...request.Option) (*StartNetworkInsightsAnalysisOutput, error) {
+	req, out := c.StartNetworkInsightsAnalysisRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opStartVpcEndpointServicePrivateDnsVerification = "StartVpcEndpointServicePrivateDnsVerification"
 
 // StartVpcEndpointServicePrivateDnsVerificationRequest generates a "aws/request.Request" representing the
@@ -39403,6 +40689,82 @@ func (s *AcceptReservedInstancesExchangeQuoteOutput) SetExchangeId(v string) *Ac
 	return s
 }
 
+type AcceptTransitGatewayMulticastDomainAssociationsInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The IDs of the subnets to associate with the transit gateway multicast domain.
+	SubnetIds []*string `locationNameList:"item" type:"list"`
+
+	// The ID of the transit gateway attachment.
+	TransitGatewayAttachmentId *string `type:"string"`
+
+	// The ID of the transit gateway multicast domain.
+	TransitGatewayMulticastDomainId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s AcceptTransitGatewayMulticastDomainAssociationsInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AcceptTransitGatewayMulticastDomainAssociationsInput) GoString() string {
+	return s.String()
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *AcceptTransitGatewayMulticastDomainAssociationsInput) SetDryRun(v bool) *AcceptTransitGatewayMulticastDomainAssociationsInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *AcceptTransitGatewayMulticastDomainAssociationsInput) SetSubnetIds(v []*string) *AcceptTransitGatewayMulticastDomainAssociationsInput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetTransitGatewayAttachmentId sets the TransitGatewayAttachmentId field's value.
+func (s *AcceptTransitGatewayMulticastDomainAssociationsInput) SetTransitGatewayAttachmentId(v string) *AcceptTransitGatewayMulticastDomainAssociationsInput {
+	s.TransitGatewayAttachmentId = &v
+	return s
+}
+
+// SetTransitGatewayMulticastDomainId sets the TransitGatewayMulticastDomainId field's value.
+func (s *AcceptTransitGatewayMulticastDomainAssociationsInput) SetTransitGatewayMulticastDomainId(v string) *AcceptTransitGatewayMulticastDomainAssociationsInput {
+	s.TransitGatewayMulticastDomainId = &v
+	return s
+}
+
+type AcceptTransitGatewayMulticastDomainAssociationsOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Describes the multicast domain associations.
+	Associations *TransitGatewayMulticastDomainAssociations `locationName:"associations" type:"structure"`
+}
+
+// String returns the string representation
+func (s AcceptTransitGatewayMulticastDomainAssociationsOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AcceptTransitGatewayMulticastDomainAssociationsOutput) GoString() string {
+	return s.String()
+}
+
+// SetAssociations sets the Associations field's value.
+func (s *AcceptTransitGatewayMulticastDomainAssociationsOutput) SetAssociations(v *TransitGatewayMulticastDomainAssociations) *AcceptTransitGatewayMulticastDomainAssociationsOutput {
+	s.Associations = v
+	return s
+}
+
 type AcceptTransitGatewayPeeringAttachmentInput struct {
 	_ struct{} `type:"structure"`
 
@@ -40116,6 +41478,9 @@ type AllocateAddressInput struct {
 	// EC2 select an address from the address pool. To specify a specific address
 	// from the address pool, use the Address parameter instead.
 	PublicIpv4Pool *string `type:"string"`
+
+	// The tags to assign to the Elastic IP address.
+	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 }
 
 // String returns the string representation
@@ -40161,6 +41526,12 @@ func (s *AllocateAddressInput) SetNetworkBorderGroup(v string) *AllocateAddressI
 // SetPublicIpv4Pool sets the PublicIpv4Pool field's value.
 func (s *AllocateAddressInput) SetPublicIpv4Pool(v string) *AllocateAddressInput {
 	s.PublicIpv4Pool = &v
+	return s
+}
+
+// SetTagSpecifications sets the TagSpecifications field's value.
+func (s *AllocateAddressInput) SetTagSpecifications(v []*TagSpecification) *AllocateAddressInput {
+	s.TagSpecifications = v
 	return s
 }
 
@@ -40439,6 +41810,472 @@ func (s *AllowedPrincipal) SetPrincipal(v string) *AllowedPrincipal {
 // SetPrincipalType sets the PrincipalType field's value.
 func (s *AllowedPrincipal) SetPrincipalType(v string) *AllowedPrincipal {
 	s.PrincipalType = &v
+	return s
+}
+
+// Describes an potential intermediate component of a feasible path.
+type AlternatePathHint struct {
+	_ struct{} `type:"structure"`
+
+	// The Amazon Resource Name (ARN) of the component.
+	ComponentArn *string `locationName:"componentArn" type:"string"`
+
+	// The ID of the component.
+	ComponentId *string `locationName:"componentId" type:"string"`
+}
+
+// String returns the string representation
+func (s AlternatePathHint) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AlternatePathHint) GoString() string {
+	return s.String()
+}
+
+// SetComponentArn sets the ComponentArn field's value.
+func (s *AlternatePathHint) SetComponentArn(v string) *AlternatePathHint {
+	s.ComponentArn = &v
+	return s
+}
+
+// SetComponentId sets the ComponentId field's value.
+func (s *AlternatePathHint) SetComponentId(v string) *AlternatePathHint {
+	s.ComponentId = &v
+	return s
+}
+
+// Describes a network access control (ACL) rule.
+type AnalysisAclRule struct {
+	_ struct{} `type:"structure"`
+
+	// The IPv4 address range, in CIDR notation.
+	Cidr *string `locationName:"cidr" type:"string"`
+
+	// Indicates whether the rule is an outbound rule.
+	Egress *bool `locationName:"egress" type:"boolean"`
+
+	// The range of ports.
+	PortRange *PortRange `locationName:"portRange" type:"structure"`
+
+	// The protocol.
+	Protocol *string `locationName:"protocol" type:"string"`
+
+	// Indicates whether to allow or deny traffic that matches the rule.
+	RuleAction *string `locationName:"ruleAction" type:"string"`
+
+	// The rule number.
+	RuleNumber *int64 `locationName:"ruleNumber" type:"integer"`
+}
+
+// String returns the string representation
+func (s AnalysisAclRule) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisAclRule) GoString() string {
+	return s.String()
+}
+
+// SetCidr sets the Cidr field's value.
+func (s *AnalysisAclRule) SetCidr(v string) *AnalysisAclRule {
+	s.Cidr = &v
+	return s
+}
+
+// SetEgress sets the Egress field's value.
+func (s *AnalysisAclRule) SetEgress(v bool) *AnalysisAclRule {
+	s.Egress = &v
+	return s
+}
+
+// SetPortRange sets the PortRange field's value.
+func (s *AnalysisAclRule) SetPortRange(v *PortRange) *AnalysisAclRule {
+	s.PortRange = v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *AnalysisAclRule) SetProtocol(v string) *AnalysisAclRule {
+	s.Protocol = &v
+	return s
+}
+
+// SetRuleAction sets the RuleAction field's value.
+func (s *AnalysisAclRule) SetRuleAction(v string) *AnalysisAclRule {
+	s.RuleAction = &v
+	return s
+}
+
+// SetRuleNumber sets the RuleNumber field's value.
+func (s *AnalysisAclRule) SetRuleNumber(v int64) *AnalysisAclRule {
+	s.RuleNumber = &v
+	return s
+}
+
+// Describes a path component.
+type AnalysisComponent struct {
+	_ struct{} `type:"structure"`
+
+	// The Amazon Resource Name (ARN) of the component.
+	Arn *string `locationName:"arn" type:"string"`
+
+	// The ID of the component.
+	Id *string `locationName:"id" type:"string"`
+}
+
+// String returns the string representation
+func (s AnalysisComponent) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisComponent) GoString() string {
+	return s.String()
+}
+
+// SetArn sets the Arn field's value.
+func (s *AnalysisComponent) SetArn(v string) *AnalysisComponent {
+	s.Arn = &v
+	return s
+}
+
+// SetId sets the Id field's value.
+func (s *AnalysisComponent) SetId(v string) *AnalysisComponent {
+	s.Id = &v
+	return s
+}
+
+// Describes a load balancer listener.
+type AnalysisLoadBalancerListener struct {
+	_ struct{} `type:"structure"`
+
+	// [Classic Load Balancers] The back-end port for the listener.
+	InstancePort *int64 `locationName:"instancePort" min:"1" type:"integer"`
+
+	// The port on which the load balancer is listening.
+	LoadBalancerPort *int64 `locationName:"loadBalancerPort" min:"1" type:"integer"`
+}
+
+// String returns the string representation
+func (s AnalysisLoadBalancerListener) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisLoadBalancerListener) GoString() string {
+	return s.String()
+}
+
+// SetInstancePort sets the InstancePort field's value.
+func (s *AnalysisLoadBalancerListener) SetInstancePort(v int64) *AnalysisLoadBalancerListener {
+	s.InstancePort = &v
+	return s
+}
+
+// SetLoadBalancerPort sets the LoadBalancerPort field's value.
+func (s *AnalysisLoadBalancerListener) SetLoadBalancerPort(v int64) *AnalysisLoadBalancerListener {
+	s.LoadBalancerPort = &v
+	return s
+}
+
+// Describes a load balancer target.
+type AnalysisLoadBalancerTarget struct {
+	_ struct{} `type:"structure"`
+
+	// The IP address.
+	Address *string `locationName:"address" type:"string"`
+
+	// The Availability Zone.
+	AvailabilityZone *string `locationName:"availabilityZone" type:"string"`
+
+	// Information about the instance.
+	Instance *AnalysisComponent `locationName:"instance" type:"structure"`
+
+	// The port on which the target is listening.
+	Port *int64 `locationName:"port" min:"1" type:"integer"`
+}
+
+// String returns the string representation
+func (s AnalysisLoadBalancerTarget) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisLoadBalancerTarget) GoString() string {
+	return s.String()
+}
+
+// SetAddress sets the Address field's value.
+func (s *AnalysisLoadBalancerTarget) SetAddress(v string) *AnalysisLoadBalancerTarget {
+	s.Address = &v
+	return s
+}
+
+// SetAvailabilityZone sets the AvailabilityZone field's value.
+func (s *AnalysisLoadBalancerTarget) SetAvailabilityZone(v string) *AnalysisLoadBalancerTarget {
+	s.AvailabilityZone = &v
+	return s
+}
+
+// SetInstance sets the Instance field's value.
+func (s *AnalysisLoadBalancerTarget) SetInstance(v *AnalysisComponent) *AnalysisLoadBalancerTarget {
+	s.Instance = v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *AnalysisLoadBalancerTarget) SetPort(v int64) *AnalysisLoadBalancerTarget {
+	s.Port = &v
+	return s
+}
+
+// Describes a header. Reflects any changes made by a component as traffic passes
+// through. The fields of an inbound header are null except for the first component
+// of a path.
+type AnalysisPacketHeader struct {
+	_ struct{} `type:"structure"`
+
+	// The destination addresses.
+	DestinationAddresses []*string `locationName:"destinationAddressSet" locationNameList:"item" type:"list"`
+
+	// The destination port ranges.
+	DestinationPortRanges []*PortRange `locationName:"destinationPortRangeSet" locationNameList:"item" type:"list"`
+
+	// The protocol.
+	Protocol *string `locationName:"protocol" type:"string"`
+
+	// The source addresses.
+	SourceAddresses []*string `locationName:"sourceAddressSet" locationNameList:"item" type:"list"`
+
+	// The source port ranges.
+	SourcePortRanges []*PortRange `locationName:"sourcePortRangeSet" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s AnalysisPacketHeader) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisPacketHeader) GoString() string {
+	return s.String()
+}
+
+// SetDestinationAddresses sets the DestinationAddresses field's value.
+func (s *AnalysisPacketHeader) SetDestinationAddresses(v []*string) *AnalysisPacketHeader {
+	s.DestinationAddresses = v
+	return s
+}
+
+// SetDestinationPortRanges sets the DestinationPortRanges field's value.
+func (s *AnalysisPacketHeader) SetDestinationPortRanges(v []*PortRange) *AnalysisPacketHeader {
+	s.DestinationPortRanges = v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *AnalysisPacketHeader) SetProtocol(v string) *AnalysisPacketHeader {
+	s.Protocol = &v
+	return s
+}
+
+// SetSourceAddresses sets the SourceAddresses field's value.
+func (s *AnalysisPacketHeader) SetSourceAddresses(v []*string) *AnalysisPacketHeader {
+	s.SourceAddresses = v
+	return s
+}
+
+// SetSourcePortRanges sets the SourcePortRanges field's value.
+func (s *AnalysisPacketHeader) SetSourcePortRanges(v []*PortRange) *AnalysisPacketHeader {
+	s.SourcePortRanges = v
+	return s
+}
+
+// Describes a route table route.
+type AnalysisRouteTableRoute struct {
+	_ struct{} `type:"structure"`
+
+	// The destination IPv4 address, in CIDR notation.
+	DestinationCidr *string `locationName:"destinationCidr" type:"string"`
+
+	// The prefix of the AWS service.
+	DestinationPrefixListId *string `locationName:"destinationPrefixListId" type:"string"`
+
+	// The ID of an egress-only internet gateway.
+	EgressOnlyInternetGatewayId *string `locationName:"egressOnlyInternetGatewayId" type:"string"`
+
+	// The ID of the gateway, such as an internet gateway or virtual private gateway.
+	GatewayId *string `locationName:"gatewayId" type:"string"`
+
+	// The ID of the instance, such as a NAT instance.
+	InstanceId *string `locationName:"instanceId" type:"string"`
+
+	// The ID of a NAT gateway.
+	NatGatewayId *string `locationName:"natGatewayId" type:"string"`
+
+	// The ID of a network interface.
+	NetworkInterfaceId *string `locationName:"networkInterfaceId" type:"string"`
+
+	// Describes how the route was created. The following are possible values:
+	//
+	//    * CreateRouteTable - The route was automatically created when the route
+	//    table was created.
+	//
+	//    * CreateRoute - The route was manually added to the route table.
+	//
+	//    * EnableVgwRoutePropagation - The route was propagated by route propagation.
+	Origin *string `locationName:"origin" type:"string"`
+
+	// The ID of a transit gateway.
+	TransitGatewayId *string `locationName:"transitGatewayId" type:"string"`
+
+	// The ID of a VPC peering connection.
+	VpcPeeringConnectionId *string `locationName:"vpcPeeringConnectionId" type:"string"`
+}
+
+// String returns the string representation
+func (s AnalysisRouteTableRoute) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisRouteTableRoute) GoString() string {
+	return s.String()
+}
+
+// SetDestinationCidr sets the DestinationCidr field's value.
+func (s *AnalysisRouteTableRoute) SetDestinationCidr(v string) *AnalysisRouteTableRoute {
+	s.DestinationCidr = &v
+	return s
+}
+
+// SetDestinationPrefixListId sets the DestinationPrefixListId field's value.
+func (s *AnalysisRouteTableRoute) SetDestinationPrefixListId(v string) *AnalysisRouteTableRoute {
+	s.DestinationPrefixListId = &v
+	return s
+}
+
+// SetEgressOnlyInternetGatewayId sets the EgressOnlyInternetGatewayId field's value.
+func (s *AnalysisRouteTableRoute) SetEgressOnlyInternetGatewayId(v string) *AnalysisRouteTableRoute {
+	s.EgressOnlyInternetGatewayId = &v
+	return s
+}
+
+// SetGatewayId sets the GatewayId field's value.
+func (s *AnalysisRouteTableRoute) SetGatewayId(v string) *AnalysisRouteTableRoute {
+	s.GatewayId = &v
+	return s
+}
+
+// SetInstanceId sets the InstanceId field's value.
+func (s *AnalysisRouteTableRoute) SetInstanceId(v string) *AnalysisRouteTableRoute {
+	s.InstanceId = &v
+	return s
+}
+
+// SetNatGatewayId sets the NatGatewayId field's value.
+func (s *AnalysisRouteTableRoute) SetNatGatewayId(v string) *AnalysisRouteTableRoute {
+	s.NatGatewayId = &v
+	return s
+}
+
+// SetNetworkInterfaceId sets the NetworkInterfaceId field's value.
+func (s *AnalysisRouteTableRoute) SetNetworkInterfaceId(v string) *AnalysisRouteTableRoute {
+	s.NetworkInterfaceId = &v
+	return s
+}
+
+// SetOrigin sets the Origin field's value.
+func (s *AnalysisRouteTableRoute) SetOrigin(v string) *AnalysisRouteTableRoute {
+	s.Origin = &v
+	return s
+}
+
+// SetTransitGatewayId sets the TransitGatewayId field's value.
+func (s *AnalysisRouteTableRoute) SetTransitGatewayId(v string) *AnalysisRouteTableRoute {
+	s.TransitGatewayId = &v
+	return s
+}
+
+// SetVpcPeeringConnectionId sets the VpcPeeringConnectionId field's value.
+func (s *AnalysisRouteTableRoute) SetVpcPeeringConnectionId(v string) *AnalysisRouteTableRoute {
+	s.VpcPeeringConnectionId = &v
+	return s
+}
+
+// Describes a security group rule.
+type AnalysisSecurityGroupRule struct {
+	_ struct{} `type:"structure"`
+
+	// The IPv4 address range, in CIDR notation.
+	Cidr *string `locationName:"cidr" type:"string"`
+
+	// The direction. The following are possible values:
+	//
+	//    * egress
+	//
+	//    * ingress
+	Direction *string `locationName:"direction" type:"string"`
+
+	// The port range.
+	PortRange *PortRange `locationName:"portRange" type:"structure"`
+
+	// The prefix list ID.
+	PrefixListId *string `locationName:"prefixListId" type:"string"`
+
+	// The protocol name.
+	Protocol *string `locationName:"protocol" type:"string"`
+
+	// The security group ID.
+	SecurityGroupId *string `locationName:"securityGroupId" type:"string"`
+}
+
+// String returns the string representation
+func (s AnalysisSecurityGroupRule) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AnalysisSecurityGroupRule) GoString() string {
+	return s.String()
+}
+
+// SetCidr sets the Cidr field's value.
+func (s *AnalysisSecurityGroupRule) SetCidr(v string) *AnalysisSecurityGroupRule {
+	s.Cidr = &v
+	return s
+}
+
+// SetDirection sets the Direction field's value.
+func (s *AnalysisSecurityGroupRule) SetDirection(v string) *AnalysisSecurityGroupRule {
+	s.Direction = &v
+	return s
+}
+
+// SetPortRange sets the PortRange field's value.
+func (s *AnalysisSecurityGroupRule) SetPortRange(v *PortRange) *AnalysisSecurityGroupRule {
+	s.PortRange = v
+	return s
+}
+
+// SetPrefixListId sets the PrefixListId field's value.
+func (s *AnalysisSecurityGroupRule) SetPrefixListId(v string) *AnalysisSecurityGroupRule {
+	s.PrefixListId = &v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *AnalysisSecurityGroupRule) SetProtocol(v string) *AnalysisSecurityGroupRule {
+	s.Protocol = &v
+	return s
+}
+
+// SetSecurityGroupId sets the SecurityGroupId field's value.
+func (s *AnalysisSecurityGroupRule) SetSecurityGroupId(v string) *AnalysisSecurityGroupRule {
+	s.SecurityGroupId = &v
 	return s
 }
 
@@ -46645,7 +48482,7 @@ type CopySnapshotInput struct {
 	// not enabled, enable encryption using this parameter. Otherwise, omit this
 	// parameter. Encrypted snapshots are encrypted, even if you omit this parameter
 	// and encryption by default is not enabled. You cannot set this parameter to
-	// false. For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+	// false. For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
 	// in the Amazon Elastic Compute Cloud User Guide.
 	Encrypted *bool `locationName:"encrypted" type:"boolean"`
 
@@ -46671,14 +48508,14 @@ type CopySnapshotInput struct {
 
 	// When you copy an encrypted source snapshot using the Amazon EC2 Query API,
 	// you must supply a pre-signed URL. This parameter is optional for unencrypted
-	// snapshots. For more information, see Query Requests (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html).
+	// snapshots. For more information, see Query requests (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html).
 	//
 	// The PresignedUrl should use the snapshot source endpoint, the CopySnapshot
 	// action, and include the SourceRegion, SourceSnapshotId, and DestinationRegion
 	// parameters. The PresignedUrl must be signed using AWS Signature Version 4.
 	// Because EBS snapshots are stored in Amazon S3, the signing algorithm for
-	// this parameter uses the same logic that is described in Authenticating Requests
-	// by Using Query Parameters (AWS Signature Version 4) (https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html)
+	// this parameter uses the same logic that is described in Authenticating Requests:
+	// Using Query Parameters (AWS Signature Version 4) (https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html)
 	// in the Amazon Simple Storage Service API Reference. An invalid or improperly
 	// signed PresignedUrl will cause the copy operation to fail asynchronously,
 	// and the snapshot will move to an error state.
@@ -48805,10 +50642,25 @@ type CreateImageInput struct {
 	Name *string `locationName:"name" type:"string" required:"true"`
 
 	// By default, Amazon EC2 attempts to shut down and reboot the instance before
-	// creating the image. If the 'No Reboot' option is set, Amazon EC2 doesn't
-	// shut down the instance before creating the image. When this option is used,
-	// file system integrity on the created image can't be guaranteed.
+	// creating the image. If the No Reboot option is set, Amazon EC2 doesn't shut
+	// down the instance before creating the image. When this option is used, file
+	// system integrity on the created image can't be guaranteed.
 	NoReboot *bool `locationName:"noReboot" type:"boolean"`
+
+	// The tags to apply to the AMI and snapshots on creation. You can tag the AMI,
+	// the snapshots, or both.
+	//
+	//    * To tag the AMI, the value for ResourceType must be image.
+	//
+	//    * To tag the snapshots that are created of the root volume and of other
+	//    EBS volumes that are attached to the instance, the value for ResourceType
+	//    must be snapshot. The same tag is applied to all of the snapshots that
+	//    are created.
+	//
+	// If you specify other values for ResourceType, the request fails.
+	//
+	// To tag an AMI or snapshot after it has been created, see CreateTags (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
+	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 }
 
 // String returns the string representation
@@ -48870,6 +50722,12 @@ func (s *CreateImageInput) SetName(v string) *CreateImageInput {
 // SetNoReboot sets the NoReboot field's value.
 func (s *CreateImageInput) SetNoReboot(v bool) *CreateImageInput {
 	s.NoReboot = &v
+	return s
+}
+
+// SetTagSpecifications sets the TagSpecifications field's value.
+func (s *CreateImageInput) SetTagSpecifications(v []*TagSpecification) *CreateImageInput {
+	s.TagSpecifications = v
 	return s
 }
 
@@ -50178,6 +52036,156 @@ func (s CreateNetworkAclOutput) GoString() string {
 // SetNetworkAcl sets the NetworkAcl field's value.
 func (s *CreateNetworkAclOutput) SetNetworkAcl(v *NetworkAcl) *CreateNetworkAclOutput {
 	s.NetworkAcl = v
+	return s
+}
+
+type CreateNetworkInsightsPathInput struct {
+	_ struct{} `type:"structure"`
+
+	// Unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	ClientToken *string `type:"string" idempotencyToken:"true"`
+
+	// The AWS resource that is the destination of the path.
+	//
+	// Destination is a required field
+	Destination *string `type:"string" required:"true"`
+
+	// The IP address of the AWS resource that is the destination of the path.
+	DestinationIp *string `type:"string"`
+
+	// The destination port.
+	DestinationPort *int64 `min:"1" type:"integer"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The protocol.
+	//
+	// Protocol is a required field
+	Protocol *string `type:"string" required:"true" enum:"Protocol"`
+
+	// The AWS resource that is the source of the path.
+	//
+	// Source is a required field
+	Source *string `type:"string" required:"true"`
+
+	// The IP address of the AWS resource that is the source of the path.
+	SourceIp *string `type:"string"`
+
+	// The tags to add to the path.
+	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s CreateNetworkInsightsPathInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateNetworkInsightsPathInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *CreateNetworkInsightsPathInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "CreateNetworkInsightsPathInput"}
+	if s.Destination == nil {
+		invalidParams.Add(request.NewErrParamRequired("Destination"))
+	}
+	if s.DestinationPort != nil && *s.DestinationPort < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("DestinationPort", 1))
+	}
+	if s.Protocol == nil {
+		invalidParams.Add(request.NewErrParamRequired("Protocol"))
+	}
+	if s.Source == nil {
+		invalidParams.Add(request.NewErrParamRequired("Source"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetClientToken sets the ClientToken field's value.
+func (s *CreateNetworkInsightsPathInput) SetClientToken(v string) *CreateNetworkInsightsPathInput {
+	s.ClientToken = &v
+	return s
+}
+
+// SetDestination sets the Destination field's value.
+func (s *CreateNetworkInsightsPathInput) SetDestination(v string) *CreateNetworkInsightsPathInput {
+	s.Destination = &v
+	return s
+}
+
+// SetDestinationIp sets the DestinationIp field's value.
+func (s *CreateNetworkInsightsPathInput) SetDestinationIp(v string) *CreateNetworkInsightsPathInput {
+	s.DestinationIp = &v
+	return s
+}
+
+// SetDestinationPort sets the DestinationPort field's value.
+func (s *CreateNetworkInsightsPathInput) SetDestinationPort(v int64) *CreateNetworkInsightsPathInput {
+	s.DestinationPort = &v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *CreateNetworkInsightsPathInput) SetDryRun(v bool) *CreateNetworkInsightsPathInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *CreateNetworkInsightsPathInput) SetProtocol(v string) *CreateNetworkInsightsPathInput {
+	s.Protocol = &v
+	return s
+}
+
+// SetSource sets the Source field's value.
+func (s *CreateNetworkInsightsPathInput) SetSource(v string) *CreateNetworkInsightsPathInput {
+	s.Source = &v
+	return s
+}
+
+// SetSourceIp sets the SourceIp field's value.
+func (s *CreateNetworkInsightsPathInput) SetSourceIp(v string) *CreateNetworkInsightsPathInput {
+	s.SourceIp = &v
+	return s
+}
+
+// SetTagSpecifications sets the TagSpecifications field's value.
+func (s *CreateNetworkInsightsPathInput) SetTagSpecifications(v []*TagSpecification) *CreateNetworkInsightsPathInput {
+	s.TagSpecifications = v
+	return s
+}
+
+type CreateNetworkInsightsPathOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the path.
+	NetworkInsightsPath *NetworkInsightsPath `locationName:"networkInsightsPath" type:"structure"`
+}
+
+// String returns the string representation
+func (s CreateNetworkInsightsPathOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateNetworkInsightsPathOutput) GoString() string {
+	return s.String()
+}
+
+// SetNetworkInsightsPath sets the NetworkInsightsPath field's value.
+func (s *CreateNetworkInsightsPathOutput) SetNetworkInsightsPath(v *NetworkInsightsPath) *CreateNetworkInsightsPathOutput {
+	s.NetworkInsightsPath = v
 	return s
 }
 
@@ -52136,6 +54144,283 @@ func (s *CreateTrafficMirrorTargetOutput) SetTrafficMirrorTarget(v *TrafficMirro
 	return s
 }
 
+type CreateTransitGatewayConnectInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The Connect attachment options.
+	//
+	// Options is a required field
+	Options *CreateTransitGatewayConnectRequestOptions `type:"structure" required:"true"`
+
+	// The tags to apply to the Connect attachment.
+	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
+
+	// The ID of the transit gateway attachment. You can specify a VPC attachment
+	// or a AWS Direct Connect attachment.
+	//
+	// TransportTransitGatewayAttachmentId is a required field
+	TransportTransitGatewayAttachmentId *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s CreateTransitGatewayConnectInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateTransitGatewayConnectInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *CreateTransitGatewayConnectInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "CreateTransitGatewayConnectInput"}
+	if s.Options == nil {
+		invalidParams.Add(request.NewErrParamRequired("Options"))
+	}
+	if s.TransportTransitGatewayAttachmentId == nil {
+		invalidParams.Add(request.NewErrParamRequired("TransportTransitGatewayAttachmentId"))
+	}
+	if s.Options != nil {
+		if err := s.Options.Validate(); err != nil {
+			invalidParams.AddNested("Options", err.(request.ErrInvalidParams))
+		}
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *CreateTransitGatewayConnectInput) SetDryRun(v bool) *CreateTransitGatewayConnectInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetOptions sets the Options field's value.
+func (s *CreateTransitGatewayConnectInput) SetOptions(v *CreateTransitGatewayConnectRequestOptions) *CreateTransitGatewayConnectInput {
+	s.Options = v
+	return s
+}
+
+// SetTagSpecifications sets the TagSpecifications field's value.
+func (s *CreateTransitGatewayConnectInput) SetTagSpecifications(v []*TagSpecification) *CreateTransitGatewayConnectInput {
+	s.TagSpecifications = v
+	return s
+}
+
+// SetTransportTransitGatewayAttachmentId sets the TransportTransitGatewayAttachmentId field's value.
+func (s *CreateTransitGatewayConnectInput) SetTransportTransitGatewayAttachmentId(v string) *CreateTransitGatewayConnectInput {
+	s.TransportTransitGatewayAttachmentId = &v
+	return s
+}
+
+type CreateTransitGatewayConnectOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the Connect attachment.
+	TransitGatewayConnect *TransitGatewayConnect `locationName:"transitGatewayConnect" type:"structure"`
+}
+
+// String returns the string representation
+func (s CreateTransitGatewayConnectOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateTransitGatewayConnectOutput) GoString() string {
+	return s.String()
+}
+
+// SetTransitGatewayConnect sets the TransitGatewayConnect field's value.
+func (s *CreateTransitGatewayConnectOutput) SetTransitGatewayConnect(v *TransitGatewayConnect) *CreateTransitGatewayConnectOutput {
+	s.TransitGatewayConnect = v
+	return s
+}
+
+type CreateTransitGatewayConnectPeerInput struct {
+	_ struct{} `type:"structure"`
+
+	// The BGP options for the Connect peer.
+	BgpOptions *TransitGatewayConnectRequestBgpOptions `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The range of inside IP addresses that are used for BGP peering. You must
+	// specify a size /29 IPv4 CIDR block from the 169.254.0.0/16 range. The first
+	// address from the range must be configured on the appliance as the BGP IP
+	// address. You can also optionally specify a size /125 IPv6 CIDR block from
+	// the fd00::/8 range.
+	//
+	// InsideCidrBlocks is a required field
+	InsideCidrBlocks []*string `locationNameList:"item" type:"list" required:"true"`
+
+	// The peer IP address (GRE outer IP address) on the appliance side of the Connect
+	// peer.
+	//
+	// PeerAddress is a required field
+	PeerAddress *string `type:"string" required:"true"`
+
+	// The tags to apply to the Connect peer.
+	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
+
+	// The peer IP address (GRE outer IP address) on the transit gateway side of
+	// the Connect peer, which must be specified from a transit gateway CIDR block.
+	// If not specified, Amazon automatically assigns the first available IP address
+	// from the transit gateway CIDR block.
+	TransitGatewayAddress *string `type:"string"`
+
+	// The ID of the Connect attachment.
+	//
+	// TransitGatewayAttachmentId is a required field
+	TransitGatewayAttachmentId *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s CreateTransitGatewayConnectPeerInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateTransitGatewayConnectPeerInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *CreateTransitGatewayConnectPeerInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "CreateTransitGatewayConnectPeerInput"}
+	if s.InsideCidrBlocks == nil {
+		invalidParams.Add(request.NewErrParamRequired("InsideCidrBlocks"))
+	}
+	if s.PeerAddress == nil {
+		invalidParams.Add(request.NewErrParamRequired("PeerAddress"))
+	}
+	if s.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(request.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetBgpOptions sets the BgpOptions field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetBgpOptions(v *TransitGatewayConnectRequestBgpOptions) *CreateTransitGatewayConnectPeerInput {
+	s.BgpOptions = v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetDryRun(v bool) *CreateTransitGatewayConnectPeerInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetInsideCidrBlocks sets the InsideCidrBlocks field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetInsideCidrBlocks(v []*string) *CreateTransitGatewayConnectPeerInput {
+	s.InsideCidrBlocks = v
+	return s
+}
+
+// SetPeerAddress sets the PeerAddress field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetPeerAddress(v string) *CreateTransitGatewayConnectPeerInput {
+	s.PeerAddress = &v
+	return s
+}
+
+// SetTagSpecifications sets the TagSpecifications field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetTagSpecifications(v []*TagSpecification) *CreateTransitGatewayConnectPeerInput {
+	s.TagSpecifications = v
+	return s
+}
+
+// SetTransitGatewayAddress sets the TransitGatewayAddress field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetTransitGatewayAddress(v string) *CreateTransitGatewayConnectPeerInput {
+	s.TransitGatewayAddress = &v
+	return s
+}
+
+// SetTransitGatewayAttachmentId sets the TransitGatewayAttachmentId field's value.
+func (s *CreateTransitGatewayConnectPeerInput) SetTransitGatewayAttachmentId(v string) *CreateTransitGatewayConnectPeerInput {
+	s.TransitGatewayAttachmentId = &v
+	return s
+}
+
+type CreateTransitGatewayConnectPeerOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the Connect peer.
+	TransitGatewayConnectPeer *TransitGatewayConnectPeer `locationName:"transitGatewayConnectPeer" type:"structure"`
+}
+
+// String returns the string representation
+func (s CreateTransitGatewayConnectPeerOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateTransitGatewayConnectPeerOutput) GoString() string {
+	return s.String()
+}
+
+// SetTransitGatewayConnectPeer sets the TransitGatewayConnectPeer field's value.
+func (s *CreateTransitGatewayConnectPeerOutput) SetTransitGatewayConnectPeer(v *TransitGatewayConnectPeer) *CreateTransitGatewayConnectPeerOutput {
+	s.TransitGatewayConnectPeer = v
+	return s
+}
+
+// The options for a Connect attachment.
+type CreateTransitGatewayConnectRequestOptions struct {
+	_ struct{} `type:"structure"`
+
+	// The tunnel protocol.
+	//
+	// Protocol is a required field
+	Protocol *string `type:"string" required:"true" enum:"ProtocolValue"`
+}
+
+// String returns the string representation
+func (s CreateTransitGatewayConnectRequestOptions) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateTransitGatewayConnectRequestOptions) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *CreateTransitGatewayConnectRequestOptions) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "CreateTransitGatewayConnectRequestOptions"}
+	if s.Protocol == nil {
+		invalidParams.Add(request.NewErrParamRequired("Protocol"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *CreateTransitGatewayConnectRequestOptions) SetProtocol(v string) *CreateTransitGatewayConnectRequestOptions {
+	s.Protocol = &v
+	return s
+}
+
 type CreateTransitGatewayInput struct {
 	_ struct{} `type:"structure"`
 
@@ -52198,6 +54483,9 @@ type CreateTransitGatewayMulticastDomainInput struct {
 	// it is UnauthorizedOperation.
 	DryRun *bool `type:"boolean"`
 
+	// The options for the transit gateway multicast domain.
+	Options *CreateTransitGatewayMulticastDomainRequestOptions `type:"structure"`
+
 	// The tags for the transit gateway multicast domain.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 
@@ -52236,6 +54524,12 @@ func (s *CreateTransitGatewayMulticastDomainInput) SetDryRun(v bool) *CreateTran
 	return s
 }
 
+// SetOptions sets the Options field's value.
+func (s *CreateTransitGatewayMulticastDomainInput) SetOptions(v *CreateTransitGatewayMulticastDomainRequestOptions) *CreateTransitGatewayMulticastDomainInput {
+	s.Options = v
+	return s
+}
+
 // SetTagSpecifications sets the TagSpecifications field's value.
 func (s *CreateTransitGatewayMulticastDomainInput) SetTagSpecifications(v []*TagSpecification) *CreateTransitGatewayMulticastDomainInput {
 	s.TagSpecifications = v
@@ -52268,6 +54562,51 @@ func (s CreateTransitGatewayMulticastDomainOutput) GoString() string {
 // SetTransitGatewayMulticastDomain sets the TransitGatewayMulticastDomain field's value.
 func (s *CreateTransitGatewayMulticastDomainOutput) SetTransitGatewayMulticastDomain(v *TransitGatewayMulticastDomain) *CreateTransitGatewayMulticastDomainOutput {
 	s.TransitGatewayMulticastDomain = v
+	return s
+}
+
+// The options for the transit gateway multicast domain.
+type CreateTransitGatewayMulticastDomainRequestOptions struct {
+	_ struct{} `type:"structure"`
+
+	// Indicates whether to automatically accept cross-account subnet associations
+	// that are associated with the transit gateway multicast domain.
+	AutoAcceptSharedAssociations *string `type:"string" enum:"AutoAcceptSharedAssociationsValue"`
+
+	// Specify whether to enable Internet Group Management Protocol (IGMP) version
+	// 2 for the transit gateway multicast domain.
+	Igmpv2Support *string `type:"string" enum:"Igmpv2SupportValue"`
+
+	// Specify whether to enable support for statically configuring multicast group
+	// sources for a domain.
+	StaticSourcesSupport *string `type:"string" enum:"StaticSourcesSupportValue"`
+}
+
+// String returns the string representation
+func (s CreateTransitGatewayMulticastDomainRequestOptions) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CreateTransitGatewayMulticastDomainRequestOptions) GoString() string {
+	return s.String()
+}
+
+// SetAutoAcceptSharedAssociations sets the AutoAcceptSharedAssociations field's value.
+func (s *CreateTransitGatewayMulticastDomainRequestOptions) SetAutoAcceptSharedAssociations(v string) *CreateTransitGatewayMulticastDomainRequestOptions {
+	s.AutoAcceptSharedAssociations = &v
+	return s
+}
+
+// SetIgmpv2Support sets the Igmpv2Support field's value.
+func (s *CreateTransitGatewayMulticastDomainRequestOptions) SetIgmpv2Support(v string) *CreateTransitGatewayMulticastDomainRequestOptions {
+	s.Igmpv2Support = &v
+	return s
+}
+
+// SetStaticSourcesSupport sets the StaticSourcesSupport field's value.
+func (s *CreateTransitGatewayMulticastDomainRequestOptions) SetStaticSourcesSupport(v string) *CreateTransitGatewayMulticastDomainRequestOptions {
+	s.StaticSourcesSupport = &v
 	return s
 }
 
@@ -52845,7 +55184,7 @@ type CreateTransitGatewayVpcAttachmentRequestOptions struct {
 	// Enable or disable DNS support. The default is enable.
 	DnsSupport *string `type:"string" enum:"DnsSupportValue"`
 
-	// Enable or disable IPv6 support.
+	// Enable or disable IPv6 support. The default is disable.
 	Ipv6Support *string `type:"string" enum:"Ipv6SupportValue"`
 }
 
@@ -52891,7 +55230,7 @@ type CreateVolumeInput struct {
 	// it is UnauthorizedOperation.
 	DryRun *bool `locationName:"dryRun" type:"boolean"`
 
-	// Specifies whether the volume should be encrypted. The effect of setting the
+	// Indicates whether the volume should be encrypted. The effect of setting the
 	// encryption state to true depends on the volume origin (new or from a snapshot),
 	// starting encryption state, ownership, and whether encryption by default is
 	// enabled. For more information, see Encryption by default (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default)
@@ -52901,15 +55240,26 @@ type CreateVolumeInput struct {
 	// EBS encryption. For more information, see Supported instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#EBSEncryption_supported_instances).
 	Encrypted *bool `locationName:"encrypted" type:"boolean"`
 
-	// The number of I/O operations per second (IOPS) to provision for an io1 or
-	// io2 volume, with a maximum ratio of 50 IOPS/GiB for io1, and 500 IOPS/GiB
-	// for io2. Range is 100 to 64,000 IOPS for volumes in most Regions. Maximum
-	// IOPS of 64,000 is guaranteed only on Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
-	// Other instance families guarantee performance up to 32,000 IOPS. For more
-	// information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes,
+	// this represents the number of IOPS that are provisioned for the volume. For
+	// gp2 volumes, this represents the baseline performance of the volume and the
+	// rate at which the volume accumulates I/O credits for bursting.
 	//
-	// This parameter is valid only for Provisioned IOPS SSD (io1 and io2) volumes.
+	// The following are the supported values for each volume type:
+	//
+	//    * gp3: 3,000-16,000 IOPS
+	//
+	//    * io1: 100-64,000 IOPS
+	//
+	//    * io2: 100-64,000 IOPS
+	//
+	// For io1 and io2 volumes, we guarantee 64,000 IOPS only for Instances built
+	// on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
+	// Other instance families guarantee performance up to 32,000 IOPS.
+	//
+	// This parameter is required for io1 and io2 volumes. The default for gp3 volumes
+	// is 3,000 IOPS. This parameter is not supported for gp2, st1, sc1, or standard
+	// volumes.
 	Iops *int64 `type:"integer"`
 
 	// The identifier of the AWS Key Management Service (AWS KMS) customer master
@@ -52932,10 +55282,11 @@ type CreateVolumeInput struct {
 	// fails.
 	KmsKeyId *string `type:"string"`
 
-	// Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach,
-	// you can attach the volume to up to 16 Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances)
-	// in the same Availability Zone. For more information, see Amazon EBS Multi-Attach
-	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volumes-multi.html)
+	// Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach,
+	// you can attach the volume to up to 16 Instances built on the Nitro System
+	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances)
+	// in the same Availability Zone. This parameter is supported with io1 and io2
+	// volumes only. For more information, see Amazon EBS Multi-Attach (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volumes-multi.html)
 	// in the Amazon Elastic Compute Cloud User Guide.
 	MultiAttachEnabled *bool `type:"boolean"`
 
@@ -52943,14 +55294,19 @@ type CreateVolumeInput struct {
 	OutpostArn *string `type:"string"`
 
 	// The size of the volume, in GiBs. You must specify either a snapshot ID or
-	// a volume size.
+	// a volume size. If you specify a snapshot, the default is the snapshot size.
+	// You can specify a volume size that is equal to or larger than the snapshot
+	// size.
 	//
-	// Constraints: 1-16,384 for gp2, 4-16,384 for io1 and io2, 500-16,384 for st1,
-	// 500-16,384 for sc1, and 1-1,024 for standard. If you specify a snapshot,
-	// the volume size must be equal to or larger than the snapshot size.
+	// The following are the supported volumes sizes for each volume type:
 	//
-	// Default: If you're creating the volume from a snapshot and don't specify
-	// a volume size, the default is the snapshot size.
+	//    * gp2 and gp3: 1-16,384
+	//
+	//    * io1 and io2: 4-16,384
+	//
+	//    * st1 and sc1: 125-16,384
+	//
+	//    * standard: 1-1,024
 	Size *int64 `type:"integer"`
 
 	// The snapshot from which to create the volume. You must specify either a snapshot
@@ -52960,9 +55316,27 @@ type CreateVolumeInput struct {
 	// The tags to apply to the volume during creation.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 
-	// The volume type. This can be gp2 for General Purpose SSD, io1 or io2 for
-	// Provisioned IOPS SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD,
-	// or standard for Magnetic volumes.
+	// The throughput to provision for a volume, with a maximum of 1,000 MiB/s.
+	//
+	// This parameter is valid only for gp3 volumes.
+	//
+	// Valid Range: Minimum value of 125. Maximum value of 1000.
+	Throughput *int64 `type:"integer"`
+
+	// The volume type. This parameter can be one of the following values:
+	//
+	//    * General Purpose SSD: gp2 | gp3
+	//
+	//    * Provisioned IOPS SSD: io1 | io2
+	//
+	//    * Throughput Optimized HDD: st1
+	//
+	//    * Cold HDD: sc1
+	//
+	//    * Magnetic: standard
+	//
+	// For more information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
 	//
 	// Default: gp2
 	VolumeType *string `type:"string" enum:"VolumeType"`
@@ -53048,6 +55422,12 @@ func (s *CreateVolumeInput) SetSnapshotId(v string) *CreateVolumeInput {
 // SetTagSpecifications sets the TagSpecifications field's value.
 func (s *CreateVolumeInput) SetTagSpecifications(v []*TagSpecification) *CreateVolumeInput {
 	s.TagSpecifications = v
+	return s
+}
+
+// SetThroughput sets the Throughput field's value.
+func (s *CreateVolumeInput) SetThroughput(v int64) *CreateVolumeInput {
+	s.Throughput = &v
 	return s
 }
 
@@ -55927,6 +58307,152 @@ func (s DeleteNetworkAclOutput) GoString() string {
 	return s.String()
 }
 
+type DeleteNetworkInsightsAnalysisInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The ID of the network insights analysis.
+	//
+	// NetworkInsightsAnalysisId is a required field
+	NetworkInsightsAnalysisId *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s DeleteNetworkInsightsAnalysisInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteNetworkInsightsAnalysisInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DeleteNetworkInsightsAnalysisInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DeleteNetworkInsightsAnalysisInput"}
+	if s.NetworkInsightsAnalysisId == nil {
+		invalidParams.Add(request.NewErrParamRequired("NetworkInsightsAnalysisId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DeleteNetworkInsightsAnalysisInput) SetDryRun(v bool) *DeleteNetworkInsightsAnalysisInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetNetworkInsightsAnalysisId sets the NetworkInsightsAnalysisId field's value.
+func (s *DeleteNetworkInsightsAnalysisInput) SetNetworkInsightsAnalysisId(v string) *DeleteNetworkInsightsAnalysisInput {
+	s.NetworkInsightsAnalysisId = &v
+	return s
+}
+
+type DeleteNetworkInsightsAnalysisOutput struct {
+	_ struct{} `type:"structure"`
+
+	// The ID of the network insights analysis.
+	NetworkInsightsAnalysisId *string `locationName:"networkInsightsAnalysisId" type:"string"`
+}
+
+// String returns the string representation
+func (s DeleteNetworkInsightsAnalysisOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteNetworkInsightsAnalysisOutput) GoString() string {
+	return s.String()
+}
+
+// SetNetworkInsightsAnalysisId sets the NetworkInsightsAnalysisId field's value.
+func (s *DeleteNetworkInsightsAnalysisOutput) SetNetworkInsightsAnalysisId(v string) *DeleteNetworkInsightsAnalysisOutput {
+	s.NetworkInsightsAnalysisId = &v
+	return s
+}
+
+type DeleteNetworkInsightsPathInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The ID of the path.
+	//
+	// NetworkInsightsPathId is a required field
+	NetworkInsightsPathId *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s DeleteNetworkInsightsPathInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteNetworkInsightsPathInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DeleteNetworkInsightsPathInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DeleteNetworkInsightsPathInput"}
+	if s.NetworkInsightsPathId == nil {
+		invalidParams.Add(request.NewErrParamRequired("NetworkInsightsPathId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DeleteNetworkInsightsPathInput) SetDryRun(v bool) *DeleteNetworkInsightsPathInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetNetworkInsightsPathId sets the NetworkInsightsPathId field's value.
+func (s *DeleteNetworkInsightsPathInput) SetNetworkInsightsPathId(v string) *DeleteNetworkInsightsPathInput {
+	s.NetworkInsightsPathId = &v
+	return s
+}
+
+type DeleteNetworkInsightsPathOutput struct {
+	_ struct{} `type:"structure"`
+
+	// The ID of the path.
+	NetworkInsightsPathId *string `locationName:"networkInsightsPathId" type:"string"`
+}
+
+// String returns the string representation
+func (s DeleteNetworkInsightsPathOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteNetworkInsightsPathOutput) GoString() string {
+	return s.String()
+}
+
+// SetNetworkInsightsPathId sets the NetworkInsightsPathId field's value.
+func (s *DeleteNetworkInsightsPathOutput) SetNetworkInsightsPathId(v string) *DeleteNetworkInsightsPathOutput {
+	s.NetworkInsightsPathId = &v
+	return s
+}
+
 // Contains the parameters for DeleteNetworkInterface.
 type DeleteNetworkInterfaceInput struct {
 	_ struct{} `type:"structure"`
@@ -57017,6 +59543,152 @@ func (s DeleteTrafficMirrorTargetOutput) GoString() string {
 // SetTrafficMirrorTargetId sets the TrafficMirrorTargetId field's value.
 func (s *DeleteTrafficMirrorTargetOutput) SetTrafficMirrorTargetId(v string) *DeleteTrafficMirrorTargetOutput {
 	s.TrafficMirrorTargetId = &v
+	return s
+}
+
+type DeleteTransitGatewayConnectInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The ID of the Connect attachment.
+	//
+	// TransitGatewayAttachmentId is a required field
+	TransitGatewayAttachmentId *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s DeleteTransitGatewayConnectInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteTransitGatewayConnectInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DeleteTransitGatewayConnectInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DeleteTransitGatewayConnectInput"}
+	if s.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(request.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DeleteTransitGatewayConnectInput) SetDryRun(v bool) *DeleteTransitGatewayConnectInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetTransitGatewayAttachmentId sets the TransitGatewayAttachmentId field's value.
+func (s *DeleteTransitGatewayConnectInput) SetTransitGatewayAttachmentId(v string) *DeleteTransitGatewayConnectInput {
+	s.TransitGatewayAttachmentId = &v
+	return s
+}
+
+type DeleteTransitGatewayConnectOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the deleted Connect attachment.
+	TransitGatewayConnect *TransitGatewayConnect `locationName:"transitGatewayConnect" type:"structure"`
+}
+
+// String returns the string representation
+func (s DeleteTransitGatewayConnectOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteTransitGatewayConnectOutput) GoString() string {
+	return s.String()
+}
+
+// SetTransitGatewayConnect sets the TransitGatewayConnect field's value.
+func (s *DeleteTransitGatewayConnectOutput) SetTransitGatewayConnect(v *TransitGatewayConnect) *DeleteTransitGatewayConnectOutput {
+	s.TransitGatewayConnect = v
+	return s
+}
+
+type DeleteTransitGatewayConnectPeerInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The ID of the Connect peer.
+	//
+	// TransitGatewayConnectPeerId is a required field
+	TransitGatewayConnectPeerId *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s DeleteTransitGatewayConnectPeerInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteTransitGatewayConnectPeerInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DeleteTransitGatewayConnectPeerInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DeleteTransitGatewayConnectPeerInput"}
+	if s.TransitGatewayConnectPeerId == nil {
+		invalidParams.Add(request.NewErrParamRequired("TransitGatewayConnectPeerId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DeleteTransitGatewayConnectPeerInput) SetDryRun(v bool) *DeleteTransitGatewayConnectPeerInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetTransitGatewayConnectPeerId sets the TransitGatewayConnectPeerId field's value.
+func (s *DeleteTransitGatewayConnectPeerInput) SetTransitGatewayConnectPeerId(v string) *DeleteTransitGatewayConnectPeerInput {
+	s.TransitGatewayConnectPeerId = &v
+	return s
+}
+
+type DeleteTransitGatewayConnectPeerOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the deleted Connect peer.
+	TransitGatewayConnectPeer *TransitGatewayConnectPeer `locationName:"transitGatewayConnectPeer" type:"structure"`
+}
+
+// String returns the string representation
+func (s DeleteTransitGatewayConnectPeerOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DeleteTransitGatewayConnectPeerOutput) GoString() string {
+	return s.String()
+}
+
+// SetTransitGatewayConnectPeer sets the TransitGatewayConnectPeer field's value.
+func (s *DeleteTransitGatewayConnectPeerOutput) SetTransitGatewayConnectPeer(v *TransitGatewayConnectPeer) *DeleteTransitGatewayConnectPeerOutput {
+	s.TransitGatewayConnectPeer = v
 	return s
 }
 
@@ -66240,6 +68912,267 @@ func (s *DescribeNetworkAclsOutput) SetNextToken(v string) *DescribeNetworkAclsO
 	return s
 }
 
+type DescribeNetworkInsightsAnalysesInput struct {
+	_ struct{} `type:"structure"`
+
+	// The time when the network insights analyses ended.
+	AnalysisEndTime *time.Time `type:"timestamp"`
+
+	// The time when the network insights analyses started.
+	AnalysisStartTime *time.Time `type:"timestamp"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The filters. The following are possible values:
+	//
+	//    * PathFound - A Boolean value that indicates whether a feasible path is
+	//    found.
+	//
+	//    * Status - The status of the analysis (running | succeeded | failed).
+	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
+
+	// The maximum number of results to return with a single call. To retrieve the
+	// remaining results, make another call with the returned nextToken value.
+	MaxResults *int64 `min:"1" type:"integer"`
+
+	// The ID of the network insights analyses. You must specify either analysis
+	// IDs or a path ID.
+	NetworkInsightsAnalysisIds []*string `locationName:"NetworkInsightsAnalysisId" locationNameList:"item" type:"list"`
+
+	// The ID of the path. You must specify either a path ID or analysis IDs.
+	NetworkInsightsPathId *string `type:"string"`
+
+	// The token for the next page of results.
+	NextToken *string `type:"string"`
+}
+
+// String returns the string representation
+func (s DescribeNetworkInsightsAnalysesInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeNetworkInsightsAnalysesInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DescribeNetworkInsightsAnalysesInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DescribeNetworkInsightsAnalysesInput"}
+	if s.MaxResults != nil && *s.MaxResults < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("MaxResults", 1))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetAnalysisEndTime sets the AnalysisEndTime field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetAnalysisEndTime(v time.Time) *DescribeNetworkInsightsAnalysesInput {
+	s.AnalysisEndTime = &v
+	return s
+}
+
+// SetAnalysisStartTime sets the AnalysisStartTime field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetAnalysisStartTime(v time.Time) *DescribeNetworkInsightsAnalysesInput {
+	s.AnalysisStartTime = &v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetDryRun(v bool) *DescribeNetworkInsightsAnalysesInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetFilters sets the Filters field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetFilters(v []*Filter) *DescribeNetworkInsightsAnalysesInput {
+	s.Filters = v
+	return s
+}
+
+// SetMaxResults sets the MaxResults field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetMaxResults(v int64) *DescribeNetworkInsightsAnalysesInput {
+	s.MaxResults = &v
+	return s
+}
+
+// SetNetworkInsightsAnalysisIds sets the NetworkInsightsAnalysisIds field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetNetworkInsightsAnalysisIds(v []*string) *DescribeNetworkInsightsAnalysesInput {
+	s.NetworkInsightsAnalysisIds = v
+	return s
+}
+
+// SetNetworkInsightsPathId sets the NetworkInsightsPathId field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetNetworkInsightsPathId(v string) *DescribeNetworkInsightsAnalysesInput {
+	s.NetworkInsightsPathId = &v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeNetworkInsightsAnalysesInput) SetNextToken(v string) *DescribeNetworkInsightsAnalysesInput {
+	s.NextToken = &v
+	return s
+}
+
+type DescribeNetworkInsightsAnalysesOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the network insights analyses.
+	NetworkInsightsAnalyses []*NetworkInsightsAnalysis `locationName:"networkInsightsAnalysisSet" locationNameList:"item" type:"list"`
+
+	// The token to use to retrieve the next page of results. This value is null
+	// when there are no more results to return.
+	NextToken *string `locationName:"nextToken" type:"string"`
+}
+
+// String returns the string representation
+func (s DescribeNetworkInsightsAnalysesOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeNetworkInsightsAnalysesOutput) GoString() string {
+	return s.String()
+}
+
+// SetNetworkInsightsAnalyses sets the NetworkInsightsAnalyses field's value.
+func (s *DescribeNetworkInsightsAnalysesOutput) SetNetworkInsightsAnalyses(v []*NetworkInsightsAnalysis) *DescribeNetworkInsightsAnalysesOutput {
+	s.NetworkInsightsAnalyses = v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeNetworkInsightsAnalysesOutput) SetNextToken(v string) *DescribeNetworkInsightsAnalysesOutput {
+	s.NextToken = &v
+	return s
+}
+
+type DescribeNetworkInsightsPathsInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The filters. The following are possible values:
+	//
+	//    * Destination - The ID of the resource.
+	//
+	//    * DestinationPort - The destination port.
+	//
+	//    * Name - The path name.
+	//
+	//    * Protocol - The protocol.
+	//
+	//    * Source - The ID of the resource.
+	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
+
+	// The maximum number of results to return with a single call. To retrieve the
+	// remaining results, make another call with the returned nextToken value.
+	MaxResults *int64 `min:"1" type:"integer"`
+
+	// The IDs of the paths.
+	NetworkInsightsPathIds []*string `locationName:"NetworkInsightsPathId" locationNameList:"item" type:"list"`
+
+	// The token for the next page of results.
+	NextToken *string `type:"string"`
+}
+
+// String returns the string representation
+func (s DescribeNetworkInsightsPathsInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeNetworkInsightsPathsInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DescribeNetworkInsightsPathsInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DescribeNetworkInsightsPathsInput"}
+	if s.MaxResults != nil && *s.MaxResults < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("MaxResults", 1))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DescribeNetworkInsightsPathsInput) SetDryRun(v bool) *DescribeNetworkInsightsPathsInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetFilters sets the Filters field's value.
+func (s *DescribeNetworkInsightsPathsInput) SetFilters(v []*Filter) *DescribeNetworkInsightsPathsInput {
+	s.Filters = v
+	return s
+}
+
+// SetMaxResults sets the MaxResults field's value.
+func (s *DescribeNetworkInsightsPathsInput) SetMaxResults(v int64) *DescribeNetworkInsightsPathsInput {
+	s.MaxResults = &v
+	return s
+}
+
+// SetNetworkInsightsPathIds sets the NetworkInsightsPathIds field's value.
+func (s *DescribeNetworkInsightsPathsInput) SetNetworkInsightsPathIds(v []*string) *DescribeNetworkInsightsPathsInput {
+	s.NetworkInsightsPathIds = v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeNetworkInsightsPathsInput) SetNextToken(v string) *DescribeNetworkInsightsPathsInput {
+	s.NextToken = &v
+	return s
+}
+
+type DescribeNetworkInsightsPathsOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the paths.
+	NetworkInsightsPaths []*NetworkInsightsPath `locationName:"networkInsightsPathSet" locationNameList:"item" type:"list"`
+
+	// The token to use to retrieve the next page of results. This value is null
+	// when there are no more results to return.
+	NextToken *string `locationName:"nextToken" type:"string"`
+}
+
+// String returns the string representation
+func (s DescribeNetworkInsightsPathsOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeNetworkInsightsPathsOutput) GoString() string {
+	return s.String()
+}
+
+// SetNetworkInsightsPaths sets the NetworkInsightsPaths field's value.
+func (s *DescribeNetworkInsightsPathsOutput) SetNetworkInsightsPaths(v []*NetworkInsightsPath) *DescribeNetworkInsightsPathsOutput {
+	s.NetworkInsightsPaths = v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeNetworkInsightsPathsOutput) SetNextToken(v string) *DescribeNetworkInsightsPathsOutput {
+	s.NextToken = &v
+	return s
+}
+
 // Contains the parameters for DescribeNetworkInterfaceAttribute.
 type DescribeNetworkInterfaceAttributeInput struct {
 	_ struct{} `type:"structure"`
@@ -68636,7 +71569,7 @@ type DescribeSnapshotsInput struct {
 	// results in a single page along with a NextToken response element. The remaining
 	// results of the initial request can be seen by sending another DescribeSnapshots
 	// request with the returned NextToken value. This value can be between 5 and
-	// 1000; if MaxResults is given a value larger than 1000, only 1000 results
+	// 1,000; if MaxResults is given a value larger than 1,000, only 1,000 results
 	// are returned. If this parameter is not used, then DescribeSnapshots returns
 	// all results. You cannot specify this parameter and the snapshot IDs parameter
 	// in the same request.
@@ -70283,7 +73216,7 @@ type DescribeTransitGatewayAttachmentsInput struct {
 	//    * resource-owner-id - The ID of the AWS account that owns the resource.
 	//
 	//    * resource-type - The resource type. Valid values are vpc | vpn | direct-connect-gateway
-	//    | peering.
+	//    | peering | connect.
 	//
 	//    * state - The state of the attachment. Valid values are available | deleted
 	//    | deleting | failed | failing | initiatingRequest | modifying | pendingAcceptance
@@ -70391,6 +73324,244 @@ func (s *DescribeTransitGatewayAttachmentsOutput) SetNextToken(v string) *Descri
 // SetTransitGatewayAttachments sets the TransitGatewayAttachments field's value.
 func (s *DescribeTransitGatewayAttachmentsOutput) SetTransitGatewayAttachments(v []*TransitGatewayAttachment) *DescribeTransitGatewayAttachmentsOutput {
 	s.TransitGatewayAttachments = v
+	return s
+}
+
+type DescribeTransitGatewayConnectPeersInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// One or more filters. The possible values are:
+	//
+	//    * state - The state of the Connect peer (pending | available | deleting
+	//    | deleted).
+	//
+	//    * transit-gateway-attachment-id - The ID of the attachment.
+	//
+	//    * transit-gateway-connect-peer-id - The ID of the Connect peer.
+	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
+
+	// The maximum number of results to return with a single call. To retrieve the
+	// remaining results, make another call with the returned nextToken value.
+	MaxResults *int64 `min:"5" type:"integer"`
+
+	// The token for the next page of results.
+	NextToken *string `type:"string"`
+
+	// The IDs of the Connect peers.
+	TransitGatewayConnectPeerIds []*string `locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s DescribeTransitGatewayConnectPeersInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeTransitGatewayConnectPeersInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DescribeTransitGatewayConnectPeersInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DescribeTransitGatewayConnectPeersInput"}
+	if s.MaxResults != nil && *s.MaxResults < 5 {
+		invalidParams.Add(request.NewErrParamMinValue("MaxResults", 5))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DescribeTransitGatewayConnectPeersInput) SetDryRun(v bool) *DescribeTransitGatewayConnectPeersInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetFilters sets the Filters field's value.
+func (s *DescribeTransitGatewayConnectPeersInput) SetFilters(v []*Filter) *DescribeTransitGatewayConnectPeersInput {
+	s.Filters = v
+	return s
+}
+
+// SetMaxResults sets the MaxResults field's value.
+func (s *DescribeTransitGatewayConnectPeersInput) SetMaxResults(v int64) *DescribeTransitGatewayConnectPeersInput {
+	s.MaxResults = &v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeTransitGatewayConnectPeersInput) SetNextToken(v string) *DescribeTransitGatewayConnectPeersInput {
+	s.NextToken = &v
+	return s
+}
+
+// SetTransitGatewayConnectPeerIds sets the TransitGatewayConnectPeerIds field's value.
+func (s *DescribeTransitGatewayConnectPeersInput) SetTransitGatewayConnectPeerIds(v []*string) *DescribeTransitGatewayConnectPeersInput {
+	s.TransitGatewayConnectPeerIds = v
+	return s
+}
+
+type DescribeTransitGatewayConnectPeersOutput struct {
+	_ struct{} `type:"structure"`
+
+	// The token to use to retrieve the next page of results. This value is null
+	// when there are no more results to return.
+	NextToken *string `locationName:"nextToken" type:"string"`
+
+	// Information about the Connect peers.
+	TransitGatewayConnectPeers []*TransitGatewayConnectPeer `locationName:"transitGatewayConnectPeerSet" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s DescribeTransitGatewayConnectPeersOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeTransitGatewayConnectPeersOutput) GoString() string {
+	return s.String()
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeTransitGatewayConnectPeersOutput) SetNextToken(v string) *DescribeTransitGatewayConnectPeersOutput {
+	s.NextToken = &v
+	return s
+}
+
+// SetTransitGatewayConnectPeers sets the TransitGatewayConnectPeers field's value.
+func (s *DescribeTransitGatewayConnectPeersOutput) SetTransitGatewayConnectPeers(v []*TransitGatewayConnectPeer) *DescribeTransitGatewayConnectPeersOutput {
+	s.TransitGatewayConnectPeers = v
+	return s
+}
+
+type DescribeTransitGatewayConnectsInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// One or more filters. The possible values are:
+	//
+	//    * options.protocol - The tunnel protocol (gre).
+	//
+	//    * state - The state of the attachment (initiating | initiatingRequest
+	//    | pendingAcceptance | rollingBack | pending | available | modifying |
+	//    deleting | deleted | failed | rejected | rejecting | failing).
+	//
+	//    * transit-gateway-attachment-id - The ID of the Connect attachment.
+	//
+	//    * transit-gateway-id - The ID of the transit gateway.
+	//
+	//    * transport-transit-gateway-attachment-id - The ID of the transit gateway
+	//    attachment from which the Connect attachment was created.
+	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
+
+	// The maximum number of results to return with a single call. To retrieve the
+	// remaining results, make another call with the returned nextToken value.
+	MaxResults *int64 `min:"5" type:"integer"`
+
+	// The token for the next page of results.
+	NextToken *string `type:"string"`
+
+	// The IDs of the attachments.
+	TransitGatewayAttachmentIds []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DescribeTransitGatewayConnectsInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeTransitGatewayConnectsInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DescribeTransitGatewayConnectsInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DescribeTransitGatewayConnectsInput"}
+	if s.MaxResults != nil && *s.MaxResults < 5 {
+		invalidParams.Add(request.NewErrParamMinValue("MaxResults", 5))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DescribeTransitGatewayConnectsInput) SetDryRun(v bool) *DescribeTransitGatewayConnectsInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetFilters sets the Filters field's value.
+func (s *DescribeTransitGatewayConnectsInput) SetFilters(v []*Filter) *DescribeTransitGatewayConnectsInput {
+	s.Filters = v
+	return s
+}
+
+// SetMaxResults sets the MaxResults field's value.
+func (s *DescribeTransitGatewayConnectsInput) SetMaxResults(v int64) *DescribeTransitGatewayConnectsInput {
+	s.MaxResults = &v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeTransitGatewayConnectsInput) SetNextToken(v string) *DescribeTransitGatewayConnectsInput {
+	s.NextToken = &v
+	return s
+}
+
+// SetTransitGatewayAttachmentIds sets the TransitGatewayAttachmentIds field's value.
+func (s *DescribeTransitGatewayConnectsInput) SetTransitGatewayAttachmentIds(v []*string) *DescribeTransitGatewayConnectsInput {
+	s.TransitGatewayAttachmentIds = v
+	return s
+}
+
+type DescribeTransitGatewayConnectsOutput struct {
+	_ struct{} `type:"structure"`
+
+	// The token to use to retrieve the next page of results. This value is null
+	// when there are no more results to return.
+	NextToken *string `locationName:"nextToken" type:"string"`
+
+	// Information about the Connect attachments.
+	TransitGatewayConnects []*TransitGatewayConnect `locationName:"transitGatewayConnectSet" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s DescribeTransitGatewayConnectsOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeTransitGatewayConnectsOutput) GoString() string {
+	return s.String()
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeTransitGatewayConnectsOutput) SetNextToken(v string) *DescribeTransitGatewayConnectsOutput {
+	s.NextToken = &v
+	return s
+}
+
+// SetTransitGatewayConnects sets the TransitGatewayConnects field's value.
+func (s *DescribeTransitGatewayConnectsOutput) SetTransitGatewayConnects(v []*TransitGatewayConnect) *DescribeTransitGatewayConnectsOutput {
+	s.TransitGatewayConnects = v
 	return s
 }
 
@@ -71178,8 +74349,8 @@ type DescribeVolumeStatusInput struct {
 	// paginated output. When this parameter is used, the request only returns MaxResults
 	// results in a single page along with a NextToken response element. The remaining
 	// results of the initial request can be seen by sending another request with
-	// the returned NextToken value. This value can be between 5 and 1000; if MaxResults
-	// is given a value larger than 1000, only 1000 results are returned. If this
+	// the returned NextToken value. This value can be between 5 and 1,000; if MaxResults
+	// is given a value larger than 1,000, only 1,000 results are returned. If this
 	// parameter is not used, then DescribeVolumeStatus returns all results. You
 	// cannot specify this parameter and the volume IDs parameter in the same request.
 	MaxResults *int64 `type:"integer"`
@@ -71324,9 +74495,8 @@ type DescribeVolumesInput struct {
 	//
 	//    * volume-id - The volume ID.
 	//
-	//    * volume-type - The Amazon EBS volume type. This can be gp2 for General
-	//    Purpose SSD, io1 or io2 for Provisioned IOPS SSD, st1 for Throughput Optimized
-	//    HDD, sc1 for Cold HDD, or standard for Magnetic volumes.
+	//    * volume-type - The Amazon EBS volume type (gp2 | gp3 | io1 | io2 | st1
+	//    | sc1| standard)
 	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
 
 	// The maximum number of volume results returned by DescribeVolumes in paginated
@@ -75270,22 +78440,25 @@ type EbsBlockDevice struct {
 	// This parameter is not returned by .
 	Encrypted *bool `locationName:"encrypted" type:"boolean"`
 
-	// The number of I/O operations per second (IOPS) that the volume supports.
-	// For io1 and io2 volumes, this represents the number of IOPS that are provisioned
-	// for the volume. For gp2 volumes, this represents the baseline performance
-	// of the volume and the rate at which the volume accumulates I/O credits for
-	// bursting. For more information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes,
+	// this represents the number of IOPS that are provisioned for the volume. For
+	// gp2 volumes, this represents the baseline performance of the volume and the
+	// rate at which the volume accumulates I/O credits for bursting.
 	//
-	// Constraints: Range is 100-16,000 IOPS for gp2 volumes and 100 to 64,000 IOPS
-	// for io1 and io2 volumes in most Regions. Maximum io1 and io2 IOPS of 64,000
-	// is guaranteed only on Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
-	// Other instance families guarantee performance up to 32,000 IOPS. For more
-	// information, see Amazon EBS Volume Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The following are the supported values for each volume type:
 	//
-	// Condition: This parameter is required for requests to create io1 and io2
-	// volumes; it is not used in requests to create gp2, st1, sc1, or standard
+	//    * gp3: 3,000-16,000 IOPS
+	//
+	//    * io1: 100-64,000 IOPS
+	//
+	//    * io2: 100-64,000 IOPS
+	//
+	// For io1 and io2 volumes, we guarantee 64,000 IOPS only for Instances built
+	// on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
+	// Other instance families guarantee performance up to 32,000 IOPS.
+	//
+	// This parameter is required for io1 and io2 volumes. The default for gp3 volumes
+	// is 3,000 IOPS. This parameter is not supported for gp2, st1, sc1, or standard
 	// volumes.
 	Iops *int64 `locationName:"iops" type:"integer"`
 
@@ -75301,23 +78474,34 @@ type EbsBlockDevice struct {
 	// The ID of the snapshot.
 	SnapshotId *string `locationName:"snapshotId" type:"string"`
 
-	// The size of the volume, in GiB.
+	// The throughput that the volume supports, in MiB/s.
 	//
-	// Default: If you're creating the volume from a snapshot and don't specify
-	// a volume size, the default is the snapshot size.
+	// This parameter is valid only for gp3 volumes.
 	//
-	// Constraints: 1-16384 for General Purpose SSD (gp2), 4-16384 for Provisioned
-	// IOPS SSD (io1 and io2), 500-16384 for Throughput Optimized HDD (st1), 500-16384
-	// for Cold HDD (sc1), and 1-1024 for Magnetic (standard) volumes. If you specify
-	// a snapshot, the volume size must be equal to or larger than the snapshot
+	// Valid Range: Minimum value of 125. Maximum value of 1000.
+	Throughput *int64 `locationName:"throughput" type:"integer"`
+
+	// The size of the volume, in GiBs. You must specify either a snapshot ID or
+	// a volume size. If you specify a snapshot, the default is the snapshot size.
+	// You can specify a volume size that is equal to or larger than the snapshot
 	// size.
+	//
+	// The following are the supported volumes sizes for each volume type:
+	//
+	//    * gp2 and gp3:1-16,384
+	//
+	//    * io1 and io2: 4-16,384
+	//
+	//    * st1: 500-16,384
+	//
+	//    * sc1: 500-16,384
+	//
+	//    * standard: 1-1,024
 	VolumeSize *int64 `locationName:"volumeSize" type:"integer"`
 
-	// The volume type. If you set the type to io1 or io2, you must also specify
-	// the Iops parameter. If you set the type to gp2, st1, sc1, or standard, you
-	// must omit the Iops parameter.
-	//
-	// Default: gp2
+	// The volume type. For more information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+	// in the Amazon Elastic Compute Cloud User Guide. If the volume type is io1
+	// or io2, you must specify the IOPS that the volume supports.
 	VolumeType *string `locationName:"volumeType" type:"string" enum:"VolumeType"`
 }
 
@@ -75358,6 +78542,12 @@ func (s *EbsBlockDevice) SetKmsKeyId(v string) *EbsBlockDevice {
 // SetSnapshotId sets the SnapshotId field's value.
 func (s *EbsBlockDevice) SetSnapshotId(v string) *EbsBlockDevice {
 	s.SnapshotId = &v
+	return s
+}
+
+// SetThroughput sets the Throughput field's value.
+func (s *EbsBlockDevice) SetThroughput(v int64) *EbsBlockDevice {
+	s.Throughput = &v
 	return s
 }
 
@@ -76829,6 +80019,431 @@ func (s *EventInformation) SetEventSubType(v string) *EventInformation {
 // SetInstanceId sets the InstanceId field's value.
 func (s *EventInformation) SetInstanceId(v string) *EventInformation {
 	s.InstanceId = &v
+	return s
+}
+
+// Describes an explanation code for an unreachable path. For more information,
+// see Reachability Analyzer explanation codes (https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html).
+type Explanation struct {
+	_ struct{} `type:"structure"`
+
+	// The network ACL.
+	Acl *AnalysisComponent `locationName:"acl" type:"structure"`
+
+	// The network ACL rule.
+	AclRule *AnalysisAclRule `locationName:"aclRule" type:"structure"`
+
+	// The IPv4 address, in CIDR notation.
+	Address *string `locationName:"address" type:"string"`
+
+	// The IPv4 addresses, in CIDR notation.
+	Addresses []*string `locationName:"addressSet" locationNameList:"item" type:"list"`
+
+	// The resource to which the component is attached.
+	AttachedTo *AnalysisComponent `locationName:"attachedTo" type:"structure"`
+
+	// The Availability Zones.
+	AvailabilityZones []*string `locationName:"availabilityZoneSet" locationNameList:"item" type:"list"`
+
+	// The CIDR ranges.
+	Cidrs []*string `locationName:"cidrSet" locationNameList:"item" type:"list"`
+
+	// The listener for a Classic Load Balancer.
+	ClassicLoadBalancerListener *AnalysisLoadBalancerListener `locationName:"classicLoadBalancerListener" type:"structure"`
+
+	// The component.
+	Component *AnalysisComponent `locationName:"component" type:"structure"`
+
+	// The customer gateway.
+	CustomerGateway *AnalysisComponent `locationName:"customerGateway" type:"structure"`
+
+	// The destination.
+	Destination *AnalysisComponent `locationName:"destination" type:"structure"`
+
+	// The destination VPC.
+	DestinationVpc *AnalysisComponent `locationName:"destinationVpc" type:"structure"`
+
+	// The direction. The following are possible values:
+	//
+	//    * egress
+	//
+	//    * ingress
+	Direction *string `locationName:"direction" type:"string"`
+
+	// The load balancer listener.
+	ElasticLoadBalancerListener *AnalysisComponent `locationName:"elasticLoadBalancerListener" type:"structure"`
+
+	// The explanation code.
+	ExplanationCode *string `locationName:"explanationCode" type:"string"`
+
+	// The route table.
+	IngressRouteTable *AnalysisComponent `locationName:"ingressRouteTable" type:"structure"`
+
+	// The internet gateway.
+	InternetGateway *AnalysisComponent `locationName:"internetGateway" type:"structure"`
+
+	// The Amazon Resource Name (ARN) of the load balancer.
+	LoadBalancerArn *string `locationName:"loadBalancerArn" min:"1" type:"string"`
+
+	// The listener port of the load balancer.
+	LoadBalancerListenerPort *int64 `locationName:"loadBalancerListenerPort" min:"1" type:"integer"`
+
+	// The target.
+	LoadBalancerTarget *AnalysisLoadBalancerTarget `locationName:"loadBalancerTarget" type:"structure"`
+
+	// The target group.
+	LoadBalancerTargetGroup *AnalysisComponent `locationName:"loadBalancerTargetGroup" type:"structure"`
+
+	// The target groups.
+	LoadBalancerTargetGroups []*AnalysisComponent `locationName:"loadBalancerTargetGroupSet" locationNameList:"item" type:"list"`
+
+	// The target port.
+	LoadBalancerTargetPort *int64 `locationName:"loadBalancerTargetPort" min:"1" type:"integer"`
+
+	// The missing component.
+	MissingComponent *string `locationName:"missingComponent" type:"string"`
+
+	// The NAT gateway.
+	NatGateway *AnalysisComponent `locationName:"natGateway" type:"structure"`
+
+	// The network interface.
+	NetworkInterface *AnalysisComponent `locationName:"networkInterface" type:"structure"`
+
+	// The packet field.
+	PacketField *string `locationName:"packetField" type:"string"`
+
+	// The port.
+	Port *int64 `locationName:"port" min:"1" type:"integer"`
+
+	// The port ranges.
+	PortRanges []*PortRange `locationName:"portRangeSet" locationNameList:"item" type:"list"`
+
+	// The prefix list.
+	PrefixList *AnalysisComponent `locationName:"prefixList" type:"structure"`
+
+	// The protocols.
+	Protocols []*string `locationName:"protocolSet" locationNameList:"item" type:"list"`
+
+	// The route table.
+	RouteTable *AnalysisComponent `locationName:"routeTable" type:"structure"`
+
+	// The route table route.
+	RouteTableRoute *AnalysisRouteTableRoute `locationName:"routeTableRoute" type:"structure"`
+
+	// The security group.
+	SecurityGroup *AnalysisComponent `locationName:"securityGroup" type:"structure"`
+
+	// The security group rule.
+	SecurityGroupRule *AnalysisSecurityGroupRule `locationName:"securityGroupRule" type:"structure"`
+
+	// The security groups.
+	SecurityGroups []*AnalysisComponent `locationName:"securityGroupSet" locationNameList:"item" type:"list"`
+
+	// The source VPC.
+	SourceVpc *AnalysisComponent `locationName:"sourceVpc" type:"structure"`
+
+	// The state.
+	State *string `locationName:"state" type:"string"`
+
+	// The subnet.
+	Subnet *AnalysisComponent `locationName:"subnet" type:"structure"`
+
+	// The route table for the subnet.
+	SubnetRouteTable *AnalysisComponent `locationName:"subnetRouteTable" type:"structure"`
+
+	// The component VPC.
+	Vpc *AnalysisComponent `locationName:"vpc" type:"structure"`
+
+	// The VPC endpoint.
+	VpcEndpoint *AnalysisComponent `locationName:"vpcEndpoint" type:"structure"`
+
+	// The VPC peering connection.
+	VpcPeeringConnection *AnalysisComponent `locationName:"vpcPeeringConnection" type:"structure"`
+
+	// The VPN connection.
+	VpnConnection *AnalysisComponent `locationName:"vpnConnection" type:"structure"`
+
+	// The VPN gateway.
+	VpnGateway *AnalysisComponent `locationName:"vpnGateway" type:"structure"`
+}
+
+// String returns the string representation
+func (s Explanation) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s Explanation) GoString() string {
+	return s.String()
+}
+
+// SetAcl sets the Acl field's value.
+func (s *Explanation) SetAcl(v *AnalysisComponent) *Explanation {
+	s.Acl = v
+	return s
+}
+
+// SetAclRule sets the AclRule field's value.
+func (s *Explanation) SetAclRule(v *AnalysisAclRule) *Explanation {
+	s.AclRule = v
+	return s
+}
+
+// SetAddress sets the Address field's value.
+func (s *Explanation) SetAddress(v string) *Explanation {
+	s.Address = &v
+	return s
+}
+
+// SetAddresses sets the Addresses field's value.
+func (s *Explanation) SetAddresses(v []*string) *Explanation {
+	s.Addresses = v
+	return s
+}
+
+// SetAttachedTo sets the AttachedTo field's value.
+func (s *Explanation) SetAttachedTo(v *AnalysisComponent) *Explanation {
+	s.AttachedTo = v
+	return s
+}
+
+// SetAvailabilityZones sets the AvailabilityZones field's value.
+func (s *Explanation) SetAvailabilityZones(v []*string) *Explanation {
+	s.AvailabilityZones = v
+	return s
+}
+
+// SetCidrs sets the Cidrs field's value.
+func (s *Explanation) SetCidrs(v []*string) *Explanation {
+	s.Cidrs = v
+	return s
+}
+
+// SetClassicLoadBalancerListener sets the ClassicLoadBalancerListener field's value.
+func (s *Explanation) SetClassicLoadBalancerListener(v *AnalysisLoadBalancerListener) *Explanation {
+	s.ClassicLoadBalancerListener = v
+	return s
+}
+
+// SetComponent sets the Component field's value.
+func (s *Explanation) SetComponent(v *AnalysisComponent) *Explanation {
+	s.Component = v
+	return s
+}
+
+// SetCustomerGateway sets the CustomerGateway field's value.
+func (s *Explanation) SetCustomerGateway(v *AnalysisComponent) *Explanation {
+	s.CustomerGateway = v
+	return s
+}
+
+// SetDestination sets the Destination field's value.
+func (s *Explanation) SetDestination(v *AnalysisComponent) *Explanation {
+	s.Destination = v
+	return s
+}
+
+// SetDestinationVpc sets the DestinationVpc field's value.
+func (s *Explanation) SetDestinationVpc(v *AnalysisComponent) *Explanation {
+	s.DestinationVpc = v
+	return s
+}
+
+// SetDirection sets the Direction field's value.
+func (s *Explanation) SetDirection(v string) *Explanation {
+	s.Direction = &v
+	return s
+}
+
+// SetElasticLoadBalancerListener sets the ElasticLoadBalancerListener field's value.
+func (s *Explanation) SetElasticLoadBalancerListener(v *AnalysisComponent) *Explanation {
+	s.ElasticLoadBalancerListener = v
+	return s
+}
+
+// SetExplanationCode sets the ExplanationCode field's value.
+func (s *Explanation) SetExplanationCode(v string) *Explanation {
+	s.ExplanationCode = &v
+	return s
+}
+
+// SetIngressRouteTable sets the IngressRouteTable field's value.
+func (s *Explanation) SetIngressRouteTable(v *AnalysisComponent) *Explanation {
+	s.IngressRouteTable = v
+	return s
+}
+
+// SetInternetGateway sets the InternetGateway field's value.
+func (s *Explanation) SetInternetGateway(v *AnalysisComponent) *Explanation {
+	s.InternetGateway = v
+	return s
+}
+
+// SetLoadBalancerArn sets the LoadBalancerArn field's value.
+func (s *Explanation) SetLoadBalancerArn(v string) *Explanation {
+	s.LoadBalancerArn = &v
+	return s
+}
+
+// SetLoadBalancerListenerPort sets the LoadBalancerListenerPort field's value.
+func (s *Explanation) SetLoadBalancerListenerPort(v int64) *Explanation {
+	s.LoadBalancerListenerPort = &v
+	return s
+}
+
+// SetLoadBalancerTarget sets the LoadBalancerTarget field's value.
+func (s *Explanation) SetLoadBalancerTarget(v *AnalysisLoadBalancerTarget) *Explanation {
+	s.LoadBalancerTarget = v
+	return s
+}
+
+// SetLoadBalancerTargetGroup sets the LoadBalancerTargetGroup field's value.
+func (s *Explanation) SetLoadBalancerTargetGroup(v *AnalysisComponent) *Explanation {
+	s.LoadBalancerTargetGroup = v
+	return s
+}
+
+// SetLoadBalancerTargetGroups sets the LoadBalancerTargetGroups field's value.
+func (s *Explanation) SetLoadBalancerTargetGroups(v []*AnalysisComponent) *Explanation {
+	s.LoadBalancerTargetGroups = v
+	return s
+}
+
+// SetLoadBalancerTargetPort sets the LoadBalancerTargetPort field's value.
+func (s *Explanation) SetLoadBalancerTargetPort(v int64) *Explanation {
+	s.LoadBalancerTargetPort = &v
+	return s
+}
+
+// SetMissingComponent sets the MissingComponent field's value.
+func (s *Explanation) SetMissingComponent(v string) *Explanation {
+	s.MissingComponent = &v
+	return s
+}
+
+// SetNatGateway sets the NatGateway field's value.
+func (s *Explanation) SetNatGateway(v *AnalysisComponent) *Explanation {
+	s.NatGateway = v
+	return s
+}
+
+// SetNetworkInterface sets the NetworkInterface field's value.
+func (s *Explanation) SetNetworkInterface(v *AnalysisComponent) *Explanation {
+	s.NetworkInterface = v
+	return s
+}
+
+// SetPacketField sets the PacketField field's value.
+func (s *Explanation) SetPacketField(v string) *Explanation {
+	s.PacketField = &v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *Explanation) SetPort(v int64) *Explanation {
+	s.Port = &v
+	return s
+}
+
+// SetPortRanges sets the PortRanges field's value.
+func (s *Explanation) SetPortRanges(v []*PortRange) *Explanation {
+	s.PortRanges = v
+	return s
+}
+
+// SetPrefixList sets the PrefixList field's value.
+func (s *Explanation) SetPrefixList(v *AnalysisComponent) *Explanation {
+	s.PrefixList = v
+	return s
+}
+
+// SetProtocols sets the Protocols field's value.
+func (s *Explanation) SetProtocols(v []*string) *Explanation {
+	s.Protocols = v
+	return s
+}
+
+// SetRouteTable sets the RouteTable field's value.
+func (s *Explanation) SetRouteTable(v *AnalysisComponent) *Explanation {
+	s.RouteTable = v
+	return s
+}
+
+// SetRouteTableRoute sets the RouteTableRoute field's value.
+func (s *Explanation) SetRouteTableRoute(v *AnalysisRouteTableRoute) *Explanation {
+	s.RouteTableRoute = v
+	return s
+}
+
+// SetSecurityGroup sets the SecurityGroup field's value.
+func (s *Explanation) SetSecurityGroup(v *AnalysisComponent) *Explanation {
+	s.SecurityGroup = v
+	return s
+}
+
+// SetSecurityGroupRule sets the SecurityGroupRule field's value.
+func (s *Explanation) SetSecurityGroupRule(v *AnalysisSecurityGroupRule) *Explanation {
+	s.SecurityGroupRule = v
+	return s
+}
+
+// SetSecurityGroups sets the SecurityGroups field's value.
+func (s *Explanation) SetSecurityGroups(v []*AnalysisComponent) *Explanation {
+	s.SecurityGroups = v
+	return s
+}
+
+// SetSourceVpc sets the SourceVpc field's value.
+func (s *Explanation) SetSourceVpc(v *AnalysisComponent) *Explanation {
+	s.SourceVpc = v
+	return s
+}
+
+// SetState sets the State field's value.
+func (s *Explanation) SetState(v string) *Explanation {
+	s.State = &v
+	return s
+}
+
+// SetSubnet sets the Subnet field's value.
+func (s *Explanation) SetSubnet(v *AnalysisComponent) *Explanation {
+	s.Subnet = v
+	return s
+}
+
+// SetSubnetRouteTable sets the SubnetRouteTable field's value.
+func (s *Explanation) SetSubnetRouteTable(v *AnalysisComponent) *Explanation {
+	s.SubnetRouteTable = v
+	return s
+}
+
+// SetVpc sets the Vpc field's value.
+func (s *Explanation) SetVpc(v *AnalysisComponent) *Explanation {
+	s.Vpc = v
+	return s
+}
+
+// SetVpcEndpoint sets the VpcEndpoint field's value.
+func (s *Explanation) SetVpcEndpoint(v *AnalysisComponent) *Explanation {
+	s.VpcEndpoint = v
+	return s
+}
+
+// SetVpcPeeringConnection sets the VpcPeeringConnection field's value.
+func (s *Explanation) SetVpcPeeringConnection(v *AnalysisComponent) *Explanation {
+	s.VpcPeeringConnection = v
+	return s
+}
+
+// SetVpnConnection sets the VpnConnection field's value.
+func (s *Explanation) SetVpnConnection(v *AnalysisComponent) *Explanation {
+	s.VpnConnection = v
+	return s
+}
+
+// SetVpnGateway sets the VpnGateway field's value.
+func (s *Explanation) SetVpnGateway(v *AnalysisComponent) *Explanation {
+	s.VpnGateway = v
 	return s
 }
 
@@ -81086,7 +84701,7 @@ type GetTransitGatewayRouteTableAssociationsInput struct {
 	//    * resource-id - The ID of the resource.
 	//
 	//    * resource-type - The resource type. Valid values are vpc | vpn | direct-connect-gateway
-	//    | peering.
+	//    | peering | connect.
 	//
 	//    * transit-gateway-attachment-id - The ID of the attachment.
 	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
@@ -81207,7 +84822,7 @@ type GetTransitGatewayRouteTablePropagationsInput struct {
 	//    * resource-id - The ID of the resource.
 	//
 	//    * resource-type - The resource type. Valid values are vpc | vpn | direct-connect-gateway
-	//    | peering.
+	//    | peering | connect.
 	//
 	//    * transit-gateway-attachment-id - The ID of the attachment.
 	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
@@ -87711,6 +91326,9 @@ type LaunchTemplateEbsBlockDevice struct {
 	// The ID of the snapshot.
 	SnapshotId *string `locationName:"snapshotId" type:"string"`
 
+	// The throughput that the volume supports, in MiB/s.
+	Throughput *int64 `locationName:"throughput" type:"integer"`
+
 	// The size of the volume, in GiB.
 	VolumeSize *int64 `locationName:"volumeSize" type:"integer"`
 
@@ -87758,6 +91376,12 @@ func (s *LaunchTemplateEbsBlockDevice) SetSnapshotId(v string) *LaunchTemplateEb
 	return s
 }
 
+// SetThroughput sets the Throughput field's value.
+func (s *LaunchTemplateEbsBlockDevice) SetThroughput(v int64) *LaunchTemplateEbsBlockDevice {
+	s.Throughput = &v
+	return s
+}
+
 // SetVolumeSize sets the VolumeSize field's value.
 func (s *LaunchTemplateEbsBlockDevice) SetVolumeSize(v int64) *LaunchTemplateEbsBlockDevice {
 	s.VolumeSize = &v
@@ -87782,15 +91406,26 @@ type LaunchTemplateEbsBlockDeviceRequest struct {
 	// a volume from a snapshot, you can't specify an encryption value.
 	Encrypted *bool `type:"boolean"`
 
-	// The number of I/O operations per second (IOPS) to provision for an io1 or
-	// io2 volume, with a maximum ratio of 50 IOPS/GiB for io1, and 500 IOPS/GiB
-	// for io2. Range is 100 to 64,000 IOPS for volumes in most Regions. Maximum
-	// IOPS of 64,000 is guaranteed only on Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
-	// Other instance families guarantee performance up to 32,000 IOPS. For more
-	// information, see Amazon EBS Volume Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes,
+	// this represents the number of IOPS that are provisioned for the volume. For
+	// gp2 volumes, this represents the baseline performance of the volume and the
+	// rate at which the volume accumulates I/O credits for bursting.
 	//
-	// This parameter is valid only for Provisioned IOPS SSD (io1 and io2) volumes.
+	// The following are the supported values for each volume type:
+	//
+	//    * gp3: 3,000-16,000 IOPS
+	//
+	//    * io1: 100-64,000 IOPS
+	//
+	//    * io2: 100-64,000 IOPS
+	//
+	// For io1 and io2 volumes, we guarantee 64,000 IOPS only for Instances built
+	// on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
+	// Other instance families guarantee performance up to 32,000 IOPS.
+	//
+	// This parameter is required for io1 and io2 volumes. The default for gp3 volumes
+	// is 3,000 IOPS. This parameter is not supported for gp2, st1, sc1, or standard
+	// volumes.
 	Iops *int64 `type:"integer"`
 
 	// The ARN of the symmetric AWS Key Management Service (AWS KMS) CMK used for
@@ -87800,13 +91435,30 @@ type LaunchTemplateEbsBlockDeviceRequest struct {
 	// The ID of the snapshot.
 	SnapshotId *string `type:"string"`
 
-	// The size of the volume, in GiB.
+	// The throughput to provision for a gp3 volume, with a maximum of 1,000 MiB/s.
 	//
-	// Default: If you're creating the volume from a snapshot and don't specify
-	// a volume size, the default is the snapshot size.
+	// Valid Range: Minimum value of 125. Maximum value of 1000.
+	Throughput *int64 `type:"integer"`
+
+	// The size of the volume, in GiBs. You must specify either a snapshot ID or
+	// a volume size. If you specify a snapshot, the default is the snapshot size.
+	// You can specify a volume size that is equal to or larger than the snapshot
+	// size.
+	//
+	// The following are the supported volumes sizes for each volume type:
+	//
+	//    * gp2 and gp3: 1-16,384
+	//
+	//    * io1 and io2: 4-16,384
+	//
+	//    * st1 and sc1: 125-16,384
+	//
+	//    * standard: 1-1,024
 	VolumeSize *int64 `type:"integer"`
 
-	// The volume type.
+	// The volume type. The default is gp2. For more information, see Amazon EBS
+	// volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
 	VolumeType *string `type:"string" enum:"VolumeType"`
 }
 
@@ -87847,6 +91499,12 @@ func (s *LaunchTemplateEbsBlockDeviceRequest) SetKmsKeyId(v string) *LaunchTempl
 // SetSnapshotId sets the SnapshotId field's value.
 func (s *LaunchTemplateEbsBlockDeviceRequest) SetSnapshotId(v string) *LaunchTemplateEbsBlockDeviceRequest {
 	s.SnapshotId = &v
+	return s
+}
+
+// SetThroughput sets the Throughput field's value.
+func (s *LaunchTemplateEbsBlockDeviceRequest) SetThroughput(v int64) *LaunchTemplateEbsBlockDeviceRequest {
+	s.Throughput = &v
 	return s
 }
 
@@ -93478,6 +97136,10 @@ func (s *ModifyTransitGatewayInput) SetTransitGatewayId(v string) *ModifyTransit
 type ModifyTransitGatewayOptions struct {
 	_ struct{} `type:"structure"`
 
+	// Adds IPv4 or IPv6 CIDR blocks for the transit gateway. Must be a size /24
+	// CIDR block or larger for IPv4, or a size /64 CIDR block or larger for IPv6.
+	AddTransitGatewayCidrBlocks []*string `locationNameList:"item" type:"list"`
+
 	// The ID of the default association route table.
 	AssociationDefaultRouteTableId *string `type:"string"`
 
@@ -93498,6 +97160,9 @@ type ModifyTransitGatewayOptions struct {
 	// The ID of the default propagation route table.
 	PropagationDefaultRouteTableId *string `type:"string"`
 
+	// Removes CIDR blocks for the transit gateway.
+	RemoveTransitGatewayCidrBlocks []*string `locationNameList:"item" type:"list"`
+
 	// Enable or disable Equal Cost Multipath Protocol support.
 	VpnEcmpSupport *string `type:"string" enum:"VpnEcmpSupportValue"`
 }
@@ -93510,6 +97175,12 @@ func (s ModifyTransitGatewayOptions) String() string {
 // GoString returns the string representation
 func (s ModifyTransitGatewayOptions) GoString() string {
 	return s.String()
+}
+
+// SetAddTransitGatewayCidrBlocks sets the AddTransitGatewayCidrBlocks field's value.
+func (s *ModifyTransitGatewayOptions) SetAddTransitGatewayCidrBlocks(v []*string) *ModifyTransitGatewayOptions {
+	s.AddTransitGatewayCidrBlocks = v
+	return s
 }
 
 // SetAssociationDefaultRouteTableId sets the AssociationDefaultRouteTableId field's value.
@@ -93545,6 +97216,12 @@ func (s *ModifyTransitGatewayOptions) SetDnsSupport(v string) *ModifyTransitGate
 // SetPropagationDefaultRouteTableId sets the PropagationDefaultRouteTableId field's value.
 func (s *ModifyTransitGatewayOptions) SetPropagationDefaultRouteTableId(v string) *ModifyTransitGatewayOptions {
 	s.PropagationDefaultRouteTableId = &v
+	return s
+}
+
+// SetRemoveTransitGatewayCidrBlocks sets the RemoveTransitGatewayCidrBlocks field's value.
+func (s *ModifyTransitGatewayOptions) SetRemoveTransitGatewayCidrBlocks(v []*string) *ModifyTransitGatewayOptions {
+	s.RemoveTransitGatewayCidrBlocks = v
 	return s
 }
 
@@ -93911,27 +97588,59 @@ type ModifyVolumeInput struct {
 	// it is UnauthorizedOperation.
 	DryRun *bool `type:"boolean"`
 
-	// The target IOPS rate of the volume.
+	// The target IOPS rate of the volume. This parameter is valid only for gp3,
+	// io1, and io2 volumes.
 	//
-	// This is only valid for Provisioned IOPS SSD (io1 and io2) volumes. For moreinformation,
-	// see Provisioned IOPS SSD (io1 and io2) volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html#EBSVolumeTypes_piops).
+	// The following are the supported values for each volume type:
+	//
+	//    * gp3: 3,000-16,000 IOPS
+	//
+	//    * io1: 100-64,000 IOPS
+	//
+	//    * io2: 100-64,000 IOPS
 	//
 	// Default: If no IOPS value is specified, the existing value is retained.
 	Iops *int64 `type:"integer"`
 
+	// Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach,
+	// you can attach the volume to up to 16 Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances)
+	// in the same Availability Zone. This parameter is supported with io1 and io2
+	// volumes only. For more information, see Amazon EBS Multi-Attach (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volumes-multi.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	MultiAttachEnabled *bool `type:"boolean"`
+
 	// The target size of the volume, in GiB. The target volume size must be greater
-	// than or equal to than the existing size of the volume. For information about
-	// available EBS volume sizes, see Amazon EBS Volume Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html).
+	// than or equal to the existing size of the volume.
+	//
+	// The following are the supported volumes sizes for each volume type:
+	//
+	//    * gp2 and gp3: 1-16,384
+	//
+	//    * io1 and io2: 4-16,384
+	//
+	//    * st1 and sc1: 125-16,384
+	//
+	//    * standard: 1-1,024
 	//
 	// Default: If no size is specified, the existing size is retained.
 	Size *int64 `type:"integer"`
+
+	// The target throughput of the volume, in MiB/s. This parameter is valid only
+	// for gp3 volumes. The maximum value is 1,000.
+	//
+	// Default: If no throughput value is specified, the existing value is retained.
+	//
+	// Valid Range: Minimum value of 125. Maximum value of 1000.
+	Throughput *int64 `type:"integer"`
 
 	// The ID of the volume.
 	//
 	// VolumeId is a required field
 	VolumeId *string `type:"string" required:"true"`
 
-	// The target EBS volume type of the volume.
+	// The target EBS volume type of the volume. For more information, see Amazon
+	// EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
 	//
 	// Default: If no type is specified, the existing type is retained.
 	VolumeType *string `type:"string" enum:"VolumeType"`
@@ -93972,9 +97681,21 @@ func (s *ModifyVolumeInput) SetIops(v int64) *ModifyVolumeInput {
 	return s
 }
 
+// SetMultiAttachEnabled sets the MultiAttachEnabled field's value.
+func (s *ModifyVolumeInput) SetMultiAttachEnabled(v bool) *ModifyVolumeInput {
+	s.MultiAttachEnabled = &v
+	return s
+}
+
 // SetSize sets the Size field's value.
 func (s *ModifyVolumeInput) SetSize(v int64) *ModifyVolumeInput {
 	s.Size = &v
+	return s
+}
+
+// SetThroughput sets the Throughput field's value.
+func (s *ModifyVolumeInput) SetThroughput(v int64) *ModifyVolumeInput {
+	s.Throughput = &v
 	return s
 }
 
@@ -96218,6 +99939,244 @@ func (s *NetworkInfo) SetNetworkPerformance(v string) *NetworkInfo {
 	return s
 }
 
+// Describes a network insights analysis.
+type NetworkInsightsAnalysis struct {
+	_ struct{} `type:"structure"`
+
+	// Potential intermediate components.
+	AlternatePathHints []*AlternatePathHint `locationName:"alternatePathHintSet" locationNameList:"item" type:"list"`
+
+	// The explanations. For more information, see Reachability Analyzer explanation
+	// codes (https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html).
+	Explanations []*Explanation `locationName:"explanationSet" locationNameList:"item" type:"list"`
+
+	// The Amazon Resource Names (ARN) of the AWS resources that the path must traverse.
+	FilterInArns []*string `locationName:"filterInArnSet" locationNameList:"item" type:"list"`
+
+	// The components in the path from source to destination.
+	ForwardPathComponents []*PathComponent `locationName:"forwardPathComponentSet" locationNameList:"item" type:"list"`
+
+	// The Amazon Resource Name (ARN) of the network insights analysis.
+	NetworkInsightsAnalysisArn *string `locationName:"networkInsightsAnalysisArn" min:"1" type:"string"`
+
+	// The ID of the network insights analysis.
+	NetworkInsightsAnalysisId *string `locationName:"networkInsightsAnalysisId" type:"string"`
+
+	// The ID of the path.
+	NetworkInsightsPathId *string `locationName:"networkInsightsPathId" type:"string"`
+
+	// Indicates whether the destination is reachable from the source.
+	NetworkPathFound *bool `locationName:"networkPathFound" type:"boolean"`
+
+	// The components in the path from destination to source.
+	ReturnPathComponents []*PathComponent `locationName:"returnPathComponentSet" locationNameList:"item" type:"list"`
+
+	// The time the analysis started.
+	StartDate *time.Time `locationName:"startDate" type:"timestamp"`
+
+	// The status of the network insights analysis.
+	Status *string `locationName:"status" type:"string" enum:"AnalysisStatus"`
+
+	// The status message, if the status is failed.
+	StatusMessage *string `locationName:"statusMessage" type:"string"`
+
+	// The tags.
+	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s NetworkInsightsAnalysis) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkInsightsAnalysis) GoString() string {
+	return s.String()
+}
+
+// SetAlternatePathHints sets the AlternatePathHints field's value.
+func (s *NetworkInsightsAnalysis) SetAlternatePathHints(v []*AlternatePathHint) *NetworkInsightsAnalysis {
+	s.AlternatePathHints = v
+	return s
+}
+
+// SetExplanations sets the Explanations field's value.
+func (s *NetworkInsightsAnalysis) SetExplanations(v []*Explanation) *NetworkInsightsAnalysis {
+	s.Explanations = v
+	return s
+}
+
+// SetFilterInArns sets the FilterInArns field's value.
+func (s *NetworkInsightsAnalysis) SetFilterInArns(v []*string) *NetworkInsightsAnalysis {
+	s.FilterInArns = v
+	return s
+}
+
+// SetForwardPathComponents sets the ForwardPathComponents field's value.
+func (s *NetworkInsightsAnalysis) SetForwardPathComponents(v []*PathComponent) *NetworkInsightsAnalysis {
+	s.ForwardPathComponents = v
+	return s
+}
+
+// SetNetworkInsightsAnalysisArn sets the NetworkInsightsAnalysisArn field's value.
+func (s *NetworkInsightsAnalysis) SetNetworkInsightsAnalysisArn(v string) *NetworkInsightsAnalysis {
+	s.NetworkInsightsAnalysisArn = &v
+	return s
+}
+
+// SetNetworkInsightsAnalysisId sets the NetworkInsightsAnalysisId field's value.
+func (s *NetworkInsightsAnalysis) SetNetworkInsightsAnalysisId(v string) *NetworkInsightsAnalysis {
+	s.NetworkInsightsAnalysisId = &v
+	return s
+}
+
+// SetNetworkInsightsPathId sets the NetworkInsightsPathId field's value.
+func (s *NetworkInsightsAnalysis) SetNetworkInsightsPathId(v string) *NetworkInsightsAnalysis {
+	s.NetworkInsightsPathId = &v
+	return s
+}
+
+// SetNetworkPathFound sets the NetworkPathFound field's value.
+func (s *NetworkInsightsAnalysis) SetNetworkPathFound(v bool) *NetworkInsightsAnalysis {
+	s.NetworkPathFound = &v
+	return s
+}
+
+// SetReturnPathComponents sets the ReturnPathComponents field's value.
+func (s *NetworkInsightsAnalysis) SetReturnPathComponents(v []*PathComponent) *NetworkInsightsAnalysis {
+	s.ReturnPathComponents = v
+	return s
+}
+
+// SetStartDate sets the StartDate field's value.
+func (s *NetworkInsightsAnalysis) SetStartDate(v time.Time) *NetworkInsightsAnalysis {
+	s.StartDate = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *NetworkInsightsAnalysis) SetStatus(v string) *NetworkInsightsAnalysis {
+	s.Status = &v
+	return s
+}
+
+// SetStatusMessage sets the StatusMessage field's value.
+func (s *NetworkInsightsAnalysis) SetStatusMessage(v string) *NetworkInsightsAnalysis {
+	s.StatusMessage = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *NetworkInsightsAnalysis) SetTags(v []*Tag) *NetworkInsightsAnalysis {
+	s.Tags = v
+	return s
+}
+
+// Describes a path.
+type NetworkInsightsPath struct {
+	_ struct{} `type:"structure"`
+
+	// The time stamp when the path was created.
+	CreatedDate *time.Time `locationName:"createdDate" type:"timestamp"`
+
+	// The AWS resource that is the destination of the path.
+	Destination *string `locationName:"destination" type:"string"`
+
+	// The IP address of the AWS resource that is the destination of the path.
+	DestinationIp *string `locationName:"destinationIp" type:"string"`
+
+	// The destination port.
+	DestinationPort *int64 `locationName:"destinationPort" type:"integer"`
+
+	// The Amazon Resource Name (ARN) of the path.
+	NetworkInsightsPathArn *string `locationName:"networkInsightsPathArn" min:"1" type:"string"`
+
+	// The ID of the path.
+	NetworkInsightsPathId *string `locationName:"networkInsightsPathId" type:"string"`
+
+	// The protocol.
+	Protocol *string `locationName:"protocol" type:"string" enum:"Protocol"`
+
+	// The AWS resource that is the source of the path.
+	Source *string `locationName:"source" type:"string"`
+
+	// The IP address of the AWS resource that is the source of the path.
+	SourceIp *string `locationName:"sourceIp" type:"string"`
+
+	// The tags associated with the path.
+	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s NetworkInsightsPath) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkInsightsPath) GoString() string {
+	return s.String()
+}
+
+// SetCreatedDate sets the CreatedDate field's value.
+func (s *NetworkInsightsPath) SetCreatedDate(v time.Time) *NetworkInsightsPath {
+	s.CreatedDate = &v
+	return s
+}
+
+// SetDestination sets the Destination field's value.
+func (s *NetworkInsightsPath) SetDestination(v string) *NetworkInsightsPath {
+	s.Destination = &v
+	return s
+}
+
+// SetDestinationIp sets the DestinationIp field's value.
+func (s *NetworkInsightsPath) SetDestinationIp(v string) *NetworkInsightsPath {
+	s.DestinationIp = &v
+	return s
+}
+
+// SetDestinationPort sets the DestinationPort field's value.
+func (s *NetworkInsightsPath) SetDestinationPort(v int64) *NetworkInsightsPath {
+	s.DestinationPort = &v
+	return s
+}
+
+// SetNetworkInsightsPathArn sets the NetworkInsightsPathArn field's value.
+func (s *NetworkInsightsPath) SetNetworkInsightsPathArn(v string) *NetworkInsightsPath {
+	s.NetworkInsightsPathArn = &v
+	return s
+}
+
+// SetNetworkInsightsPathId sets the NetworkInsightsPathId field's value.
+func (s *NetworkInsightsPath) SetNetworkInsightsPathId(v string) *NetworkInsightsPath {
+	s.NetworkInsightsPathId = &v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *NetworkInsightsPath) SetProtocol(v string) *NetworkInsightsPath {
+	s.Protocol = &v
+	return s
+}
+
+// SetSource sets the Source field's value.
+func (s *NetworkInsightsPath) SetSource(v string) *NetworkInsightsPath {
+	s.Source = &v
+	return s
+}
+
+// SetSourceIp sets the SourceIp field's value.
+func (s *NetworkInsightsPath) SetSourceIp(v string) *NetworkInsightsPath {
+	s.SourceIp = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *NetworkInsightsPath) SetTags(v []*Tag) *NetworkInsightsPath {
+	s.Tags = v
+	return s
+}
+
 // Describes a network interface.
 type NetworkInterface struct {
 	_ struct{} `type:"structure"`
@@ -96991,6 +100950,120 @@ func (s *OnDemandOptionsRequest) SetSingleAvailabilityZone(v bool) *OnDemandOpti
 // SetSingleInstanceType sets the SingleInstanceType field's value.
 func (s *OnDemandOptionsRequest) SetSingleInstanceType(v bool) *OnDemandOptionsRequest {
 	s.SingleInstanceType = &v
+	return s
+}
+
+// Describes a path component.
+type PathComponent struct {
+	_ struct{} `type:"structure"`
+
+	// The network ACL rule.
+	AclRule *AnalysisAclRule `locationName:"aclRule" type:"structure"`
+
+	// The component.
+	Component *AnalysisComponent `locationName:"component" type:"structure"`
+
+	// The destination VPC.
+	DestinationVpc *AnalysisComponent `locationName:"destinationVpc" type:"structure"`
+
+	// The inbound header.
+	InboundHeader *AnalysisPacketHeader `locationName:"inboundHeader" type:"structure"`
+
+	// The outbound header.
+	OutboundHeader *AnalysisPacketHeader `locationName:"outboundHeader" type:"structure"`
+
+	// The route table route.
+	RouteTableRoute *AnalysisRouteTableRoute `locationName:"routeTableRoute" type:"structure"`
+
+	// The security group rule.
+	SecurityGroupRule *AnalysisSecurityGroupRule `locationName:"securityGroupRule" type:"structure"`
+
+	// The sequence number.
+	SequenceNumber *int64 `locationName:"sequenceNumber" type:"integer"`
+
+	// The source VPC.
+	SourceVpc *AnalysisComponent `locationName:"sourceVpc" type:"structure"`
+
+	// The subnet.
+	Subnet *AnalysisComponent `locationName:"subnet" type:"structure"`
+
+	// The component VPC.
+	Vpc *AnalysisComponent `locationName:"vpc" type:"structure"`
+}
+
+// String returns the string representation
+func (s PathComponent) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PathComponent) GoString() string {
+	return s.String()
+}
+
+// SetAclRule sets the AclRule field's value.
+func (s *PathComponent) SetAclRule(v *AnalysisAclRule) *PathComponent {
+	s.AclRule = v
+	return s
+}
+
+// SetComponent sets the Component field's value.
+func (s *PathComponent) SetComponent(v *AnalysisComponent) *PathComponent {
+	s.Component = v
+	return s
+}
+
+// SetDestinationVpc sets the DestinationVpc field's value.
+func (s *PathComponent) SetDestinationVpc(v *AnalysisComponent) *PathComponent {
+	s.DestinationVpc = v
+	return s
+}
+
+// SetInboundHeader sets the InboundHeader field's value.
+func (s *PathComponent) SetInboundHeader(v *AnalysisPacketHeader) *PathComponent {
+	s.InboundHeader = v
+	return s
+}
+
+// SetOutboundHeader sets the OutboundHeader field's value.
+func (s *PathComponent) SetOutboundHeader(v *AnalysisPacketHeader) *PathComponent {
+	s.OutboundHeader = v
+	return s
+}
+
+// SetRouteTableRoute sets the RouteTableRoute field's value.
+func (s *PathComponent) SetRouteTableRoute(v *AnalysisRouteTableRoute) *PathComponent {
+	s.RouteTableRoute = v
+	return s
+}
+
+// SetSecurityGroupRule sets the SecurityGroupRule field's value.
+func (s *PathComponent) SetSecurityGroupRule(v *AnalysisSecurityGroupRule) *PathComponent {
+	s.SecurityGroupRule = v
+	return s
+}
+
+// SetSequenceNumber sets the SequenceNumber field's value.
+func (s *PathComponent) SetSequenceNumber(v int64) *PathComponent {
+	s.SequenceNumber = &v
+	return s
+}
+
+// SetSourceVpc sets the SourceVpc field's value.
+func (s *PathComponent) SetSourceVpc(v *AnalysisComponent) *PathComponent {
+	s.SourceVpc = v
+	return s
+}
+
+// SetSubnet sets the Subnet field's value.
+func (s *PathComponent) SetSubnet(v *AnalysisComponent) *PathComponent {
+	s.Subnet = v
+	return s
+}
+
+// SetVpc sets the Vpc field's value.
+func (s *PathComponent) SetVpc(v *AnalysisComponent) *PathComponent {
+	s.Vpc = v
 	return s
 }
 
@@ -98103,6 +102176,30 @@ func (s *PrincipalIdFormat) SetArn(v string) *PrincipalIdFormat {
 // SetStatuses sets the Statuses field's value.
 func (s *PrincipalIdFormat) SetStatuses(v []*IdFormat) *PrincipalIdFormat {
 	s.Statuses = v
+	return s
+}
+
+// Information about the Private DNS name for interface endpoints.
+type PrivateDnsDetails struct {
+	_ struct{} `type:"structure"`
+
+	// The private DNS name assigned to the VPC endpoint service.
+	PrivateDnsName *string `locationName:"privateDnsName" type:"string"`
+}
+
+// String returns the string representation
+func (s PrivateDnsDetails) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PrivateDnsDetails) GoString() string {
+	return s.String()
+}
+
+// SetPrivateDnsName sets the PrivateDnsName field's value.
+func (s *PrivateDnsDetails) SetPrivateDnsName(v string) *PrivateDnsDetails {
+	s.PrivateDnsName = &v
 	return s
 }
 
@@ -99704,6 +103801,82 @@ func (s RegisterTransitGatewayMulticastGroupSourcesOutput) GoString() string {
 // SetRegisteredMulticastGroupSources sets the RegisteredMulticastGroupSources field's value.
 func (s *RegisterTransitGatewayMulticastGroupSourcesOutput) SetRegisteredMulticastGroupSources(v *TransitGatewayMulticastRegisteredGroupSources) *RegisterTransitGatewayMulticastGroupSourcesOutput {
 	s.RegisteredMulticastGroupSources = v
+	return s
+}
+
+type RejectTransitGatewayMulticastDomainAssociationsInput struct {
+	_ struct{} `type:"structure"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The IDs of the subnets to associate with the transit gateway multicast domain.
+	SubnetIds []*string `locationNameList:"item" type:"list"`
+
+	// The ID of the transit gateway attachment.
+	TransitGatewayAttachmentId *string `type:"string"`
+
+	// The ID of the transit gateway multicast domain.
+	TransitGatewayMulticastDomainId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s RejectTransitGatewayMulticastDomainAssociationsInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RejectTransitGatewayMulticastDomainAssociationsInput) GoString() string {
+	return s.String()
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *RejectTransitGatewayMulticastDomainAssociationsInput) SetDryRun(v bool) *RejectTransitGatewayMulticastDomainAssociationsInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *RejectTransitGatewayMulticastDomainAssociationsInput) SetSubnetIds(v []*string) *RejectTransitGatewayMulticastDomainAssociationsInput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetTransitGatewayAttachmentId sets the TransitGatewayAttachmentId field's value.
+func (s *RejectTransitGatewayMulticastDomainAssociationsInput) SetTransitGatewayAttachmentId(v string) *RejectTransitGatewayMulticastDomainAssociationsInput {
+	s.TransitGatewayAttachmentId = &v
+	return s
+}
+
+// SetTransitGatewayMulticastDomainId sets the TransitGatewayMulticastDomainId field's value.
+func (s *RejectTransitGatewayMulticastDomainAssociationsInput) SetTransitGatewayMulticastDomainId(v string) *RejectTransitGatewayMulticastDomainAssociationsInput {
+	s.TransitGatewayMulticastDomainId = &v
+	return s
+}
+
+type RejectTransitGatewayMulticastDomainAssociationsOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Describes the multicast domain associations.
+	Associations *TransitGatewayMulticastDomainAssociations `locationName:"associations" type:"structure"`
+}
+
+// String returns the string representation
+func (s RejectTransitGatewayMulticastDomainAssociationsOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RejectTransitGatewayMulticastDomainAssociationsOutput) GoString() string {
+	return s.String()
+}
+
+// SetAssociations sets the Associations field's value.
+func (s *RejectTransitGatewayMulticastDomainAssociationsOutput) SetAssociations(v *TransitGatewayMulticastDomainAssociations) *RejectTransitGatewayMulticastDomainAssociationsOutput {
+	s.Associations = v
 	return s
 }
 
@@ -106455,7 +110628,7 @@ type SearchTransitGatewayRoutesInput struct {
 	//    * attachment.resource-id - The resource id of the transit gateway attachment.
 	//
 	//    * attachment.resource-type - The attachment resource type. Valid values
-	//    are vpc | vpn | direct-connect-gateway | peering.
+	//    are vpc | vpn | direct-connect-gateway | peering | connect.
 	//
 	//    * prefix-list-id - The ID of the prefix list.
 	//
@@ -106963,6 +111136,9 @@ type ServiceDetail struct {
 	// is not verified.
 	PrivateDnsNameVerificationState *string `locationName:"privateDnsNameVerificationState" type:"string" enum:"DnsNameState"`
 
+	// The private DNS names assigned to the VPC endpoint service.
+	PrivateDnsNames []*PrivateDnsDetails `locationName:"privateDnsNameSet" locationNameList:"item" type:"list"`
+
 	// The ID of the endpoint service.
 	ServiceId *string `locationName:"serviceId" type:"string"`
 
@@ -107028,6 +111204,12 @@ func (s *ServiceDetail) SetPrivateDnsName(v string) *ServiceDetail {
 // SetPrivateDnsNameVerificationState sets the PrivateDnsNameVerificationState field's value.
 func (s *ServiceDetail) SetPrivateDnsNameVerificationState(v string) *ServiceDetail {
 	s.PrivateDnsNameVerificationState = &v
+	return s
+}
+
+// SetPrivateDnsNames sets the PrivateDnsNames field's value.
+func (s *ServiceDetail) SetPrivateDnsNames(v []*PrivateDnsDetails) *ServiceDetail {
+	s.PrivateDnsNames = v
 	return s
 }
 
@@ -109438,6 +113620,107 @@ func (s *StartInstancesOutput) SetStartingInstances(v []*InstanceStateChange) *S
 	return s
 }
 
+type StartNetworkInsightsAnalysisInput struct {
+	_ struct{} `type:"structure"`
+
+	// Unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	ClientToken *string `type:"string" idempotencyToken:"true"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The Amazon Resource Names (ARN) of the resources that the path must traverse.
+	FilterInArns []*string `locationName:"FilterInArn" locationNameList:"item" type:"list"`
+
+	// The ID of the path.
+	//
+	// NetworkInsightsPathId is a required field
+	NetworkInsightsPathId *string `type:"string" required:"true"`
+
+	// The tags to apply.
+	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
+}
+
+// String returns the string representation
+func (s StartNetworkInsightsAnalysisInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s StartNetworkInsightsAnalysisInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *StartNetworkInsightsAnalysisInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "StartNetworkInsightsAnalysisInput"}
+	if s.NetworkInsightsPathId == nil {
+		invalidParams.Add(request.NewErrParamRequired("NetworkInsightsPathId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetClientToken sets the ClientToken field's value.
+func (s *StartNetworkInsightsAnalysisInput) SetClientToken(v string) *StartNetworkInsightsAnalysisInput {
+	s.ClientToken = &v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *StartNetworkInsightsAnalysisInput) SetDryRun(v bool) *StartNetworkInsightsAnalysisInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetFilterInArns sets the FilterInArns field's value.
+func (s *StartNetworkInsightsAnalysisInput) SetFilterInArns(v []*string) *StartNetworkInsightsAnalysisInput {
+	s.FilterInArns = v
+	return s
+}
+
+// SetNetworkInsightsPathId sets the NetworkInsightsPathId field's value.
+func (s *StartNetworkInsightsAnalysisInput) SetNetworkInsightsPathId(v string) *StartNetworkInsightsAnalysisInput {
+	s.NetworkInsightsPathId = &v
+	return s
+}
+
+// SetTagSpecifications sets the TagSpecifications field's value.
+func (s *StartNetworkInsightsAnalysisInput) SetTagSpecifications(v []*TagSpecification) *StartNetworkInsightsAnalysisInput {
+	s.TagSpecifications = v
+	return s
+}
+
+type StartNetworkInsightsAnalysisOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the network insights analysis.
+	NetworkInsightsAnalysis *NetworkInsightsAnalysis `locationName:"networkInsightsAnalysis" type:"structure"`
+}
+
+// String returns the string representation
+func (s StartNetworkInsightsAnalysisOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s StartNetworkInsightsAnalysisOutput) GoString() string {
+	return s.String()
+}
+
+// SetNetworkInsightsAnalysis sets the NetworkInsightsAnalysis field's value.
+func (s *StartNetworkInsightsAnalysisOutput) SetNetworkInsightsAnalysis(v *NetworkInsightsAnalysis) *StartNetworkInsightsAnalysisOutput {
+	s.NetworkInsightsAnalysis = v
+	return s
+}
+
 type StartVpcEndpointServicePrivateDnsVerificationInput struct {
 	_ struct{} `type:"structure"`
 
@@ -110166,16 +114449,18 @@ type TagSpecification struct {
 
 	// The type of resource to tag. Currently, the resource types that support tagging
 	// on creation are: capacity-reservation | carrier-gateway | client-vpn-endpoint
-	// | customer-gateway | dedicated-host | dhcp-options | export-image-task |
-	// export-instance-task | fleet | fpga-image | host-reservation | import-image-task
-	// | import-snapshot-task | instance | internet-gateway | ipv4pool-ec2 | ipv6pool-ec2
-	// | key-pair | launch-template | placement-group | prefix-list | natgateway
-	// | network-acl | route-table | security-group | spot-fleet-request | spot-instances-request
+	// | customer-gateway | dedicated-host | dhcp-options | egress-only-internet-gateway
+	// | elastic-ip | elastic-gpu | export-image-task | export-instance-task | fleet
+	// | fpga-image | host-reservation | image| import-image-task | import-snapshot-task
+	// | instance | internet-gateway | ipv4pool-ec2 | ipv6pool-ec2 | key-pair |
+	// launch-template | local-gateway-route-table-vpc-association | placement-group
+	// | prefix-list | natgateway | network-acl | network-interface | reserved-instances
+	// |route-table | security-group| snapshot | spot-fleet-request | spot-instances-request
 	// | snapshot | subnet | traffic-mirror-filter | traffic-mirror-session | traffic-mirror-target
-	// | transit-gateway | transit-gateway-attachment | transit-gateway-route-table
-	// | volume |vpc | vpc-peering-connection | vpc-endpoint (for interface and
-	// gateway endpoints) | vpc-endpoint-service (for AWS PrivateLink) | vpc-flow-log
-	// | vpn-connection | vpn-gateway.
+	// | transit-gateway | transit-gateway-attachment | transit-gateway-multicast-domain
+	// | transit-gateway-route-table | volume |vpc | vpc-peering-connection | vpc-endpoint
+	// (for interface and gateway endpoints) | vpc-endpoint-service (for AWS PrivateLink)
+	// | vpc-flow-log | vpn-connection | vpn-gateway.
 	//
 	// To tag a resource after it has been created, see CreateTags (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
 	ResourceType *string `locationName:"resourceType" type:"string" enum:"ResourceType"`
@@ -111564,6 +115849,66 @@ func (s *TransitGatewayAttachmentAssociation) SetTransitGatewayRouteTableId(v st
 	return s
 }
 
+// The BGP configuration information.
+type TransitGatewayAttachmentBgpConfiguration struct {
+	_ struct{} `type:"structure"`
+
+	// The BGP status.
+	BgpStatus *string `locationName:"bgpStatus" type:"string" enum:"BgpStatus"`
+
+	// The interior BGP peer IP address for the appliance.
+	PeerAddress *string `locationName:"peerAddress" type:"string"`
+
+	// The peer Autonomous System Number (ASN).
+	PeerAsn *int64 `locationName:"peerAsn" type:"long"`
+
+	// The interior BGP peer IP address for the transit gateway.
+	TransitGatewayAddress *string `locationName:"transitGatewayAddress" type:"string"`
+
+	// The transit gateway Autonomous System Number (ASN).
+	TransitGatewayAsn *int64 `locationName:"transitGatewayAsn" type:"long"`
+}
+
+// String returns the string representation
+func (s TransitGatewayAttachmentBgpConfiguration) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayAttachmentBgpConfiguration) GoString() string {
+	return s.String()
+}
+
+// SetBgpStatus sets the BgpStatus field's value.
+func (s *TransitGatewayAttachmentBgpConfiguration) SetBgpStatus(v string) *TransitGatewayAttachmentBgpConfiguration {
+	s.BgpStatus = &v
+	return s
+}
+
+// SetPeerAddress sets the PeerAddress field's value.
+func (s *TransitGatewayAttachmentBgpConfiguration) SetPeerAddress(v string) *TransitGatewayAttachmentBgpConfiguration {
+	s.PeerAddress = &v
+	return s
+}
+
+// SetPeerAsn sets the PeerAsn field's value.
+func (s *TransitGatewayAttachmentBgpConfiguration) SetPeerAsn(v int64) *TransitGatewayAttachmentBgpConfiguration {
+	s.PeerAsn = &v
+	return s
+}
+
+// SetTransitGatewayAddress sets the TransitGatewayAddress field's value.
+func (s *TransitGatewayAttachmentBgpConfiguration) SetTransitGatewayAddress(v string) *TransitGatewayAttachmentBgpConfiguration {
+	s.TransitGatewayAddress = &v
+	return s
+}
+
+// SetTransitGatewayAsn sets the TransitGatewayAsn field's value.
+func (s *TransitGatewayAttachmentBgpConfiguration) SetTransitGatewayAsn(v int64) *TransitGatewayAttachmentBgpConfiguration {
+	s.TransitGatewayAsn = &v
+	return s
+}
+
 // Describes a propagation route table.
 type TransitGatewayAttachmentPropagation struct {
 	_ struct{} `type:"structure"`
@@ -111594,6 +115939,261 @@ func (s *TransitGatewayAttachmentPropagation) SetState(v string) *TransitGateway
 // SetTransitGatewayRouteTableId sets the TransitGatewayRouteTableId field's value.
 func (s *TransitGatewayAttachmentPropagation) SetTransitGatewayRouteTableId(v string) *TransitGatewayAttachmentPropagation {
 	s.TransitGatewayRouteTableId = &v
+	return s
+}
+
+// Describes a transit gateway Connect attachment.
+type TransitGatewayConnect struct {
+	_ struct{} `type:"structure"`
+
+	// The creation time.
+	CreationTime *time.Time `locationName:"creationTime" type:"timestamp"`
+
+	// The Connect attachment options.
+	Options *TransitGatewayConnectOptions `locationName:"options" type:"structure"`
+
+	// The state of the attachment.
+	State *string `locationName:"state" type:"string" enum:"TransitGatewayAttachmentState"`
+
+	// The tags for the attachment.
+	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
+
+	// The ID of the Connect attachment.
+	TransitGatewayAttachmentId *string `locationName:"transitGatewayAttachmentId" type:"string"`
+
+	// The ID of the transit gateway.
+	TransitGatewayId *string `locationName:"transitGatewayId" type:"string"`
+
+	// The ID of the attachment from which the Connect attachment was created.
+	TransportTransitGatewayAttachmentId *string `locationName:"transportTransitGatewayAttachmentId" type:"string"`
+}
+
+// String returns the string representation
+func (s TransitGatewayConnect) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayConnect) GoString() string {
+	return s.String()
+}
+
+// SetCreationTime sets the CreationTime field's value.
+func (s *TransitGatewayConnect) SetCreationTime(v time.Time) *TransitGatewayConnect {
+	s.CreationTime = &v
+	return s
+}
+
+// SetOptions sets the Options field's value.
+func (s *TransitGatewayConnect) SetOptions(v *TransitGatewayConnectOptions) *TransitGatewayConnect {
+	s.Options = v
+	return s
+}
+
+// SetState sets the State field's value.
+func (s *TransitGatewayConnect) SetState(v string) *TransitGatewayConnect {
+	s.State = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *TransitGatewayConnect) SetTags(v []*Tag) *TransitGatewayConnect {
+	s.Tags = v
+	return s
+}
+
+// SetTransitGatewayAttachmentId sets the TransitGatewayAttachmentId field's value.
+func (s *TransitGatewayConnect) SetTransitGatewayAttachmentId(v string) *TransitGatewayConnect {
+	s.TransitGatewayAttachmentId = &v
+	return s
+}
+
+// SetTransitGatewayId sets the TransitGatewayId field's value.
+func (s *TransitGatewayConnect) SetTransitGatewayId(v string) *TransitGatewayConnect {
+	s.TransitGatewayId = &v
+	return s
+}
+
+// SetTransportTransitGatewayAttachmentId sets the TransportTransitGatewayAttachmentId field's value.
+func (s *TransitGatewayConnect) SetTransportTransitGatewayAttachmentId(v string) *TransitGatewayConnect {
+	s.TransportTransitGatewayAttachmentId = &v
+	return s
+}
+
+// Describes the Connect attachment options.
+type TransitGatewayConnectOptions struct {
+	_ struct{} `type:"structure"`
+
+	// The tunnel protocol.
+	Protocol *string `locationName:"protocol" type:"string" enum:"ProtocolValue"`
+}
+
+// String returns the string representation
+func (s TransitGatewayConnectOptions) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayConnectOptions) GoString() string {
+	return s.String()
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *TransitGatewayConnectOptions) SetProtocol(v string) *TransitGatewayConnectOptions {
+	s.Protocol = &v
+	return s
+}
+
+// Describes a transit gateway Connect peer.
+type TransitGatewayConnectPeer struct {
+	_ struct{} `type:"structure"`
+
+	// The Connect peer details.
+	ConnectPeerConfiguration *TransitGatewayConnectPeerConfiguration `locationName:"connectPeerConfiguration" type:"structure"`
+
+	// The creation time.
+	CreationTime *time.Time `locationName:"creationTime" type:"timestamp"`
+
+	// The state of the Connect peer.
+	State *string `locationName:"state" type:"string" enum:"TransitGatewayConnectPeerState"`
+
+	// The tags for the Connect peer.
+	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
+
+	// The ID of the Connect attachment.
+	TransitGatewayAttachmentId *string `locationName:"transitGatewayAttachmentId" type:"string"`
+
+	// The ID of the Connect peer.
+	TransitGatewayConnectPeerId *string `locationName:"transitGatewayConnectPeerId" type:"string"`
+}
+
+// String returns the string representation
+func (s TransitGatewayConnectPeer) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayConnectPeer) GoString() string {
+	return s.String()
+}
+
+// SetConnectPeerConfiguration sets the ConnectPeerConfiguration field's value.
+func (s *TransitGatewayConnectPeer) SetConnectPeerConfiguration(v *TransitGatewayConnectPeerConfiguration) *TransitGatewayConnectPeer {
+	s.ConnectPeerConfiguration = v
+	return s
+}
+
+// SetCreationTime sets the CreationTime field's value.
+func (s *TransitGatewayConnectPeer) SetCreationTime(v time.Time) *TransitGatewayConnectPeer {
+	s.CreationTime = &v
+	return s
+}
+
+// SetState sets the State field's value.
+func (s *TransitGatewayConnectPeer) SetState(v string) *TransitGatewayConnectPeer {
+	s.State = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *TransitGatewayConnectPeer) SetTags(v []*Tag) *TransitGatewayConnectPeer {
+	s.Tags = v
+	return s
+}
+
+// SetTransitGatewayAttachmentId sets the TransitGatewayAttachmentId field's value.
+func (s *TransitGatewayConnectPeer) SetTransitGatewayAttachmentId(v string) *TransitGatewayConnectPeer {
+	s.TransitGatewayAttachmentId = &v
+	return s
+}
+
+// SetTransitGatewayConnectPeerId sets the TransitGatewayConnectPeerId field's value.
+func (s *TransitGatewayConnectPeer) SetTransitGatewayConnectPeerId(v string) *TransitGatewayConnectPeer {
+	s.TransitGatewayConnectPeerId = &v
+	return s
+}
+
+// Describes the Connect peer details.
+type TransitGatewayConnectPeerConfiguration struct {
+	_ struct{} `type:"structure"`
+
+	// The BGP configuration details.
+	BgpConfigurations []*TransitGatewayAttachmentBgpConfiguration `locationName:"bgpConfigurations" locationNameList:"item" type:"list"`
+
+	// The range of interior BGP peer IP addresses.
+	InsideCidrBlocks []*string `locationName:"insideCidrBlocks" locationNameList:"item" type:"list"`
+
+	// The Connect peer IP address on the appliance side of the tunnel.
+	PeerAddress *string `locationName:"peerAddress" type:"string"`
+
+	// The tunnel protocol.
+	Protocol *string `locationName:"protocol" type:"string" enum:"ProtocolValue"`
+
+	// The Connect peer IP address on the transit gateway side of the tunnel.
+	TransitGatewayAddress *string `locationName:"transitGatewayAddress" type:"string"`
+}
+
+// String returns the string representation
+func (s TransitGatewayConnectPeerConfiguration) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayConnectPeerConfiguration) GoString() string {
+	return s.String()
+}
+
+// SetBgpConfigurations sets the BgpConfigurations field's value.
+func (s *TransitGatewayConnectPeerConfiguration) SetBgpConfigurations(v []*TransitGatewayAttachmentBgpConfiguration) *TransitGatewayConnectPeerConfiguration {
+	s.BgpConfigurations = v
+	return s
+}
+
+// SetInsideCidrBlocks sets the InsideCidrBlocks field's value.
+func (s *TransitGatewayConnectPeerConfiguration) SetInsideCidrBlocks(v []*string) *TransitGatewayConnectPeerConfiguration {
+	s.InsideCidrBlocks = v
+	return s
+}
+
+// SetPeerAddress sets the PeerAddress field's value.
+func (s *TransitGatewayConnectPeerConfiguration) SetPeerAddress(v string) *TransitGatewayConnectPeerConfiguration {
+	s.PeerAddress = &v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *TransitGatewayConnectPeerConfiguration) SetProtocol(v string) *TransitGatewayConnectPeerConfiguration {
+	s.Protocol = &v
+	return s
+}
+
+// SetTransitGatewayAddress sets the TransitGatewayAddress field's value.
+func (s *TransitGatewayConnectPeerConfiguration) SetTransitGatewayAddress(v string) *TransitGatewayConnectPeerConfiguration {
+	s.TransitGatewayAddress = &v
+	return s
+}
+
+// The BGP options for the Connect attachment.
+type TransitGatewayConnectRequestBgpOptions struct {
+	_ struct{} `type:"structure"`
+
+	// The peer Autonomous System Number (ASN).
+	PeerAsn *int64 `type:"long"`
+}
+
+// String returns the string representation
+func (s TransitGatewayConnectRequestBgpOptions) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayConnectRequestBgpOptions) GoString() string {
+	return s.String()
+}
+
+// SetPeerAsn sets the PeerAsn field's value.
+func (s *TransitGatewayConnectRequestBgpOptions) SetPeerAsn(v int64) *TransitGatewayConnectRequestBgpOptions {
+	s.PeerAsn = &v
 	return s
 }
 
@@ -111688,6 +116288,12 @@ type TransitGatewayMulticastDomain struct {
 	// The time the transit gateway multicast domain was created.
 	CreationTime *time.Time `locationName:"creationTime" type:"timestamp"`
 
+	// The options for the transit gateway multicast domain.
+	Options *TransitGatewayMulticastDomainOptions `locationName:"options" type:"structure"`
+
+	// The ID of the AWS account that owns the transit gateway multiicast domain.
+	OwnerId *string `locationName:"ownerId" type:"string"`
+
 	// The state of the transit gateway multicast domain.
 	State *string `locationName:"state" type:"string" enum:"TransitGatewayMulticastDomainState"`
 
@@ -111696,6 +116302,9 @@ type TransitGatewayMulticastDomain struct {
 
 	// The ID of the transit gateway.
 	TransitGatewayId *string `locationName:"transitGatewayId" type:"string"`
+
+	// The Amazon Resource Name (ARN) of the transit gateway multicast domain.
+	TransitGatewayMulticastDomainArn *string `locationName:"transitGatewayMulticastDomainArn" type:"string"`
 
 	// The ID of the transit gateway multicast domain.
 	TransitGatewayMulticastDomainId *string `locationName:"transitGatewayMulticastDomainId" type:"string"`
@@ -111717,6 +116326,18 @@ func (s *TransitGatewayMulticastDomain) SetCreationTime(v time.Time) *TransitGat
 	return s
 }
 
+// SetOptions sets the Options field's value.
+func (s *TransitGatewayMulticastDomain) SetOptions(v *TransitGatewayMulticastDomainOptions) *TransitGatewayMulticastDomain {
+	s.Options = v
+	return s
+}
+
+// SetOwnerId sets the OwnerId field's value.
+func (s *TransitGatewayMulticastDomain) SetOwnerId(v string) *TransitGatewayMulticastDomain {
+	s.OwnerId = &v
+	return s
+}
+
 // SetState sets the State field's value.
 func (s *TransitGatewayMulticastDomain) SetState(v string) *TransitGatewayMulticastDomain {
 	s.State = &v
@@ -111735,6 +116356,12 @@ func (s *TransitGatewayMulticastDomain) SetTransitGatewayId(v string) *TransitGa
 	return s
 }
 
+// SetTransitGatewayMulticastDomainArn sets the TransitGatewayMulticastDomainArn field's value.
+func (s *TransitGatewayMulticastDomain) SetTransitGatewayMulticastDomainArn(v string) *TransitGatewayMulticastDomain {
+	s.TransitGatewayMulticastDomainArn = &v
+	return s
+}
+
 // SetTransitGatewayMulticastDomainId sets the TransitGatewayMulticastDomainId field's value.
 func (s *TransitGatewayMulticastDomain) SetTransitGatewayMulticastDomainId(v string) *TransitGatewayMulticastDomain {
 	s.TransitGatewayMulticastDomainId = &v
@@ -111747,6 +116374,10 @@ type TransitGatewayMulticastDomainAssociation struct {
 
 	// The ID of the resource.
 	ResourceId *string `locationName:"resourceId" type:"string"`
+
+	// The ID of the AWS account that owns the transit gateway multicast domain
+	// association resource.
+	ResourceOwnerId *string `locationName:"resourceOwnerId" type:"string"`
 
 	// The type of resource, for example a VPC attachment.
 	ResourceType *string `locationName:"resourceType" type:"string" enum:"TransitGatewayAttachmentResourceType"`
@@ -111774,6 +116405,12 @@ func (s *TransitGatewayMulticastDomainAssociation) SetResourceId(v string) *Tran
 	return s
 }
 
+// SetResourceOwnerId sets the ResourceOwnerId field's value.
+func (s *TransitGatewayMulticastDomainAssociation) SetResourceOwnerId(v string) *TransitGatewayMulticastDomainAssociation {
+	s.ResourceOwnerId = &v
+	return s
+}
+
 // SetResourceType sets the ResourceType field's value.
 func (s *TransitGatewayMulticastDomainAssociation) SetResourceType(v string) *TransitGatewayMulticastDomainAssociation {
 	s.ResourceType = &v
@@ -111798,6 +116435,9 @@ type TransitGatewayMulticastDomainAssociations struct {
 
 	// The ID of the resource.
 	ResourceId *string `locationName:"resourceId" type:"string"`
+
+	// The ID of the AWS account that owns the resource.
+	ResourceOwnerId *string `locationName:"resourceOwnerId" type:"string"`
 
 	// The type of resource, for example a VPC attachment.
 	ResourceType *string `locationName:"resourceType" type:"string" enum:"TransitGatewayAttachmentResourceType"`
@@ -111828,6 +116468,12 @@ func (s *TransitGatewayMulticastDomainAssociations) SetResourceId(v string) *Tra
 	return s
 }
 
+// SetResourceOwnerId sets the ResourceOwnerId field's value.
+func (s *TransitGatewayMulticastDomainAssociations) SetResourceOwnerId(v string) *TransitGatewayMulticastDomainAssociations {
+	s.ResourceOwnerId = &v
+	return s
+}
+
 // SetResourceType sets the ResourceType field's value.
 func (s *TransitGatewayMulticastDomainAssociations) SetResourceType(v string) *TransitGatewayMulticastDomainAssociations {
 	s.ResourceType = &v
@@ -111852,6 +116498,51 @@ func (s *TransitGatewayMulticastDomainAssociations) SetTransitGatewayMulticastDo
 	return s
 }
 
+// Describes the options for a transit gateway multicast domain.
+type TransitGatewayMulticastDomainOptions struct {
+	_ struct{} `type:"structure"`
+
+	// Indicates whether to automatically cross-account subnet associations that
+	// are associated with the transit gateway multicast domain.
+	AutoAcceptSharedAssociations *string `locationName:"autoAcceptSharedAssociations" type:"string" enum:"AutoAcceptSharedAssociationsValue"`
+
+	// Indicates whether Internet Group Management Protocol (IGMP) version 2 is
+	// turned on for the transit gateway multicast domain.
+	Igmpv2Support *string `locationName:"igmpv2Support" type:"string" enum:"Igmpv2SupportValue"`
+
+	// Indicates whether support for statically configuring transit gateway multicast
+	// group sources is turned on.
+	StaticSourcesSupport *string `locationName:"staticSourcesSupport" type:"string" enum:"StaticSourcesSupportValue"`
+}
+
+// String returns the string representation
+func (s TransitGatewayMulticastDomainOptions) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TransitGatewayMulticastDomainOptions) GoString() string {
+	return s.String()
+}
+
+// SetAutoAcceptSharedAssociations sets the AutoAcceptSharedAssociations field's value.
+func (s *TransitGatewayMulticastDomainOptions) SetAutoAcceptSharedAssociations(v string) *TransitGatewayMulticastDomainOptions {
+	s.AutoAcceptSharedAssociations = &v
+	return s
+}
+
+// SetIgmpv2Support sets the Igmpv2Support field's value.
+func (s *TransitGatewayMulticastDomainOptions) SetIgmpv2Support(v string) *TransitGatewayMulticastDomainOptions {
+	s.Igmpv2Support = &v
+	return s
+}
+
+// SetStaticSourcesSupport sets the StaticSourcesSupport field's value.
+func (s *TransitGatewayMulticastDomainOptions) SetStaticSourcesSupport(v string) *TransitGatewayMulticastDomainOptions {
+	s.StaticSourcesSupport = &v
+	return s
+}
+
 // Describes the transit gateway multicast group resources.
 type TransitGatewayMulticastGroup struct {
 	_ struct{} `type:"structure"`
@@ -111873,6 +116564,10 @@ type TransitGatewayMulticastGroup struct {
 
 	// The ID of the resource.
 	ResourceId *string `locationName:"resourceId" type:"string"`
+
+	// The ID of the AWS account that owns the transit gateway multicast domain
+	// group resource.
+	ResourceOwnerId *string `locationName:"resourceOwnerId" type:"string"`
 
 	// The type of resource, for example a VPC attachment.
 	ResourceType *string `locationName:"resourceType" type:"string" enum:"TransitGatewayAttachmentResourceType"`
@@ -111930,6 +116625,12 @@ func (s *TransitGatewayMulticastGroup) SetNetworkInterfaceId(v string) *TransitG
 // SetResourceId sets the ResourceId field's value.
 func (s *TransitGatewayMulticastGroup) SetResourceId(v string) *TransitGatewayMulticastGroup {
 	s.ResourceId = &v
+	return s
+}
+
+// SetResourceOwnerId sets the ResourceOwnerId field's value.
+func (s *TransitGatewayMulticastGroup) SetResourceOwnerId(v string) *TransitGatewayMulticastGroup {
+	s.ResourceOwnerId = &v
 	return s
 }
 
@@ -112074,6 +116775,9 @@ type TransitGatewayOptions struct {
 	// The ID of the default propagation route table.
 	PropagationDefaultRouteTableId *string `locationName:"propagationDefaultRouteTableId" type:"string"`
 
+	// The transit gateway CIDR blocks.
+	TransitGatewayCidrBlocks []*string `locationName:"transitGatewayCidrBlocks" locationNameList:"item" type:"list"`
+
 	// Indicates whether Equal Cost Multipath Protocol support is enabled.
 	VpnEcmpSupport *string `locationName:"vpnEcmpSupport" type:"string" enum:"VpnEcmpSupportValue"`
 }
@@ -112133,6 +116837,12 @@ func (s *TransitGatewayOptions) SetMulticastSupport(v string) *TransitGatewayOpt
 // SetPropagationDefaultRouteTableId sets the PropagationDefaultRouteTableId field's value.
 func (s *TransitGatewayOptions) SetPropagationDefaultRouteTableId(v string) *TransitGatewayOptions {
 	s.PropagationDefaultRouteTableId = &v
+	return s
+}
+
+// SetTransitGatewayCidrBlocks sets the TransitGatewayCidrBlocks field's value.
+func (s *TransitGatewayOptions) SetTransitGatewayCidrBlocks(v []*string) *TransitGatewayOptions {
+	s.TransitGatewayCidrBlocks = v
 	return s
 }
 
@@ -112419,6 +117129,11 @@ type TransitGatewayRequestOptions struct {
 	// Indicates whether multicast is enabled on the transit gateway
 	MulticastSupport *string `type:"string" enum:"MulticastSupportValue"`
 
+	// One or more IPv4 or IPv6 CIDR blocks for the transit gateway. Must be a size
+	// /24 CIDR block or larger for IPv4, or a size /64 CIDR block or larger for
+	// IPv6.
+	TransitGatewayCidrBlocks []*string `locationNameList:"item" type:"list"`
+
 	// Enable or disable Equal Cost Multipath Protocol support. Enabled by default.
 	VpnEcmpSupport *string `type:"string" enum:"VpnEcmpSupportValue"`
 }
@@ -112466,6 +117181,12 @@ func (s *TransitGatewayRequestOptions) SetDnsSupport(v string) *TransitGatewayRe
 // SetMulticastSupport sets the MulticastSupport field's value.
 func (s *TransitGatewayRequestOptions) SetMulticastSupport(v string) *TransitGatewayRequestOptions {
 	s.MulticastSupport = &v
+	return s
+}
+
+// SetTransitGatewayCidrBlocks sets the TransitGatewayCidrBlocks field's value.
+func (s *TransitGatewayRequestOptions) SetTransitGatewayCidrBlocks(v []*string) *TransitGatewayRequestOptions {
+	s.TransitGatewayCidrBlocks = v
 	return s
 }
 
@@ -114038,22 +118759,10 @@ type Volume struct {
 	// Indicates whether the volume was created using fast snapshot restore.
 	FastRestored *bool `locationName:"fastRestored" type:"boolean"`
 
-	// The number of I/O operations per second (IOPS) that the volume supports.
-	// For Provisioned IOPS SSD volumes, this represents the number of IOPS that
-	// are provisioned for the volume. For General Purpose SSD volumes, this represents
-	// the baseline performance of the volume and the rate at which the volume accumulates
-	// I/O credits for bursting. For more information, see Amazon EBS volume types
-	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
-	//
-	// Constraints: Range is 100-16,000 IOPS for gp2 volumes and 100 to 64,000 IOPS
-	// for io1 and io2 volumes, in most Regions. The maximum IOPS for io1 and io2
-	// of 64,000 is guaranteed only on Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
-	// Other instance families guarantee performance up to 32,000 IOPS.
-	//
-	// Condition: This parameter is required for requests to create io1 and io2
-	// volumes; it is not used in requests to create gp2, st1, sc1, or standard
-	// volumes.
+	// The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes,
+	// this represents the number of IOPS that are provisioned for the volume. For
+	// gp2 volumes, this represents the baseline performance of the volume and the
+	// rate at which the volume accumulates I/O credits for bursting.
 	Iops *int64 `locationName:"iops" type:"integer"`
 
 	// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS)
@@ -114079,12 +118788,13 @@ type Volume struct {
 	// Any tags assigned to the volume.
 	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
 
+	// The throughput that the volume supports, in MiB/s.
+	Throughput *int64 `locationName:"throughput" type:"integer"`
+
 	// The ID of the volume.
 	VolumeId *string `locationName:"volumeId" type:"string"`
 
-	// The volume type. This can be gp2 for General Purpose SSD, io1 or io2 for
-	// Provisioned IOPS SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD,
-	// or standard for Magnetic volumes.
+	// The volume type.
 	VolumeType *string `locationName:"volumeType" type:"string" enum:"VolumeType"`
 }
 
@@ -114173,6 +118883,12 @@ func (s *Volume) SetState(v string) *Volume {
 // SetTags sets the Tags field's value.
 func (s *Volume) SetTags(v []*Tag) *Volume {
 	s.Tags = v
+	return s
+}
+
+// SetThroughput sets the Throughput field's value.
+func (s *Volume) SetThroughput(v int64) *Volume {
+	s.Throughput = &v
 	return s
 }
 
@@ -114312,8 +119028,14 @@ type VolumeModification struct {
 	// The original IOPS rate of the volume.
 	OriginalIops *int64 `locationName:"originalIops" type:"integer"`
 
+	// The original setting for Amazon EBS Multi-Attach.
+	OriginalMultiAttachEnabled *bool `locationName:"originalMultiAttachEnabled" type:"boolean"`
+
 	// The original size of the volume, in GiB.
 	OriginalSize *int64 `locationName:"originalSize" type:"integer"`
+
+	// The original throughput of the volume, in MiB/s.
+	OriginalThroughput *int64 `locationName:"originalThroughput" type:"integer"`
 
 	// The original EBS volume type of the volume.
 	OriginalVolumeType *string `locationName:"originalVolumeType" type:"string" enum:"VolumeType"`
@@ -114330,8 +119052,14 @@ type VolumeModification struct {
 	// The target IOPS rate of the volume.
 	TargetIops *int64 `locationName:"targetIops" type:"integer"`
 
+	// The target setting for Amazon EBS Multi-Attach.
+	TargetMultiAttachEnabled *bool `locationName:"targetMultiAttachEnabled" type:"boolean"`
+
 	// The target size of the volume, in GiB.
 	TargetSize *int64 `locationName:"targetSize" type:"integer"`
+
+	// The target throughput of the volume, in MiB/s.
+	TargetThroughput *int64 `locationName:"targetThroughput" type:"integer"`
 
 	// The target EBS volume type of the volume.
 	TargetVolumeType *string `locationName:"targetVolumeType" type:"string" enum:"VolumeType"`
@@ -114368,9 +119096,21 @@ func (s *VolumeModification) SetOriginalIops(v int64) *VolumeModification {
 	return s
 }
 
+// SetOriginalMultiAttachEnabled sets the OriginalMultiAttachEnabled field's value.
+func (s *VolumeModification) SetOriginalMultiAttachEnabled(v bool) *VolumeModification {
+	s.OriginalMultiAttachEnabled = &v
+	return s
+}
+
 // SetOriginalSize sets the OriginalSize field's value.
 func (s *VolumeModification) SetOriginalSize(v int64) *VolumeModification {
 	s.OriginalSize = &v
+	return s
+}
+
+// SetOriginalThroughput sets the OriginalThroughput field's value.
+func (s *VolumeModification) SetOriginalThroughput(v int64) *VolumeModification {
+	s.OriginalThroughput = &v
 	return s
 }
 
@@ -114404,9 +119144,21 @@ func (s *VolumeModification) SetTargetIops(v int64) *VolumeModification {
 	return s
 }
 
+// SetTargetMultiAttachEnabled sets the TargetMultiAttachEnabled field's value.
+func (s *VolumeModification) SetTargetMultiAttachEnabled(v bool) *VolumeModification {
+	s.TargetMultiAttachEnabled = &v
+	return s
+}
+
 // SetTargetSize sets the TargetSize field's value.
 func (s *VolumeModification) SetTargetSize(v int64) *VolumeModification {
 	s.TargetSize = &v
+	return s
+}
+
+// SetTargetThroughput sets the TargetThroughput field's value.
+func (s *VolumeModification) SetTargetThroughput(v int64) *VolumeModification {
+	s.TargetThroughput = &v
 	return s
 }
 
@@ -116420,6 +121172,26 @@ func AllowsMultipleInstanceTypes_Values() []string {
 }
 
 const (
+	// AnalysisStatusRunning is a AnalysisStatus enum value
+	AnalysisStatusRunning = "running"
+
+	// AnalysisStatusSucceeded is a AnalysisStatus enum value
+	AnalysisStatusSucceeded = "succeeded"
+
+	// AnalysisStatusFailed is a AnalysisStatus enum value
+	AnalysisStatusFailed = "failed"
+)
+
+// AnalysisStatus_Values returns all elements of the AnalysisStatus enum
+func AnalysisStatus_Values() []string {
+	return []string{
+		AnalysisStatusRunning,
+		AnalysisStatusSucceeded,
+		AnalysisStatusFailed,
+	}
+}
+
+const (
 	// ApplianceModeSupportValueEnable is a ApplianceModeSupportValue enum value
 	ApplianceModeSupportValueEnable = "enable"
 
@@ -116540,6 +121312,22 @@ func AttachmentStatus_Values() []string {
 }
 
 const (
+	// AutoAcceptSharedAssociationsValueEnable is a AutoAcceptSharedAssociationsValue enum value
+	AutoAcceptSharedAssociationsValueEnable = "enable"
+
+	// AutoAcceptSharedAssociationsValueDisable is a AutoAcceptSharedAssociationsValue enum value
+	AutoAcceptSharedAssociationsValueDisable = "disable"
+)
+
+// AutoAcceptSharedAssociationsValue_Values returns all elements of the AutoAcceptSharedAssociationsValue enum
+func AutoAcceptSharedAssociationsValue_Values() []string {
+	return []string{
+		AutoAcceptSharedAssociationsValueEnable,
+		AutoAcceptSharedAssociationsValueDisable,
+	}
+}
+
+const (
 	// AutoAcceptSharedAttachmentsValueEnable is a AutoAcceptSharedAttachmentsValue enum value
 	AutoAcceptSharedAttachmentsValueEnable = "enable"
 
@@ -116648,6 +121436,22 @@ func BatchState_Values() []string {
 		BatchStateCancelledRunning,
 		BatchStateCancelledTerminating,
 		BatchStateModifying,
+	}
+}
+
+const (
+	// BgpStatusUp is a BgpStatus enum value
+	BgpStatusUp = "up"
+
+	// BgpStatusDown is a BgpStatus enum value
+	BgpStatusDown = "down"
+)
+
+// BgpStatus_Values returns all elements of the BgpStatus enum
+func BgpStatus_Values() []string {
+	return []string{
+		BgpStatusUp,
+		BgpStatusDown,
 	}
 }
 
@@ -117968,6 +122772,22 @@ func IamInstanceProfileAssociationState_Values() []string {
 }
 
 const (
+	// Igmpv2SupportValueEnable is a Igmpv2SupportValue enum value
+	Igmpv2SupportValueEnable = "enable"
+
+	// Igmpv2SupportValueDisable is a Igmpv2SupportValue enum value
+	Igmpv2SupportValueDisable = "disable"
+)
+
+// Igmpv2SupportValue_Values returns all elements of the Igmpv2SupportValue enum
+func Igmpv2SupportValue_Values() []string {
+	return []string{
+		Igmpv2SupportValueEnable,
+		Igmpv2SupportValueDisable,
+	}
+}
+
+const (
 	// ImageAttributeNameDescription is a ImageAttributeName enum value
 	ImageAttributeNameDescription = "description"
 
@@ -118501,6 +123321,33 @@ const (
 	// InstanceTypeR5a24xlarge is a InstanceType enum value
 	InstanceTypeR5a24xlarge = "r5a.24xlarge"
 
+	// InstanceTypeR5bLarge is a InstanceType enum value
+	InstanceTypeR5bLarge = "r5b.large"
+
+	// InstanceTypeR5bXlarge is a InstanceType enum value
+	InstanceTypeR5bXlarge = "r5b.xlarge"
+
+	// InstanceTypeR5b2xlarge is a InstanceType enum value
+	InstanceTypeR5b2xlarge = "r5b.2xlarge"
+
+	// InstanceTypeR5b4xlarge is a InstanceType enum value
+	InstanceTypeR5b4xlarge = "r5b.4xlarge"
+
+	// InstanceTypeR5b8xlarge is a InstanceType enum value
+	InstanceTypeR5b8xlarge = "r5b.8xlarge"
+
+	// InstanceTypeR5b12xlarge is a InstanceType enum value
+	InstanceTypeR5b12xlarge = "r5b.12xlarge"
+
+	// InstanceTypeR5b16xlarge is a InstanceType enum value
+	InstanceTypeR5b16xlarge = "r5b.16xlarge"
+
+	// InstanceTypeR5b24xlarge is a InstanceType enum value
+	InstanceTypeR5b24xlarge = "r5b.24xlarge"
+
+	// InstanceTypeR5bMetal is a InstanceType enum value
+	InstanceTypeR5bMetal = "r5b.metal"
+
 	// InstanceTypeR5dLarge is a InstanceType enum value
 	InstanceTypeR5dLarge = "r5d.large"
 
@@ -118849,6 +123696,9 @@ const (
 	// InstanceTypeC5n18xlarge is a InstanceType enum value
 	InstanceTypeC5n18xlarge = "c5n.18xlarge"
 
+	// InstanceTypeC5nMetal is a InstanceType enum value
+	InstanceTypeC5nMetal = "c5n.metal"
+
 	// InstanceTypeC6gMetal is a InstanceType enum value
 	InstanceTypeC6gMetal = "c6g.metal"
 
@@ -118903,6 +123753,30 @@ const (
 	// InstanceTypeC6gd16xlarge is a InstanceType enum value
 	InstanceTypeC6gd16xlarge = "c6gd.16xlarge"
 
+	// InstanceTypeC6gnMedium is a InstanceType enum value
+	InstanceTypeC6gnMedium = "c6gn.medium"
+
+	// InstanceTypeC6gnLarge is a InstanceType enum value
+	InstanceTypeC6gnLarge = "c6gn.large"
+
+	// InstanceTypeC6gnXlarge is a InstanceType enum value
+	InstanceTypeC6gnXlarge = "c6gn.xlarge"
+
+	// InstanceTypeC6gn2xlarge is a InstanceType enum value
+	InstanceTypeC6gn2xlarge = "c6gn.2xlarge"
+
+	// InstanceTypeC6gn4xlarge is a InstanceType enum value
+	InstanceTypeC6gn4xlarge = "c6gn.4xlarge"
+
+	// InstanceTypeC6gn8xlarge is a InstanceType enum value
+	InstanceTypeC6gn8xlarge = "c6gn.8xlarge"
+
+	// InstanceTypeC6gn12xlarge is a InstanceType enum value
+	InstanceTypeC6gn12xlarge = "c6gn.12xlarge"
+
+	// InstanceTypeC6gn16xlarge is a InstanceType enum value
+	InstanceTypeC6gn16xlarge = "c6gn.16xlarge"
+
 	// InstanceTypeCc14xlarge is a InstanceType enum value
 	InstanceTypeCc14xlarge = "cc1.4xlarge"
 
@@ -118926,6 +123800,15 @@ const (
 
 	// InstanceTypeG3sXlarge is a InstanceType enum value
 	InstanceTypeG3sXlarge = "g3s.xlarge"
+
+	// InstanceTypeG4ad4xlarge is a InstanceType enum value
+	InstanceTypeG4ad4xlarge = "g4ad.4xlarge"
+
+	// InstanceTypeG4ad8xlarge is a InstanceType enum value
+	InstanceTypeG4ad8xlarge = "g4ad.8xlarge"
+
+	// InstanceTypeG4ad16xlarge is a InstanceType enum value
+	InstanceTypeG4ad16xlarge = "g4ad.16xlarge"
 
 	// InstanceTypeG4dnXlarge is a InstanceType enum value
 	InstanceTypeG4dnXlarge = "g4dn.xlarge"
@@ -118986,6 +123869,36 @@ const (
 
 	// InstanceTypeD28xlarge is a InstanceType enum value
 	InstanceTypeD28xlarge = "d2.8xlarge"
+
+	// InstanceTypeD3Xlarge is a InstanceType enum value
+	InstanceTypeD3Xlarge = "d3.xlarge"
+
+	// InstanceTypeD32xlarge is a InstanceType enum value
+	InstanceTypeD32xlarge = "d3.2xlarge"
+
+	// InstanceTypeD34xlarge is a InstanceType enum value
+	InstanceTypeD34xlarge = "d3.4xlarge"
+
+	// InstanceTypeD38xlarge is a InstanceType enum value
+	InstanceTypeD38xlarge = "d3.8xlarge"
+
+	// InstanceTypeD3enXlarge is a InstanceType enum value
+	InstanceTypeD3enXlarge = "d3en.xlarge"
+
+	// InstanceTypeD3en2xlarge is a InstanceType enum value
+	InstanceTypeD3en2xlarge = "d3en.2xlarge"
+
+	// InstanceTypeD3en4xlarge is a InstanceType enum value
+	InstanceTypeD3en4xlarge = "d3en.4xlarge"
+
+	// InstanceTypeD3en6xlarge is a InstanceType enum value
+	InstanceTypeD3en6xlarge = "d3en.6xlarge"
+
+	// InstanceTypeD3en8xlarge is a InstanceType enum value
+	InstanceTypeD3en8xlarge = "d3en.8xlarge"
+
+	// InstanceTypeD3en12xlarge is a InstanceType enum value
+	InstanceTypeD3en12xlarge = "d3en.12xlarge"
 
 	// InstanceTypeF12xlarge is a InstanceType enum value
 	InstanceTypeF12xlarge = "f1.2xlarge"
@@ -119097,6 +124010,27 @@ const (
 
 	// InstanceTypeM5ad24xlarge is a InstanceType enum value
 	InstanceTypeM5ad24xlarge = "m5ad.24xlarge"
+
+	// InstanceTypeM5znLarge is a InstanceType enum value
+	InstanceTypeM5znLarge = "m5zn.large"
+
+	// InstanceTypeM5znXlarge is a InstanceType enum value
+	InstanceTypeM5znXlarge = "m5zn.xlarge"
+
+	// InstanceTypeM5zn2xlarge is a InstanceType enum value
+	InstanceTypeM5zn2xlarge = "m5zn.2xlarge"
+
+	// InstanceTypeM5zn3xlarge is a InstanceType enum value
+	InstanceTypeM5zn3xlarge = "m5zn.3xlarge"
+
+	// InstanceTypeM5zn6xlarge is a InstanceType enum value
+	InstanceTypeM5zn6xlarge = "m5zn.6xlarge"
+
+	// InstanceTypeM5zn12xlarge is a InstanceType enum value
+	InstanceTypeM5zn12xlarge = "m5zn.12xlarge"
+
+	// InstanceTypeM5znMetal is a InstanceType enum value
+	InstanceTypeM5znMetal = "m5zn.metal"
 
 	// InstanceTypeH12xlarge is a InstanceType enum value
 	InstanceTypeH12xlarge = "h1.2xlarge"
@@ -119325,6 +124259,9 @@ const (
 
 	// InstanceTypeM6gd16xlarge is a InstanceType enum value
 	InstanceTypeM6gd16xlarge = "m6gd.16xlarge"
+
+	// InstanceTypeMac1Metal is a InstanceType enum value
+	InstanceTypeMac1Metal = "mac1.metal"
 )
 
 // InstanceType_Values returns all elements of the InstanceType enum
@@ -119405,6 +124342,15 @@ func InstanceType_Values() []string {
 		InstanceTypeR5a12xlarge,
 		InstanceTypeR5a16xlarge,
 		InstanceTypeR5a24xlarge,
+		InstanceTypeR5bLarge,
+		InstanceTypeR5bXlarge,
+		InstanceTypeR5b2xlarge,
+		InstanceTypeR5b4xlarge,
+		InstanceTypeR5b8xlarge,
+		InstanceTypeR5b12xlarge,
+		InstanceTypeR5b16xlarge,
+		InstanceTypeR5b24xlarge,
+		InstanceTypeR5bMetal,
 		InstanceTypeR5dLarge,
 		InstanceTypeR5dXlarge,
 		InstanceTypeR5d2xlarge,
@@ -119521,6 +124467,7 @@ func InstanceType_Values() []string {
 		InstanceTypeC5n4xlarge,
 		InstanceTypeC5n9xlarge,
 		InstanceTypeC5n18xlarge,
+		InstanceTypeC5nMetal,
 		InstanceTypeC6gMetal,
 		InstanceTypeC6gMedium,
 		InstanceTypeC6gLarge,
@@ -119539,6 +124486,14 @@ func InstanceType_Values() []string {
 		InstanceTypeC6gd8xlarge,
 		InstanceTypeC6gd12xlarge,
 		InstanceTypeC6gd16xlarge,
+		InstanceTypeC6gnMedium,
+		InstanceTypeC6gnLarge,
+		InstanceTypeC6gnXlarge,
+		InstanceTypeC6gn2xlarge,
+		InstanceTypeC6gn4xlarge,
+		InstanceTypeC6gn8xlarge,
+		InstanceTypeC6gn12xlarge,
+		InstanceTypeC6gn16xlarge,
 		InstanceTypeCc14xlarge,
 		InstanceTypeCc28xlarge,
 		InstanceTypeG22xlarge,
@@ -119547,6 +124502,9 @@ func InstanceType_Values() []string {
 		InstanceTypeG38xlarge,
 		InstanceTypeG316xlarge,
 		InstanceTypeG3sXlarge,
+		InstanceTypeG4ad4xlarge,
+		InstanceTypeG4ad8xlarge,
+		InstanceTypeG4ad16xlarge,
 		InstanceTypeG4dnXlarge,
 		InstanceTypeG4dn2xlarge,
 		InstanceTypeG4dn4xlarge,
@@ -119567,6 +124525,16 @@ func InstanceType_Values() []string {
 		InstanceTypeD22xlarge,
 		InstanceTypeD24xlarge,
 		InstanceTypeD28xlarge,
+		InstanceTypeD3Xlarge,
+		InstanceTypeD32xlarge,
+		InstanceTypeD34xlarge,
+		InstanceTypeD38xlarge,
+		InstanceTypeD3enXlarge,
+		InstanceTypeD3en2xlarge,
+		InstanceTypeD3en4xlarge,
+		InstanceTypeD3en6xlarge,
+		InstanceTypeD3en8xlarge,
+		InstanceTypeD3en12xlarge,
 		InstanceTypeF12xlarge,
 		InstanceTypeF14xlarge,
 		InstanceTypeF116xlarge,
@@ -119604,6 +124572,13 @@ func InstanceType_Values() []string {
 		InstanceTypeM5ad12xlarge,
 		InstanceTypeM5ad16xlarge,
 		InstanceTypeM5ad24xlarge,
+		InstanceTypeM5znLarge,
+		InstanceTypeM5znXlarge,
+		InstanceTypeM5zn2xlarge,
+		InstanceTypeM5zn3xlarge,
+		InstanceTypeM5zn6xlarge,
+		InstanceTypeM5zn12xlarge,
+		InstanceTypeM5znMetal,
 		InstanceTypeH12xlarge,
 		InstanceTypeH14xlarge,
 		InstanceTypeH18xlarge,
@@ -119680,6 +124655,7 @@ func InstanceType_Values() []string {
 		InstanceTypeM6gd8xlarge,
 		InstanceTypeM6gd12xlarge,
 		InstanceTypeM6gd16xlarge,
+		InstanceTypeMac1Metal,
 	}
 }
 
@@ -120468,6 +125444,34 @@ func ProductCodeValues_Values() []string {
 }
 
 const (
+	// ProtocolTcp is a Protocol enum value
+	ProtocolTcp = "tcp"
+
+	// ProtocolUdp is a Protocol enum value
+	ProtocolUdp = "udp"
+)
+
+// Protocol_Values returns all elements of the Protocol enum
+func Protocol_Values() []string {
+	return []string{
+		ProtocolTcp,
+		ProtocolUdp,
+	}
+}
+
+const (
+	// ProtocolValueGre is a ProtocolValue enum value
+	ProtocolValueGre = "gre"
+)
+
+// ProtocolValue_Values returns all elements of the ProtocolValue enum
+func ProtocolValue_Values() []string {
+	return []string{
+		ProtocolValueGre,
+	}
+}
+
+const (
 	// RIProductDescriptionLinuxUnix is a RIProductDescription enum value
 	RIProductDescriptionLinuxUnix = "Linux/UNIX"
 
@@ -120725,6 +125729,12 @@ const (
 	// ResourceTypeNetworkInterface is a ResourceType enum value
 	ResourceTypeNetworkInterface = "network-interface"
 
+	// ResourceTypeNetworkInsightsAnalysis is a ResourceType enum value
+	ResourceTypeNetworkInsightsAnalysis = "network-insights-analysis"
+
+	// ResourceTypeNetworkInsightsPath is a ResourceType enum value
+	ResourceTypeNetworkInsightsPath = "network-insights-path"
+
 	// ResourceTypePlacementGroup is a ResourceType enum value
 	ResourceTypePlacementGroup = "placement-group"
 
@@ -120763,6 +125773,9 @@ const (
 
 	// ResourceTypeTransitGatewayAttachment is a ResourceType enum value
 	ResourceTypeTransitGatewayAttachment = "transit-gateway-attachment"
+
+	// ResourceTypeTransitGatewayConnectPeer is a ResourceType enum value
+	ResourceTypeTransitGatewayConnectPeer = "transit-gateway-connect-peer"
 
 	// ResourceTypeTransitGatewayMulticastDomain is a ResourceType enum value
 	ResourceTypeTransitGatewayMulticastDomain = "transit-gateway-multicast-domain"
@@ -120815,6 +125828,8 @@ func ResourceType_Values() []string {
 		ResourceTypeNatgateway,
 		ResourceTypeNetworkAcl,
 		ResourceTypeNetworkInterface,
+		ResourceTypeNetworkInsightsAnalysis,
+		ResourceTypeNetworkInsightsPath,
 		ResourceTypePlacementGroup,
 		ResourceTypeReservedInstances,
 		ResourceTypeRouteTable,
@@ -120828,6 +125843,7 @@ func ResourceType_Values() []string {
 		ResourceTypeTrafficMirrorTarget,
 		ResourceTypeTransitGateway,
 		ResourceTypeTransitGatewayAttachment,
+		ResourceTypeTransitGatewayConnectPeer,
 		ResourceTypeTransitGatewayMulticastDomain,
 		ResourceTypeTransitGatewayRouteTable,
 		ResourceTypeVolume,
@@ -121192,6 +126208,22 @@ func State_Values() []string {
 }
 
 const (
+	// StaticSourcesSupportValueEnable is a StaticSourcesSupportValue enum value
+	StaticSourcesSupportValueEnable = "enable"
+
+	// StaticSourcesSupportValueDisable is a StaticSourcesSupportValue enum value
+	StaticSourcesSupportValueDisable = "disable"
+)
+
+// StaticSourcesSupportValue_Values returns all elements of the StaticSourcesSupportValue enum
+func StaticSourcesSupportValue_Values() []string {
+	return []string{
+		StaticSourcesSupportValueEnable,
+		StaticSourcesSupportValueDisable,
+	}
+}
+
+const (
 	// StatusMoveInProgress is a Status enum value
 	StatusMoveInProgress = "MoveInProgress"
 
@@ -121517,6 +126549,9 @@ const (
 	// TransitGatewayAttachmentResourceTypeDirectConnectGateway is a TransitGatewayAttachmentResourceType enum value
 	TransitGatewayAttachmentResourceTypeDirectConnectGateway = "direct-connect-gateway"
 
+	// TransitGatewayAttachmentResourceTypeConnect is a TransitGatewayAttachmentResourceType enum value
+	TransitGatewayAttachmentResourceTypeConnect = "connect"
+
 	// TransitGatewayAttachmentResourceTypePeering is a TransitGatewayAttachmentResourceType enum value
 	TransitGatewayAttachmentResourceTypePeering = "peering"
 
@@ -121530,6 +126565,7 @@ func TransitGatewayAttachmentResourceType_Values() []string {
 		TransitGatewayAttachmentResourceTypeVpc,
 		TransitGatewayAttachmentResourceTypeVpn,
 		TransitGatewayAttachmentResourceTypeDirectConnectGateway,
+		TransitGatewayAttachmentResourceTypeConnect,
 		TransitGatewayAttachmentResourceTypePeering,
 		TransitGatewayAttachmentResourceTypeTgwPeering,
 	}
@@ -121596,6 +126632,33 @@ func TransitGatewayAttachmentState_Values() []string {
 }
 
 const (
+	// TransitGatewayConnectPeerStatePending is a TransitGatewayConnectPeerState enum value
+	TransitGatewayConnectPeerStatePending = "pending"
+
+	// TransitGatewayConnectPeerStateAvailable is a TransitGatewayConnectPeerState enum value
+	TransitGatewayConnectPeerStateAvailable = "available"
+
+	// TransitGatewayConnectPeerStateDeleting is a TransitGatewayConnectPeerState enum value
+	TransitGatewayConnectPeerStateDeleting = "deleting"
+
+	// TransitGatewayConnectPeerStateDeleted is a TransitGatewayConnectPeerState enum value
+	TransitGatewayConnectPeerStateDeleted = "deleted"
+)
+
+// TransitGatewayConnectPeerState_Values returns all elements of the TransitGatewayConnectPeerState enum
+func TransitGatewayConnectPeerState_Values() []string {
+	return []string{
+		TransitGatewayConnectPeerStatePending,
+		TransitGatewayConnectPeerStateAvailable,
+		TransitGatewayConnectPeerStateDeleting,
+		TransitGatewayConnectPeerStateDeleted,
+	}
+}
+
+const (
+	// TransitGatewayMulitcastDomainAssociationStatePendingAcceptance is a TransitGatewayMulitcastDomainAssociationState enum value
+	TransitGatewayMulitcastDomainAssociationStatePendingAcceptance = "pendingAcceptance"
+
 	// TransitGatewayMulitcastDomainAssociationStateAssociating is a TransitGatewayMulitcastDomainAssociationState enum value
 	TransitGatewayMulitcastDomainAssociationStateAssociating = "associating"
 
@@ -121607,15 +126670,24 @@ const (
 
 	// TransitGatewayMulitcastDomainAssociationStateDisassociated is a TransitGatewayMulitcastDomainAssociationState enum value
 	TransitGatewayMulitcastDomainAssociationStateDisassociated = "disassociated"
+
+	// TransitGatewayMulitcastDomainAssociationStateRejected is a TransitGatewayMulitcastDomainAssociationState enum value
+	TransitGatewayMulitcastDomainAssociationStateRejected = "rejected"
+
+	// TransitGatewayMulitcastDomainAssociationStateFailed is a TransitGatewayMulitcastDomainAssociationState enum value
+	TransitGatewayMulitcastDomainAssociationStateFailed = "failed"
 )
 
 // TransitGatewayMulitcastDomainAssociationState_Values returns all elements of the TransitGatewayMulitcastDomainAssociationState enum
 func TransitGatewayMulitcastDomainAssociationState_Values() []string {
 	return []string{
+		TransitGatewayMulitcastDomainAssociationStatePendingAcceptance,
 		TransitGatewayMulitcastDomainAssociationStateAssociating,
 		TransitGatewayMulitcastDomainAssociationStateAssociated,
 		TransitGatewayMulitcastDomainAssociationStateDisassociating,
 		TransitGatewayMulitcastDomainAssociationStateDisassociated,
+		TransitGatewayMulitcastDomainAssociationStateRejected,
+		TransitGatewayMulitcastDomainAssociationStateFailed,
 	}
 }
 
@@ -122053,6 +127125,9 @@ const (
 
 	// VolumeTypeSt1 is a VolumeType enum value
 	VolumeTypeSt1 = "st1"
+
+	// VolumeTypeGp3 is a VolumeType enum value
+	VolumeTypeGp3 = "gp3"
 )
 
 // VolumeType_Values returns all elements of the VolumeType enum
@@ -122064,6 +127139,7 @@ func VolumeType_Values() []string {
 		VolumeTypeGp2,
 		VolumeTypeSc1,
 		VolumeTypeSt1,
+		VolumeTypeGp3,
 	}
 }
 
