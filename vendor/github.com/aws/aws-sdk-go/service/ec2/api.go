@@ -3015,7 +3015,7 @@ func (c *EC2) CancelReservedInstancesListingRequest(input *CancelReservedInstanc
 // Marketplace.
 //
 // For more information, see Reserved Instance Marketplace (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -3397,14 +3397,25 @@ func (c *EC2) CopyImageRequest(input *CopyImageInput) (req *request.Request, out
 
 // CopyImage API operation for Amazon Elastic Compute Cloud.
 //
-// Initiates the copy of an AMI from the specified source Region to the current
-// Region. You specify the destination Region by using its endpoint when making
-// the request.
+// Initiates the copy of an AMI. You can copy an AMI from one Region to another,
+// or from a Region to an AWS Outpost. You can't copy an AMI from an Outpost
+// to a Region, from one Outpost to another, or within the same Outpost.
 //
-// Copies of encrypted backing snapshots for the AMI are encrypted. Copies of
-// unencrypted backing snapshots remain unencrypted, unless you set Encrypted
-// during the copy operation. You cannot create an unencrypted copy of an encrypted
-// backing snapshot.
+// To copy an AMI from one Region to another, specify the source Region using
+// the SourceRegion parameter, and specify the destination Region using its
+// endpoint. Copies of encrypted backing snapshots for the AMI are encrypted.
+// Copies of unencrypted backing snapshots remain unencrypted, unless you set
+// Encrypted during the copy operation. You cannot create an unencrypted copy
+// of an encrypted backing snapshot.
+//
+// To copy an AMI from a Region to an Outpost, specify the source Region using
+// the SourceRegion parameter, and specify the ARN of the destination Outpost
+// using DestinationOutpostArn. Backing snapshots copied to an Outpost are encrypted
+// by default using the default encryption key for the Region, or a different
+// key that you specify in the request using KmsKeyId. Outposts do not support
+// unencrypted snapshots. For more information, Amazon EBS local snapshots on
+// Outposts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#ami)
+// in the Amazon Elastic Compute Cloud User Guide.
 //
 // For more information about the prerequisites and limits when copying an AMI,
 // see Copying an AMI (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html)
@@ -3483,18 +3494,25 @@ func (c *EC2) CopySnapshotRequest(input *CopySnapshotInput) (req *request.Reques
 // CopySnapshot API operation for Amazon Elastic Compute Cloud.
 //
 // Copies a point-in-time snapshot of an EBS volume and stores it in Amazon
-// S3. You can copy the snapshot within the same Region or from one Region to
-// another. You can use the snapshot to create EBS volumes or Amazon Machine
-// Images (AMIs).
+// S3. You can copy a snapshot within the same Region, from one Region to another,
+// or from a Region to an Outpost. You can't copy a snapshot from an Outpost
+// to a Region, from one Outpost to another, or within the same Outpost.
 //
-// Copies of encrypted EBS snapshots remain encrypted. Copies of unencrypted
-// snapshots remain unencrypted, unless you enable encryption for the snapshot
-// copy operation. By default, encrypted snapshot copies use the default AWS
-// Key Management Service (AWS KMS) customer master key (CMK); however, you
-// can specify a different CMK.
+// You can use the snapshot to create EBS volumes or Amazon Machine Images (AMIs).
 //
-// To copy an encrypted snapshot that has been shared from another account,
-// you must have permissions for the CMK used to encrypt the snapshot.
+// When copying snapshots to a Region, copies of encrypted EBS snapshots remain
+// encrypted. Copies of unencrypted snapshots remain unencrypted, unless you
+// enable encryption for the snapshot copy operation. By default, encrypted
+// snapshot copies use the default AWS Key Management Service (AWS KMS) customer
+// master key (CMK); however, you can specify a different CMK. To copy an encrypted
+// snapshot that has been shared from another account, you must have permissions
+// for the CMK used to encrypt the snapshot.
+//
+// Snapshots copied to an Outpost are encrypted by default using the default
+// encryption key for the Region, or a different key that you specify in the
+// request using KmsKeyId. Outposts do not support unencrypted snapshots. For
+// more information, Amazon EBS local snapshots on Outposts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#ami)
+// in the Amazon Elastic Compute Cloud User Guide.
 //
 // Snapshots created by copying another snapshot have an arbitrary volume ID
 // that should not be used for any purpose.
@@ -3583,7 +3601,7 @@ func (c *EC2) CreateCapacityReservationRequest(input *CreateCapacityReservationI
 // you ensure that you always have access to Amazon EC2 capacity when you need
 // it, for as long as you need it. For more information, see Capacity Reservations
 // (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Your request to create a Capacity Reservation could fail if Amazon EC2 does
 // not have sufficient capacity to fulfill the request. If your request fails
@@ -3596,8 +3614,8 @@ func (c *EC2) CreateCapacityReservationRequest(input *CreateCapacityReservationI
 // Instance limit for the selected instance type. If your request fails due
 // to limit constraints, increase your On-Demand Instance limit for the required
 // instance type and try again. For more information about increasing your instance
-// limits, see Amazon EC2 Service Limits (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// limits, see Amazon EC2 Service Quotas (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html)
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -4362,7 +4380,7 @@ func (c *EC2) CreateFleetRequest(input *CreateFleetInput) (req *request.Request,
 // that vary by instance type, AMI, Availability Zone, or subnet.
 //
 // For more information, see Launching an EC2 Fleet (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -5811,7 +5829,7 @@ func (c *EC2) CreatePlacementGroupRequest(input *CreatePlacementGroupInput) (req
 // in another partition.
 //
 // For more information, see Placement groups (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -5907,7 +5925,7 @@ func (c *EC2) CreateReservedInstancesListingRequest(input *CreateReservedInstanc
 // you can use the DescribeReservedInstancesListings operation.
 //
 // For more information, see Reserved Instance Marketplace (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -6255,6 +6273,12 @@ func (c *EC2) CreateSnapshotRequest(input *CreateSnapshotInput) (req *request.Re
 // snapshots for backups, to make copies of EBS volumes, and to save data before
 // shutting down an instance.
 //
+// You can create snapshots of volumes in a Region and volumes on an Outpost.
+// If you create a snapshot of a volume in a Region, the snapshot must be stored
+// in the same Region as the volume. If you create a snapshot of a volume on
+// an Outpost, the snapshot can be stored on the same Outpost as the volume,
+// or in the Region for that Outpost.
+//
 // When a snapshot is created, any AWS Marketplace product codes that are associated
 // with the source volume are propagated to the snapshot.
 //
@@ -6360,6 +6384,12 @@ func (c *EC2) CreateSnapshotsRequest(input *CreateSnapshotsInput) (req *request.
 // data in S3. Volumes are chosen by specifying an instance. Any attached volumes
 // will produce one snapshot each that is crash-consistent across the instance.
 // Boot volumes can be excluded by changing the parameters.
+//
+// You can create multi-volume snapshots of instances in a Region and instances
+// on an Outpost. If you create snapshots from an instance in a Region, the
+// snapshots must be stored in the same Region as the instance. If you create
+// snapshots from an instance on an Outpost, the snapshots can be stored on
+// the same Outpost as the instance, or in the Region for that Outpost.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -9010,7 +9040,7 @@ func (c *EC2) DeleteFleetsRequest(input *DeleteFleetsInput) (req *request.Reques
 //    instant fleets.
 //
 // For more information, see Deleting an EC2 Fleet (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#delete-fleet)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -10291,7 +10321,7 @@ func (c *EC2) DeletePlacementGroupRequest(input *DeletePlacementGroupInput) (req
 // Deletes the specified placement group. You must terminate all instances in
 // the placement group before you can delete the placement group. For more information,
 // see Placement groups (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -12272,12 +12302,26 @@ func (c *EC2) DeleteVpcEndpointsRequest(input *DeleteVpcEndpointsInput) (req *re
 
 // DeleteVpcEndpoints API operation for Amazon Elastic Compute Cloud.
 //
-// Deletes one or more specified VPC endpoints. Deleting a gateway endpoint
-// also deletes the endpoint routes in the route tables that were associated
-// with the endpoint. Deleting an interface endpoint or a Gateway Load Balancer
-// endpoint deletes the endpoint network interfaces. Gateway Load Balancer endpoints
-// can only be deleted if the routes that are associated with the endpoint are
-// deleted.
+// Deletes one or more specified VPC endpoints. You can delete any of the following
+// types of VPC endpoints.
+//
+//    * Gateway endpoint,
+//
+//    * Gateway Load Balancer endpoint,
+//
+//    * Interface endpoint
+//
+// The following rules apply when you delete a VPC endpoint:
+//
+//    * When you delete a gateway endpoint, we delete the endpoint routes in
+//    the route tables that are associated with the endpoint.
+//
+//    * When you delete a Gateway Load Balancer endpoint, we delete the endpoint
+//    network interfaces. You can only delete Gateway Load Balancer endpoints
+//    when the routes that are associated with the endpoint are deleted.
+//
+//    * When you delete an interface endpoint, we delete the endpoint network
+//    interfaces.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -13187,6 +13231,139 @@ func (c *EC2) DescribeAddressesWithContext(ctx aws.Context, input *DescribeAddre
 	req.SetContext(ctx)
 	req.ApplyOptions(opts...)
 	return out, req.Send()
+}
+
+const opDescribeAddressesAttribute = "DescribeAddressesAttribute"
+
+// DescribeAddressesAttributeRequest generates a "aws/request.Request" representing the
+// client's request for the DescribeAddressesAttribute operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See DescribeAddressesAttribute for more information on using the DescribeAddressesAttribute
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the DescribeAddressesAttributeRequest method.
+//    req, resp := client.DescribeAddressesAttributeRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeAddressesAttribute
+func (c *EC2) DescribeAddressesAttributeRequest(input *DescribeAddressesAttributeInput) (req *request.Request, output *DescribeAddressesAttributeOutput) {
+	op := &request.Operation{
+		Name:       opDescribeAddressesAttribute,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+		Paginator: &request.Paginator{
+			InputTokens:     []string{"NextToken"},
+			OutputTokens:    []string{"NextToken"},
+			LimitToken:      "MaxResults",
+			TruncationToken: "",
+		},
+	}
+
+	if input == nil {
+		input = &DescribeAddressesAttributeInput{}
+	}
+
+	output = &DescribeAddressesAttributeOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// DescribeAddressesAttribute API operation for Amazon Elastic Compute Cloud.
+//
+// Describes the attributes of the specified Elastic IP addresses. For requirements,
+// see Using reverse DNS for email applications (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#Using_Elastic_Addressing_Reverse_DNS).
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation DescribeAddressesAttribute for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeAddressesAttribute
+func (c *EC2) DescribeAddressesAttribute(input *DescribeAddressesAttributeInput) (*DescribeAddressesAttributeOutput, error) {
+	req, out := c.DescribeAddressesAttributeRequest(input)
+	return out, req.Send()
+}
+
+// DescribeAddressesAttributeWithContext is the same as DescribeAddressesAttribute with the addition of
+// the ability to pass a context and additional request options.
+//
+// See DescribeAddressesAttribute for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeAddressesAttributeWithContext(ctx aws.Context, input *DescribeAddressesAttributeInput, opts ...request.Option) (*DescribeAddressesAttributeOutput, error) {
+	req, out := c.DescribeAddressesAttributeRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
+// DescribeAddressesAttributePages iterates over the pages of a DescribeAddressesAttribute operation,
+// calling the "fn" function with the response data for each page. To stop
+// iterating, return false from the fn function.
+//
+// See DescribeAddressesAttribute method for more information on how to use this operation.
+//
+// Note: This operation can generate multiple requests to a service.
+//
+//    // Example iterating over at most 3 pages of a DescribeAddressesAttribute operation.
+//    pageNum := 0
+//    err := client.DescribeAddressesAttributePages(params,
+//        func(page *ec2.DescribeAddressesAttributeOutput, lastPage bool) bool {
+//            pageNum++
+//            fmt.Println(page)
+//            return pageNum <= 3
+//        })
+//
+func (c *EC2) DescribeAddressesAttributePages(input *DescribeAddressesAttributeInput, fn func(*DescribeAddressesAttributeOutput, bool) bool) error {
+	return c.DescribeAddressesAttributePagesWithContext(aws.BackgroundContext(), input, fn)
+}
+
+// DescribeAddressesAttributePagesWithContext same as DescribeAddressesAttributePages except
+// it takes a Context and allows setting request options on the pages.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) DescribeAddressesAttributePagesWithContext(ctx aws.Context, input *DescribeAddressesAttributeInput, fn func(*DescribeAddressesAttributeOutput, bool) bool, opts ...request.Option) error {
+	p := request.Pagination{
+		NewRequest: func() (*request.Request, error) {
+			var inCpy *DescribeAddressesAttributeInput
+			if input != nil {
+				tmp := *input
+				inCpy = &tmp
+			}
+			req, _ := c.DescribeAddressesAttributeRequest(inCpy)
+			req.SetContext(ctx)
+			req.ApplyOptions(opts...)
+			return req, nil
+		},
+	}
+
+	for p.Next() {
+		if !fn(p.Page().(*DescribeAddressesAttributeOutput), !p.HasNextPage()) {
+			break
+		}
+	}
+
+	return p.Err()
 }
 
 const opDescribeAggregateIdFormat = "DescribeAggregateIdFormat"
@@ -15652,6 +15829,9 @@ func (c *EC2) DescribeFleetHistoryRequest(input *DescribeFleetHistoryInput) (req
 // This ensures that you can query by the last evaluated time and not miss a
 // recorded event. EC2 Fleet events are available for 48 hours.
 //
+// For more information, see Monitoring your EC2 Fleet (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet.html#monitor-ec2-fleet)
+// in the Amazon EC2 User Guide.
+//
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
 // the error.
@@ -15725,6 +15905,9 @@ func (c *EC2) DescribeFleetInstancesRequest(input *DescribeFleetInstancesInput) 
 // DescribeFleetInstances API operation for Amazon Elastic Compute Cloud.
 //
 // Describes the running instances for the specified EC2 Fleet.
+//
+// For more information, see Monitoring your EC2 Fleet (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet.html#monitor-ec2-fleet)
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -15805,6 +15988,9 @@ func (c *EC2) DescribeFleetsRequest(input *DescribeFleetsInput) (req *request.Re
 // DescribeFleets API operation for Amazon Elastic Compute Cloud.
 //
 // Describes the specified EC2 Fleets or all of your EC2 Fleets.
+//
+// For more information, see Monitoring your EC2 Fleet (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet.html#monitor-ec2-fleet)
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -16285,8 +16471,8 @@ func (c *EC2) DescribeHostReservationOfferingsRequest(input *DescribeHostReserva
 // Hosts. When purchasing an offering, ensure that the instance family and Region
 // of the offering matches that of the Dedicated Hosts with which it is to be
 // associated. For more information about supported instance types, see Dedicated
-// Hosts Overview (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// Hosts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html)
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -17525,7 +17711,7 @@ func (c *EC2) DescribeInstanceCreditSpecificationsRequest(input *DescribeInstanc
 // the call works normally.
 //
 // For more information, see Burstable performance instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -17742,18 +17928,18 @@ func (c *EC2) DescribeInstanceStatusRequest(input *DescribeInstanceStatusInput) 
 //    to identify hardware and software issues. For more information, see Status
 //    checks for your instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
 //    and Troubleshooting instances with failed status checks (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html)
-//    in the Amazon Elastic Compute Cloud User Guide.
+//    in the Amazon EC2 User Guide.
 //
 //    * Scheduled events - Amazon EC2 can schedule events (such as reboot, stop,
 //    or terminate) for your instances related to hardware issues, software
 //    updates, or system maintenance. For more information, see Scheduled events
 //    for your instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html)
-//    in the Amazon Elastic Compute Cloud User Guide.
+//    in the Amazon EC2 User Guide.
 //
 //    * Instance state - You can manage your instances from the moment you launch
 //    them through their termination. For more information, see Instance lifecycle
 //    (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
-//    in the Amazon Elastic Compute Cloud User Guide.
+//    in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -20841,7 +21027,7 @@ func (c *EC2) DescribePlacementGroupsRequest(input *DescribePlacementGroupsInput
 //
 // Describes the specified placement groups or all of your placement groups.
 // For more information, see Placement groups (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -21413,7 +21599,7 @@ func (c *EC2) DescribeReservedInstancesRequest(input *DescribeReservedInstancesI
 // Describes one or more of the Reserved Instances that you purchased.
 //
 // For more information about Reserved Instances, see Reserved Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-on-demand-reserved-instances.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -21508,7 +21694,7 @@ func (c *EC2) DescribeReservedInstancesListingsRequest(input *DescribeReservedIn
 // that you purchase.
 //
 // For more information, see Reserved Instance Marketplace (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -21594,7 +21780,7 @@ func (c *EC2) DescribeReservedInstancesModificationsRequest(input *DescribeReser
 // about the specific modification is returned.
 //
 // For more information, see Modifying Reserved Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-modifying.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -21737,7 +21923,7 @@ func (c *EC2) DescribeReservedInstancesOfferingsRequest(input *DescribeReservedI
 // that you do not purchase your own Reserved Instances.
 //
 // For more information, see Reserved Instance Marketplace (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -26613,12 +26799,12 @@ func (c *EC2) DescribeVpcEndpointServicesRequest(input *DescribeVpcEndpointServi
 //
 // Describes available services to which you can create a VPC endpoint.
 //
-// When the service provider and the consumer have different accounts multiple
+// When the service provider and the consumer have different accounts in multiple
 // Availability Zones, and the consumer views the VPC endpoint service information,
 // the response only includes the common Availability Zones. For example, when
 // the service provider account uses us-east-1a and us-east-1c and the consumer
-// uses us-east-1a and us-east-1a and us-east-1b, the response includes the
-// VPC endpoint services in the common Availability Zone, us-east-1a.
+// uses us-east-1a and us-east-1b, the response includes the VPC endpoint services
+// in the common Availability Zone, us-east-1a.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -30058,8 +30244,8 @@ func (c *EC2) GetConsoleOutputRequest(input *GetConsoleOutputInput) (req *reques
 // during the instance lifecycle. This option is supported on instance types
 // that use the Nitro hypervisor.
 //
-// For more information, see Instance Console Output (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html#instance-console-console-output)
-// in the Amazon Elastic Compute Cloud User Guide.
+// For more information, see Instance console output (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html#instance-console-console-output)
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -30213,7 +30399,7 @@ func (c *EC2) GetDefaultCreditSpecificationRequest(input *GetDefaultCreditSpecif
 // instance family.
 //
 // For more information, see Burstable performance instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -31007,7 +31193,7 @@ func (c *EC2) GetPasswordDataRequest(input *GetPasswordDataInput) (req *request.
 // scripts (Windows Server 2016 and later). This usually only happens the first
 // time an instance is launched. For more information, see EC2Config (https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/UsingConfig_WinAMI.html)
 // and EC2Launch (https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2launch.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // For the EC2Config service, the password is not generated for rebundled AMIs
 // unless Ec2SetPassword is enabled before bundling.
@@ -32258,6 +32444,81 @@ func (c *EC2) ImportVolumeWithContext(ctx aws.Context, input *ImportVolumeInput,
 	return out, req.Send()
 }
 
+const opModifyAddressAttribute = "ModifyAddressAttribute"
+
+// ModifyAddressAttributeRequest generates a "aws/request.Request" representing the
+// client's request for the ModifyAddressAttribute operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See ModifyAddressAttribute for more information on using the ModifyAddressAttribute
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the ModifyAddressAttributeRequest method.
+//    req, resp := client.ModifyAddressAttributeRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifyAddressAttribute
+func (c *EC2) ModifyAddressAttributeRequest(input *ModifyAddressAttributeInput) (req *request.Request, output *ModifyAddressAttributeOutput) {
+	op := &request.Operation{
+		Name:       opModifyAddressAttribute,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &ModifyAddressAttributeInput{}
+	}
+
+	output = &ModifyAddressAttributeOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// ModifyAddressAttribute API operation for Amazon Elastic Compute Cloud.
+//
+// Modifies an attribute of the specified Elastic IP address. For requirements,
+// see Using reverse DNS for email applications (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#Using_Elastic_Addressing_Reverse_DNS).
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation ModifyAddressAttribute for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifyAddressAttribute
+func (c *EC2) ModifyAddressAttribute(input *ModifyAddressAttributeInput) (*ModifyAddressAttributeOutput, error) {
+	req, out := c.ModifyAddressAttributeRequest(input)
+	return out, req.Send()
+}
+
+// ModifyAddressAttributeWithContext is the same as ModifyAddressAttribute with the addition of
+// the ability to pass a context and additional request options.
+//
+// See ModifyAddressAttribute for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) ModifyAddressAttributeWithContext(ctx aws.Context, input *ModifyAddressAttributeInput, opts ...request.Option) (*ModifyAddressAttributeOutput, error) {
+	req, out := c.ModifyAddressAttributeRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opModifyAvailabilityZoneGroup = "ModifyAvailabilityZoneGroup"
 
 // ModifyAvailabilityZoneGroupRequest generates a "aws/request.Request" representing the
@@ -32548,7 +32809,7 @@ func (c *EC2) ModifyDefaultCreditSpecificationRequest(input *ModifyDefaultCredit
 // for updates.
 //
 // For more information, see Burstable performance instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -33260,7 +33521,7 @@ func (c *EC2) ModifyInstanceAttributeRequest(input *ModifyInstanceAttributeInput
 //
 // To modify some attributes, the instance must be stopped. For more information,
 // see Modifying attributes of a stopped instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingAttributesWhileInstanceStopped.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -33415,7 +33676,7 @@ func (c *EC2) ModifyInstanceCreditSpecificationRequest(input *ModifyInstanceCred
 // performance instance. The credit options are standard and unlimited.
 //
 // For more information, see Burstable performance instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -33569,7 +33830,8 @@ func (c *EC2) ModifyInstanceMetadataOptionsRequest(input *ModifyInstanceMetadata
 // the API responds with a state of “pending”. After the parameter modifications
 // are successfully applied to the instance, the state of the modifications
 // changes from “pending” to “applied” in subsequent describe-instances
-// API calls. For more information, see Instance metadata and user data (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html).
+// API calls. For more information, see Instance metadata and user data (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html)
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -33977,7 +34239,7 @@ func (c *EC2) ModifyReservedInstancesRequest(input *ModifyReservedInstancesInput
 // network platform, and instance type.
 //
 // For more information, see Modifying Reserved Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-modifying.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -35884,7 +36146,7 @@ func (c *EC2) MonitorInstancesRequest(input *MonitorInstancesInput) (req *reques
 // Enables detailed monitoring for a running instance. Otherwise, basic monitoring
 // is enabled. For more information, see Monitoring your instances and volumes
 // (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // To disable detailed monitoring, see .
 //
@@ -36220,7 +36482,7 @@ func (c *EC2) PurchaseReservedInstancesOfferingRequest(input *PurchaseReservedIn
 //
 // For more information, see Reserved Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-on-demand-reserved-instances.html)
 // and Reserved Instance Marketplace (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -36388,7 +36650,7 @@ func (c *EC2) RebootInstancesRequest(input *RebootInstancesInput) (req *request.
 //
 // For more information about troubleshooting, see Getting console output and
 // rebooting instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -38059,6 +38321,81 @@ func (c *EC2) RequestSpotInstancesWithContext(ctx aws.Context, input *RequestSpo
 	return out, req.Send()
 }
 
+const opResetAddressAttribute = "ResetAddressAttribute"
+
+// ResetAddressAttributeRequest generates a "aws/request.Request" representing the
+// client's request for the ResetAddressAttribute operation. The "output" return
+// value will be populated with the request's response once the request completes
+// successfully.
+//
+// Use "Send" method on the returned Request to send the API call to the service.
+// the "output" return value is not valid until after Send returns without error.
+//
+// See ResetAddressAttribute for more information on using the ResetAddressAttribute
+// API call, and error handling.
+//
+// This method is useful when you want to inject custom logic or configuration
+// into the SDK's request lifecycle. Such as custom headers, or retry logic.
+//
+//
+//    // Example sending a request using the ResetAddressAttributeRequest method.
+//    req, resp := client.ResetAddressAttributeRequest(params)
+//
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
+//
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetAddressAttribute
+func (c *EC2) ResetAddressAttributeRequest(input *ResetAddressAttributeInput) (req *request.Request, output *ResetAddressAttributeOutput) {
+	op := &request.Operation{
+		Name:       opResetAddressAttribute,
+		HTTPMethod: "POST",
+		HTTPPath:   "/",
+	}
+
+	if input == nil {
+		input = &ResetAddressAttributeInput{}
+	}
+
+	output = &ResetAddressAttributeOutput{}
+	req = c.newRequest(op, input, output)
+	return
+}
+
+// ResetAddressAttribute API operation for Amazon Elastic Compute Cloud.
+//
+// Resets the attribute of the specified IP address. For requirements, see Using
+// reverse DNS for email applications (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#Using_Elastic_Addressing_Reverse_DNS).
+//
+// Returns awserr.Error for service API and SDK errors. Use runtime type assertions
+// with awserr.Error's Code and Message methods to get detailed information about
+// the error.
+//
+// See the AWS API reference guide for Amazon Elastic Compute Cloud's
+// API operation ResetAddressAttribute for usage and error information.
+// See also, https://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetAddressAttribute
+func (c *EC2) ResetAddressAttribute(input *ResetAddressAttributeInput) (*ResetAddressAttributeOutput, error) {
+	req, out := c.ResetAddressAttributeRequest(input)
+	return out, req.Send()
+}
+
+// ResetAddressAttributeWithContext is the same as ResetAddressAttribute with the addition of
+// the ability to pass a context and additional request options.
+//
+// See ResetAddressAttribute for details on how to use this API operation.
+//
+// The context must be non-nil and will be used for request cancellation. If
+// the context is nil a panic will occur. In the future the SDK may create
+// sub-contexts for http.Requests. See https://golang.org/pkg/context/
+// for more information on using Contexts.
+func (c *EC2) ResetAddressAttributeWithContext(ctx aws.Context, input *ResetAddressAttributeInput, opts ...request.Option) (*ResetAddressAttributeOutput, error) {
+	req, out := c.ResetAddressAttributeRequest(input)
+	req.SetContext(ctx)
+	req.ApplyOptions(opts...)
+	return out, req.Send()
+}
+
 const opResetEbsDefaultKmsKeyId = "ResetEbsDefaultKmsKeyId"
 
 // ResetEbsDefaultKmsKeyIdRequest generates a "aws/request.Request" representing the
@@ -38344,7 +38681,7 @@ func (c *EC2) ResetInstanceAttributeRequest(input *ResetInstanceAttributeInput) 
 // is enabled. The default value is true, which means checking is enabled. This
 // value must be false for a NAT instance to perform NAT. For more information,
 // see NAT Instances (https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_NAT_Instance.html)
-// in the Amazon Virtual Private Cloud User Guide.
+// in the Amazon VPC User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -39031,13 +39368,11 @@ func (c *EC2) RunInstancesRequest(input *RunInstancesInput) (req *request.Reques
 // Linux instances have access to the public key of the key pair at boot. You
 // can use this key to provide secure access to the instance. Amazon EC2 public
 // images use this feature to provide secure access without passwords. For more
-// information, see Key pairs (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// information, see Key pairs (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html).
 //
 // For troubleshooting, see What to do if an instance immediately terminates
 // (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_InstanceStraightToTerminated.html),
-// and Troubleshooting connecting to your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// and Troubleshooting connecting to your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html).
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -39121,7 +39456,7 @@ func (c *EC2) RunScheduledInstancesRequest(input *RunScheduledInstancesInput) (r
 // If you terminate a Scheduled Instance before the current scheduled time period
 // ends, you can launch it again after a few minutes. For more information,
 // see Scheduled Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-scheduled-instances.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -39648,7 +39983,7 @@ func (c *EC2) StartInstancesRequest(input *StartInstancesInput) (req *request.Re
 // root device returns an error.
 //
 // For more information, see Stopping instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -39886,7 +40221,7 @@ func (c *EC2) StopInstancesRequest(input *StopInstancesInput) (req *request.Requ
 // for hibernation (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html#enabling-hibernation)
 // and it meets the hibernation prerequisites (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html#hibernating-prerequisites).
 // For more information, see Hibernate your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // We don't charge usage for a stopped instance, or data transfer fees; however,
 // your root partition Amazon EBS volume remains and continues to persist your
@@ -39902,7 +40237,7 @@ func (c *EC2) StopInstancesRequest(input *StopInstancesInput) (req *request.Requ
 // the Stop action to hibernate Spot Instances, but you can specify that Amazon
 // EC2 should hibernate Spot Instances when they are interrupted. For more information,
 // see Hibernating interrupted Spot Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html#hibernate-spot-instances)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // When you stop or hibernate an instance, we shut it down. You can restart
 // your instance at any time. Before stopping or hibernating an instance, make
@@ -39918,13 +40253,13 @@ func (c *EC2) StopInstancesRequest(input *StopInstancesInput) (req *request.Requ
 // launch are automatically deleted. For more information about the differences
 // between rebooting, stopping, hibernating, and terminating instances, see
 // Instance lifecycle (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // When you stop an instance, we attempt to shut it down forcibly after a short
 // while. If your instance appears stuck in the stopping state after a period
 // of time, there may be an issue with the underlying host computer. For more
 // information, see Troubleshooting stopping your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesStopping.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -40094,11 +40429,11 @@ func (c *EC2) TerminateInstancesRequest(input *TerminateInstancesInput) (req *re
 // device mapping parameter set to true are automatically deleted. For more
 // information about the differences between stopping and terminating instances,
 // see Instance lifecycle (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // For more information about troubleshooting, see Troubleshooting terminating
 // your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesShuttingDown.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -40323,7 +40658,7 @@ func (c *EC2) UnmonitorInstancesRequest(input *UnmonitorInstancesInput) (req *re
 //
 // Disables detailed monitoring for a running instance. For more information,
 // see Monitoring your instances and volumes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -41363,6 +41698,57 @@ func (s *Address) SetTags(v []*Tag) *Address {
 	return s
 }
 
+// The attributes associated with an Elastic IP address.
+type AddressAttribute struct {
+	_ struct{} `type:"structure"`
+
+	// [EC2-VPC] The allocation ID.
+	AllocationId *string `locationName:"allocationId" type:"string"`
+
+	// The pointer (PTR) record for the IP address.
+	PtrRecord *string `locationName:"ptrRecord" type:"string"`
+
+	// The updated PTR record for the IP address.
+	PtrRecordUpdate *PtrUpdateStatus `locationName:"ptrRecordUpdate" type:"structure"`
+
+	// The public IP address.
+	PublicIp *string `locationName:"publicIp" type:"string"`
+}
+
+// String returns the string representation
+func (s AddressAttribute) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AddressAttribute) GoString() string {
+	return s.String()
+}
+
+// SetAllocationId sets the AllocationId field's value.
+func (s *AddressAttribute) SetAllocationId(v string) *AddressAttribute {
+	s.AllocationId = &v
+	return s
+}
+
+// SetPtrRecord sets the PtrRecord field's value.
+func (s *AddressAttribute) SetPtrRecord(v string) *AddressAttribute {
+	s.PtrRecord = &v
+	return s
+}
+
+// SetPtrRecordUpdate sets the PtrRecordUpdate field's value.
+func (s *AddressAttribute) SetPtrRecordUpdate(v *PtrUpdateStatus) *AddressAttribute {
+	s.PtrRecordUpdate = v
+	return s
+}
+
+// SetPublicIp sets the PublicIp field's value.
+func (s *AddressAttribute) SetPublicIp(v string) *AddressAttribute {
+	s.PublicIp = &v
+	return s
+}
+
 type AdvertiseByoipCidrInput struct {
 	_ struct{} `type:"structure"`
 
@@ -41631,8 +42017,8 @@ type AllocateHostsInput struct {
 	// Indicates whether the host accepts any untargeted instance launches that
 	// match its instance type configuration, or if it only accepts Host tenancy
 	// instance launches that specify its unique host ID. For more information,
-	// see Understanding Instance Placement and Host Affinity (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-dedicated-hosts-work.html#dedicated-hosts-understanding)
-	// in the Amazon EC2 User Guide for Linux Instances.
+	// see Understanding auto-placement and affinity (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-dedicated-hosts-work.html#dedicated-hosts-understanding)
+	// in the Amazon EC2 User Guide.
 	//
 	// Default: on
 	AutoPlacement *string `locationName:"autoPlacement" type:"string" enum:"AutoPlacement"`
@@ -41643,13 +42029,13 @@ type AllocateHostsInput struct {
 	AvailabilityZone *string `locationName:"availabilityZone" type:"string" required:"true"`
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency
-	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	// of the request. For more information, see Ensuring Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
 	ClientToken *string `locationName:"clientToken" type:"string"`
 
 	// Indicates whether to enable or disable host recovery for the Dedicated Host.
-	// Host recovery is disabled by default. For more information, see Host Recovery
+	// Host recovery is disabled by default. For more information, see Host recovery
 	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-recovery.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	//
 	// Default: off
 	HostRecovery *string `type:"string" enum:"HostRecovery"`
@@ -44915,8 +45301,7 @@ type BlockDeviceMapping struct {
 	// launched.
 	Ebs *EbsBlockDevice `locationName:"ebs" type:"structure"`
 
-	// Suppresses the specified device included in the block device mapping of the
-	// AMI.
+	// To omit the device from the block device mapping, specify an empty string.
 	NoDevice *string `locationName:"noDevice" type:"string"`
 
 	// The virtual device name (ephemeralN). Instance store volumes are numbered
@@ -46049,6 +46434,9 @@ type CapacityReservation struct {
 	// The ID of the AWS account that owns the Capacity Reservation.
 	OwnerId *string `locationName:"ownerId" type:"string"`
 
+	// The date and time at which the Capacity Reservation was started.
+	StartDate *time.Time `locationName:"startDate" type:"timestamp"`
+
 	// The current state of the Capacity Reservation. A Capacity Reservation can
 	// be in one of the following states:
 	//
@@ -46059,8 +46447,8 @@ type CapacityReservation struct {
 	//    and time specified in your request. The reserved capacity is no longer
 	//    available for your use.
 	//
-	//    * cancelled - The Capacity Reservation was manually cancelled. The reserved
-	//    capacity is no longer available for your use.
+	//    * cancelled - The Capacity Reservation was cancelled. The reserved capacity
+	//    is no longer available for your use.
 	//
 	//    * pending - The Capacity Reservation request was successful but the capacity
 	//    provisioning is still pending.
@@ -46182,6 +46570,12 @@ func (s *CapacityReservation) SetOwnerId(v string) *CapacityReservation {
 	return s
 }
 
+// SetStartDate sets the StartDate field's value.
+func (s *CapacityReservation) SetStartDate(v time.Time) *CapacityReservation {
+	s.StartDate = &v
+	return s
+}
+
 // SetState sets the State field's value.
 func (s *CapacityReservation) SetState(v string) *CapacityReservation {
 	s.State = &v
@@ -46246,9 +46640,9 @@ func (s *CapacityReservationGroup) SetOwnerId(v string) *CapacityReservationGrou
 //
 // For more information about Capacity Reservations, see On-Demand Capacity
 // Reservations (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html)
-// in the Amazon Elastic Compute Cloud User Guide. For examples of using Capacity
-// Reservations in an EC2 Fleet, see EC2 Fleet example configurations (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-examples.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide. For examples of using Capacity Reservations
+// in an EC2 Fleet, see EC2 Fleet example configurations (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-examples.html)
+// in the Amazon EC2 User Guide.
 type CapacityReservationOptions struct {
 	_ struct{} `type:"structure"`
 
@@ -46291,9 +46685,9 @@ func (s *CapacityReservationOptions) SetUsageStrategy(v string) *CapacityReserva
 //
 // For more information about Capacity Reservations, see On-Demand Capacity
 // Reservations (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html)
-// in the Amazon Elastic Compute Cloud User Guide. For examples of using Capacity
-// Reservations in an EC2 Fleet, see EC2 Fleet example configurations (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-examples.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide. For examples of using Capacity Reservations
+// in an EC2 Fleet, see EC2 Fleet example configurations (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-examples.html)
+// in the Amazon EC2 User Guide.
 type CapacityReservationOptionsRequest struct {
 	_ struct{} `type:"structure"`
 
@@ -48301,6 +48695,16 @@ type CopyImageInput struct {
 	// A description for the new AMI in the destination Region.
 	Description *string `type:"string"`
 
+	// The Amazon Resource Name (ARN) of the Outpost to which to copy the AMI. Only
+	// specify this parameter when copying an AMI from an AWS Region to an Outpost.
+	// The AMI must be in the Region of the destination Outpost. You cannot copy
+	// an AMI from an Outpost to a Region, from one Outpost to another, or within
+	// the same Outpost.
+	//
+	// For more information, see Copying AMIs from an AWS Region to an Outpost (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#copy-amis)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	DestinationOutpostArn *string `type:"string"`
+
 	// Checks whether you have the required permissions for the action, without
 	// actually making the request, and provides an error response. If you have
 	// the required permissions, the error response is DryRunOperation. Otherwise,
@@ -48396,6 +48800,12 @@ func (s *CopyImageInput) SetDescription(v string) *CopyImageInput {
 	return s
 }
 
+// SetDestinationOutpostArn sets the DestinationOutpostArn field's value.
+func (s *CopyImageInput) SetDestinationOutpostArn(v string) *CopyImageInput {
+	s.DestinationOutpostArn = &v
+	return s
+}
+
 // SetDryRun sets the DryRun field's value.
 func (s *CopyImageInput) SetDryRun(v bool) *CopyImageInput {
 	s.DryRun = &v
@@ -48461,6 +48871,17 @@ type CopySnapshotInput struct {
 
 	// A description for the EBS snapshot.
 	Description *string `type:"string"`
+
+	// The Amazon Resource Name (ARN) of the Outpost to which to copy the snapshot.
+	// Only specify this parameter when copying a snapshot from an AWS Region to
+	// an Outpost. The snapshot must be in the Region for the destination Outpost.
+	// You cannot copy a snapshot from an Outpost to a Region, from one Outpost
+	// to another, or within the same Outpost.
+	//
+	// For more information, see Copying snapshots from an AWS Region to an Outpost
+	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#copy-snapshots)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	DestinationOutpostArn *string `type:"string"`
 
 	// The destination Region to use in the PresignedUrl parameter of a snapshot
 	// copy operation. This parameter is only valid for specifying the destination
@@ -48564,6 +48985,12 @@ func (s *CopySnapshotInput) Validate() error {
 // SetDescription sets the Description field's value.
 func (s *CopySnapshotInput) SetDescription(v string) *CopySnapshotInput {
 	s.Description = &v
+	return s
+}
+
+// SetDestinationOutpostArn sets the DestinationOutpostArn field's value.
+func (s *CopySnapshotInput) SetDestinationOutpostArn(v string) *CopySnapshotInput {
+	s.DestinationOutpostArn = &v
 	return s
 }
 
@@ -48725,7 +49152,7 @@ type CreateCapacityReservationInput struct {
 	AvailabilityZoneId *string `type:"string"`
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency
-	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	// of the request. For more information, see Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
 	ClientToken *string `type:"string"`
 
 	// Checks whether you have the required permissions for the action, without
@@ -48797,8 +49224,8 @@ type CreateCapacityReservationInput struct {
 	InstancePlatform *string `type:"string" required:"true" enum:"CapacityReservationInstancePlatform"`
 
 	// The instance type for which to reserve capacity. For more information, see
-	// Instance Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide.
 	//
 	// InstanceType is a required field
 	InstanceType *string `type:"string" required:"true"`
@@ -49963,7 +50390,10 @@ type CreateFleetInput struct {
 	// Describes the configuration of On-Demand Instances in an EC2 Fleet.
 	OnDemandOptions *OnDemandOptionsRequest `type:"structure"`
 
-	// Indicates whether EC2 Fleet should replace unhealthy instances.
+	// Indicates whether EC2 Fleet should replace unhealthy Spot Instances. Supported
+	// only for fleets of type maintain. For more information, see EC2 Fleet health
+	// checks (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#ec2-fleet-health-checks)
+	// in the Amazon EC2 User Guide.
 	ReplaceUnhealthyInstances *bool `type:"boolean"`
 
 	// Describes the configuration of Spot Instances in an EC2 Fleet.
@@ -49986,7 +50416,7 @@ type CreateFleetInput struct {
 
 	// The type of request. The default value is maintain.
 	//
-	//    * maintain - The EC2 Fleet plaees an asynchronous request for your desired
+	//    * maintain - The EC2 Fleet places an asynchronous request for your desired
 	//    capacity, and continues to maintain your desired Spot capacity by replenishing
 	//    interrupted Spot Instances.
 	//
@@ -50000,7 +50430,7 @@ type CreateFleetInput struct {
 	//    be launched.
 	//
 	// For more information, see EC2 Fleet request types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-configuration-strategies.html#ec2-fleet-request-type)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	Type *string `type:"string" enum:"FleetType"`
 
 	// The start date and time of the request, in UTC format (for example, YYYY-MM-DDTHH:MM:SSZ).
@@ -53089,6 +53519,25 @@ type CreateSnapshotInput struct {
 	// it is UnauthorizedOperation.
 	DryRun *bool `locationName:"dryRun" type:"boolean"`
 
+	// The Amazon Resource Name (ARN) of the AWS Outpost on which to create a local
+	// snapshot.
+	//
+	//    * To create a snapshot of a volume in a Region, omit this parameter. The
+	//    snapshot is created in the same Region as the volume.
+	//
+	//    * To create a snapshot of a volume on an Outpost and store the snapshot
+	//    in the Region, omit this parameter. The snapshot is created in the Region
+	//    for the Outpost.
+	//
+	//    * To create a snapshot of a volume on an Outpost and store the snapshot
+	//    on an Outpost, specify the ARN of the destination Outpost. The snapshot
+	//    must be created on the same Outpost as the volume.
+	//
+	// For more information, see Creating local snapshots from volumes on an Outpost
+	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#create-snapshot)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	OutpostArn *string `type:"string"`
+
 	// The tags to apply to the snapshot during creation.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 
@@ -53133,6 +53582,12 @@ func (s *CreateSnapshotInput) SetDryRun(v bool) *CreateSnapshotInput {
 	return s
 }
 
+// SetOutpostArn sets the OutpostArn field's value.
+func (s *CreateSnapshotInput) SetOutpostArn(v string) *CreateSnapshotInput {
+	s.OutpostArn = &v
+	return s
+}
+
 // SetTagSpecifications sets the TagSpecifications field's value.
 func (s *CreateSnapshotInput) SetTagSpecifications(v []*TagSpecification) *CreateSnapshotInput {
 	s.TagSpecifications = v
@@ -53164,6 +53619,25 @@ type CreateSnapshotsInput struct {
 	//
 	// InstanceSpecification is a required field
 	InstanceSpecification *InstanceSpecification `type:"structure" required:"true"`
+
+	// The Amazon Resource Name (ARN) of the AWS Outpost on which to create the
+	// local snapshots.
+	//
+	//    * To create snapshots from an instance in a Region, omit this parameter.
+	//    The snapshots are created in the same Region as the instance.
+	//
+	//    * To create snapshots from an instance on an Outpost and store the snapshots
+	//    in the Region, omit this parameter. The snapshots are created in the Region
+	//    for the Outpost.
+	//
+	//    * To create snapshots from an instance on an Outpost and store the snapshots
+	//    on an Outpost, specify the ARN of the destination Outpost. The snapshots
+	//    must be created on the same Outpost as the instance.
+	//
+	// For more information, see Creating multi-volume local snapshots from instances
+	// on an Outpost (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#create-multivol-snapshot)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	OutpostArn *string `type:"string"`
 
 	// Tags to apply to every snapshot specified by the instance.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
@@ -53213,6 +53687,12 @@ func (s *CreateSnapshotsInput) SetDryRun(v bool) *CreateSnapshotsInput {
 // SetInstanceSpecification sets the InstanceSpecification field's value.
 func (s *CreateSnapshotsInput) SetInstanceSpecification(v *InstanceSpecification) *CreateSnapshotsInput {
 	s.InstanceSpecification = v
+	return s
+}
+
+// SetOutpostArn sets the OutpostArn field's value.
+func (s *CreateSnapshotsInput) SetOutpostArn(v string) *CreateSnapshotsInput {
+	s.OutpostArn = &v
 	return s
 }
 
@@ -55662,7 +56142,9 @@ type CreateVpcEndpointInput struct {
 	// true: enableDnsHostnames and enableDnsSupport. Use ModifyVpcAttribute to
 	// set the VPC attributes.
 	//
-	// Default: true
+	// Private DNS is not supported for Amazon S3 interface endpoints.
+	//
+	// Default: true for supported endpoints
 	PrivateDnsEnabled *bool `type:"boolean"`
 
 	// (Gateway endpoint) One or more route table IDs.
@@ -61294,6 +61776,115 @@ func (s *DescribeAccountAttributesOutput) SetAccountAttributes(v []*AccountAttri
 	return s
 }
 
+type DescribeAddressesAttributeInput struct {
+	_ struct{} `type:"structure"`
+
+	// [EC2-VPC] The allocation IDs.
+	AllocationIds []*string `locationName:"AllocationId" locationNameList:"item" type:"list"`
+
+	// The attribute of the IP address.
+	Attribute *string `type:"string" enum:"AddressAttributeName"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+
+	// The maximum number of results to return with a single call. To retrieve the
+	// remaining results, make another call with the returned nextToken value.
+	MaxResults *int64 `min:"1" type:"integer"`
+
+	// The token for the next page of results.
+	NextToken *string `type:"string"`
+}
+
+// String returns the string representation
+func (s DescribeAddressesAttributeInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeAddressesAttributeInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DescribeAddressesAttributeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DescribeAddressesAttributeInput"}
+	if s.MaxResults != nil && *s.MaxResults < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("MaxResults", 1))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetAllocationIds sets the AllocationIds field's value.
+func (s *DescribeAddressesAttributeInput) SetAllocationIds(v []*string) *DescribeAddressesAttributeInput {
+	s.AllocationIds = v
+	return s
+}
+
+// SetAttribute sets the Attribute field's value.
+func (s *DescribeAddressesAttributeInput) SetAttribute(v string) *DescribeAddressesAttributeInput {
+	s.Attribute = &v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *DescribeAddressesAttributeInput) SetDryRun(v bool) *DescribeAddressesAttributeInput {
+	s.DryRun = &v
+	return s
+}
+
+// SetMaxResults sets the MaxResults field's value.
+func (s *DescribeAddressesAttributeInput) SetMaxResults(v int64) *DescribeAddressesAttributeInput {
+	s.MaxResults = &v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeAddressesAttributeInput) SetNextToken(v string) *DescribeAddressesAttributeInput {
+	s.NextToken = &v
+	return s
+}
+
+type DescribeAddressesAttributeOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the IP addresses.
+	Addresses []*AddressAttribute `locationName:"addressSet" locationNameList:"item" type:"list"`
+
+	// The token to use to retrieve the next page of results. This value is null
+	// when there are no more results to return.
+	NextToken *string `locationName:"nextToken" type:"string"`
+}
+
+// String returns the string representation
+func (s DescribeAddressesAttributeOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DescribeAddressesAttributeOutput) GoString() string {
+	return s.String()
+}
+
+// SetAddresses sets the Addresses field's value.
+func (s *DescribeAddressesAttributeOutput) SetAddresses(v []*AddressAttribute) *DescribeAddressesAttributeOutput {
+	s.Addresses = v
+	return s
+}
+
+// SetNextToken sets the NextToken field's value.
+func (s *DescribeAddressesAttributeOutput) SetNextToken(v string) *DescribeAddressesAttributeOutput {
+	s.NextToken = &v
+	return s
+}
+
 type DescribeAddressesInput struct {
 	_ struct{} `type:"structure"`
 
@@ -61810,12 +62401,12 @@ type DescribeCapacityReservationsInput struct {
 	//    is active and the capacity is available for your use. expired - The Capacity
 	//    Reservation expired automatically at the date and time specified in your
 	//    request. The reserved capacity is no longer available for your use. cancelled
-	//    - The Capacity Reservation was manually cancelled. The reserved capacity
-	//    is no longer available for your use. pending - The Capacity Reservation
-	//    request was successful but the capacity provisioning is still pending.
-	//    failed - The Capacity Reservation request has failed. A request might
-	//    fail due to invalid request parameters, capacity constraints, or instance
-	//    limit constraints. Failed requests are retained for 60 minutes.
+	//    - The Capacity Reservation was cancelled. The reserved capacity is no
+	//    longer available for your use. pending - The Capacity Reservation request
+	//    was successful but the capacity provisioning is still pending. failed
+	//    - The Capacity Reservation request has failed. A request might fail due
+	//    to invalid request parameters, capacity constraints, or instance limit
+	//    constraints. Failed requests are retained for 60 minutes.
 	//
 	//    * end-date - The date and time at which the Capacity Reservation expires.
 	//    When a Capacity Reservation expires, the reserved capacity is released
@@ -65479,13 +66070,13 @@ type DescribeImagesInput struct {
 	//
 	//    * name - The name of the AMI (provided during image creation).
 	//
-	//    * owner-alias - The owner alias, from an Amazon-maintained list (amazon
-	//    | aws-marketplace). This is not the user-configured AWS account alias
-	//    set using the IAM console. We recommend that you use the related parameter
-	//    instead of this filter.
+	//    * owner-alias - The owner alias (amazon | aws-marketplace). The valid
+	//    aliases are defined in an Amazon-maintained list. This is not the AWS
+	//    account alias that can be set using the IAM console. We recommend that
+	//    you use the Owner request parameter instead of this filter.
 	//
 	//    * owner-id - The AWS account ID of the owner. We recommend that you use
-	//    the related parameter instead of this filter.
+	//    the Owner request parameter instead of this filter.
 	//
 	//    * platform - The platform. To only list Windows-based AMIs, use windows.
 	//
@@ -66587,8 +67178,8 @@ type DescribeInstanceTypesInput struct {
 	//    can be configured for the instance type. For example, "1" or "1,2".
 	Filters []*Filter `locationName:"Filter" locationNameList:"Filter" type:"list"`
 
-	// The instance types. For more information, see Instance Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The instance types. For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide.
 	InstanceTypes []*string `locationName:"InstanceType" type:"list"`
 
 	// The maximum number of results to return for the request in a single page.
@@ -66656,8 +67247,8 @@ func (s *DescribeInstanceTypesInput) SetNextToken(v string) *DescribeInstanceTyp
 type DescribeInstanceTypesOutput struct {
 	_ struct{} `type:"structure"`
 
-	// The instance type. For more information, see Instance Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The instance type. For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide.
 	InstanceTypes []*InstanceTypeInfo `locationName:"instanceTypeSet" locationNameList:"item" type:"list"`
 
 	// The token to use to retrieve the next page of results. This value is null
@@ -70475,8 +71066,8 @@ type DescribeReservedInstancesOfferingsInput struct {
 	InstanceTenancy *string `locationName:"instanceTenancy" type:"string" enum:"Tenancy"`
 
 	// The instance type that the reservation will cover (for example, m1.small).
-	// For more information, see Instance Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide.
 	InstanceType *string `type:"string" enum:"InstanceType"`
 
 	// The maximum duration (in seconds) to filter when searching for offerings.
@@ -78422,15 +79013,15 @@ type EbsBlockDevice struct {
 	// Indicates whether the EBS volume is deleted on instance termination. For
 	// more information, see Preserving Amazon EBS volumes on instance termination
 	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#preserving-volumes-on-termination)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	DeleteOnTermination *bool `locationName:"deleteOnTermination" type:"boolean"`
 
 	// Indicates whether the encryption state of an EBS volume is changed while
 	// being restored from a backing snapshot. The effect of setting the encryption
 	// state to true depends on the volume origin (new or from a snapshot), starting
 	// encryption state, ownership, and whether encryption by default is enabled.
-	// For more information, see Amazon EBS Encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-parameters)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// For more information, see Amazon EBS encryption (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-parameters)
+	// in the Amazon EC2 User Guide.
 	//
 	// In no case can you remove encryption from an encrypted volume.
 	//
@@ -78471,6 +79062,9 @@ type EbsBlockDevice struct {
 	// and RequestSpotInstances (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html).
 	KmsKeyId *string `type:"string"`
 
+	// The ARN of the Outpost on which the snapshot is stored.
+	OutpostArn *string `locationName:"outpostArn" type:"string"`
+
 	// The ID of the snapshot.
 	SnapshotId *string `locationName:"snapshotId" type:"string"`
 
@@ -78492,16 +79086,14 @@ type EbsBlockDevice struct {
 	//
 	//    * io1 and io2: 4-16,384
 	//
-	//    * st1: 500-16,384
-	//
-	//    * sc1: 500-16,384
+	//    * st1 and sc1: 125-16,384
 	//
 	//    * standard: 1-1,024
 	VolumeSize *int64 `locationName:"volumeSize" type:"integer"`
 
 	// The volume type. For more information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide. If the volume type is io1
-	// or io2, you must specify the IOPS that the volume supports.
+	// in the Amazon EC2 User Guide. If the volume type is io1 or io2, you must
+	// specify the IOPS that the volume supports.
 	VolumeType *string `locationName:"volumeType" type:"string" enum:"VolumeType"`
 }
 
@@ -78539,6 +79131,12 @@ func (s *EbsBlockDevice) SetKmsKeyId(v string) *EbsBlockDevice {
 	return s
 }
 
+// SetOutpostArn sets the OutpostArn field's value.
+func (s *EbsBlockDevice) SetOutpostArn(v string) *EbsBlockDevice {
+	s.OutpostArn = &v
+	return s
+}
+
 // SetSnapshotId sets the SnapshotId field's value.
 func (s *EbsBlockDevice) SetSnapshotId(v string) *EbsBlockDevice {
 	s.SnapshotId = &v
@@ -78571,8 +79169,8 @@ type EbsInfo struct {
 	EbsOptimizedInfo *EbsOptimizedInfo `locationName:"ebsOptimizedInfo" type:"structure"`
 
 	// Indicates whether the instance type is Amazon EBS-optimized. For more information,
-	// see Amazon EBS-Optimized Instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html)
-	// in Amazon EC2 User Guide for Linux Instances.
+	// see Amazon EBS-optimized instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html)
+	// in Amazon EC2 User Guide.
 	EbsOptimizedSupport *string `locationName:"ebsOptimizedSupport" type:"string" enum:"EbsOptimizedSupport"`
 
 	// Indicates whether Amazon EBS encryption is supported.
@@ -81514,7 +82112,10 @@ type FleetData struct {
 	// The allocation strategy of On-Demand Instances in an EC2 Fleet.
 	OnDemandOptions *OnDemandOptions `locationName:"onDemandOptions" type:"structure"`
 
-	// Indicates whether EC2 Fleet should replace unhealthy instances.
+	// Indicates whether EC2 Fleet should replace unhealthy Spot Instances. Supported
+	// only for fleets of type maintain. For more information, see EC2 Fleet health
+	// checks (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#ec2-fleet-health-checks)
+	// in the Amazon EC2 User Guide.
 	ReplaceUnhealthyInstances *bool `locationName:"replaceUnhealthyInstances" type:"boolean"`
 
 	// The configuration of Spot Instances in an EC2 Fleet.
@@ -82008,7 +82609,7 @@ func (s *FleetLaunchTemplateSpecification) SetVersion(v string) *FleetLaunchTemp
 // that can be used by an EC2 Fleet to configure Amazon EC2 instances. For information
 // about launch templates, see Launching an instance from a launch template
 // (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 type FleetLaunchTemplateSpecificationRequest struct {
 	_ struct{} `type:"structure"`
 
@@ -82106,7 +82707,7 @@ func (s *FleetSpotCapacityRebalance) SetReplacementStrategy(v string) *FleetSpot
 // The Spot Instance replacement strategy to use when Amazon EC2 emits a signal
 // that your Spot Instance is at an elevated risk of being interrupted. For
 // more information, see Capacity rebalancing (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-configuration-strategies.html#ec2-fleet-capacity-rebalance)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 type FleetSpotCapacityRebalanceRequest struct {
 	_ struct{} `type:"structure"`
 
@@ -82992,8 +83593,8 @@ type GetCapacityReservationUsageOutput struct {
 	//    and time specified in your request. The reserved capacity is no longer
 	//    available for your use.
 	//
-	//    * cancelled - The Capacity Reservation was manually cancelled. The reserved
-	//    capacity is no longer available for your use.
+	//    * cancelled - The Capacity Reservation was cancelled. The reserved capacity
+	//    is no longer available for your use.
 	//
 	//    * pending - The Capacity Reservation request was successful but the capacity
 	//    provisioning is still pending.
@@ -85074,7 +85675,7 @@ func (s *GroupIdentifier) SetGroupName(v string) *GroupIdentifier {
 // Indicates whether your instance is configured for hibernation. This parameter
 // is valid only if the instance meets the hibernation prerequisites (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html#hibernating-prerequisites).
 // For more information, see Hibernate your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 type HibernationOptions struct {
 	_ struct{} `type:"structure"`
 
@@ -85102,7 +85703,7 @@ func (s *HibernationOptions) SetConfigured(v bool) *HibernationOptions {
 // Indicates whether your instance is configured for hibernation. This parameter
 // is valid only if the instance meets the hibernation prerequisites (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html#hibernating-prerequisites).
 // For more information, see Hibernate your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-// in the Amazon Elastic Compute Cloud User Guide.
+// in the Amazon EC2 User Guide.
 type HibernationOptionsRequest struct {
 	_ struct{} `type:"structure"`
 
@@ -85229,10 +85830,9 @@ type Host struct {
 	AllocationTime *time.Time `locationName:"allocationTime" type:"timestamp"`
 
 	// Indicates whether the Dedicated Host supports multiple instance types of
-	// the same instance family, or a specific instance type only. one indicates
-	// that the Dedicated Host supports multiple instance types in the instance
-	// family. off indicates that the Dedicated Host supports a single instance
-	// type only.
+	// the same instance family. If the value is on, the Dedicated Host supports
+	// multiple instance types in the instance family. If the value is off, the
+	// Dedicated Host supports a single instance type only.
 	AllowsMultipleInstanceTypes *string `locationName:"allowsMultipleInstanceTypes" type:"string" enum:"AllowsMultipleInstanceTypes"`
 
 	// Whether auto-placement is on or off.
@@ -85248,7 +85848,7 @@ type Host struct {
 	AvailableCapacity *AvailableCapacity `locationName:"availableCapacity" type:"structure"`
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency
-	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	// of the request. For more information, see Ensuring Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
 	ClientToken *string `locationName:"clientToken" type:"string"`
 
 	// The ID of the Dedicated Host.
@@ -88049,8 +88649,8 @@ type Instance struct {
 	// This controls whether source/destination checking is enabled on the instance.
 	// A value of true means that checking is enabled, and false means that checking
 	// is disabled. The value must be false for the instance to perform NAT. For
-	// more information, see NAT Instances (https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_NAT_Instance.html)
-	// in the Amazon Virtual Private Cloud User Guide.
+	// more information, see NAT instances (https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_NAT_Instance.html)
+	// in the Amazon VPC User Guide.
 	SourceDestCheck *bool `locationName:"sourceDestCheck" type:"boolean"`
 
 	// If the request is a Spot Instance request, the ID of the request.
@@ -89954,8 +90554,8 @@ type InstanceTypeInfo struct {
 	// Indicates whether instance storage is supported.
 	InstanceStorageSupported *bool `locationName:"instanceStorageSupported" type:"boolean"`
 
-	// The instance type. For more information, see Instance Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The instance type. For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide.
 	InstanceType *string `locationName:"instanceType" type:"string" enum:"InstanceType"`
 
 	// Describes the memory for the instance type.
@@ -90135,8 +90735,8 @@ func (s *InstanceTypeInfo) SetVCpuInfo(v *VCpuInfo) *InstanceTypeInfo {
 type InstanceTypeOffering struct {
 	_ struct{} `type:"structure"`
 
-	// The instance type. For more information, see Instance Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// The instance type. For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide.
 	InstanceType *string `locationName:"instanceType" type:"string" enum:"InstanceType"`
 
 	// The identifier for the location. This depends on the location type. For example,
@@ -90664,6 +91264,8 @@ type LaunchPermission struct {
 	Group *string `locationName:"group" type:"string" enum:"PermissionGroup"`
 
 	// The AWS account ID.
+	//
+	// Constraints: Up to 10 000 account IDs can be specified in a single request.
 	UserId *string `locationName:"userId" type:"string"`
 }
 
@@ -93874,6 +94476,88 @@ func (s *MemoryInfo) SetSizeInMiB(v int64) *MemoryInfo {
 	return s
 }
 
+type ModifyAddressAttributeInput struct {
+	_ struct{} `type:"structure"`
+
+	// [EC2-VPC] The allocation ID.
+	//
+	// AllocationId is a required field
+	AllocationId *string `type:"string" required:"true"`
+
+	// The domain name to modify for the IP address.
+	DomainName *string `type:"string"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+}
+
+// String returns the string representation
+func (s ModifyAddressAttributeInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ModifyAddressAttributeInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *ModifyAddressAttributeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "ModifyAddressAttributeInput"}
+	if s.AllocationId == nil {
+		invalidParams.Add(request.NewErrParamRequired("AllocationId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetAllocationId sets the AllocationId field's value.
+func (s *ModifyAddressAttributeInput) SetAllocationId(v string) *ModifyAddressAttributeInput {
+	s.AllocationId = &v
+	return s
+}
+
+// SetDomainName sets the DomainName field's value.
+func (s *ModifyAddressAttributeInput) SetDomainName(v string) *ModifyAddressAttributeInput {
+	s.DomainName = &v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *ModifyAddressAttributeInput) SetDryRun(v bool) *ModifyAddressAttributeInput {
+	s.DryRun = &v
+	return s
+}
+
+type ModifyAddressAttributeOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the Elastic IP address.
+	Address *AddressAttribute `locationName:"address" type:"structure"`
+}
+
+// String returns the string representation
+func (s ModifyAddressAttributeOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ModifyAddressAttributeOutput) GoString() string {
+	return s.String()
+}
+
+// SetAddress sets the Address field's value.
+func (s *ModifyAddressAttributeOutput) SetAddress(v *AddressAttribute) *ModifyAddressAttributeOutput {
+	s.Address = v
+	return s
+}
+
 type ModifyAvailabilityZoneGroupInput struct {
 	_ struct{} `type:"structure"`
 
@@ -93968,6 +94652,9 @@ func (s *ModifyAvailabilityZoneGroupOutput) SetReturn(v bool) *ModifyAvailabilit
 type ModifyCapacityReservationInput struct {
 	_ struct{} `type:"structure"`
 
+	// Reserved. Capacity Reservations you have created are accepted by default.
+	Accept *bool `type:"boolean"`
+
 	// The ID of the Capacity Reservation.
 	//
 	// CapacityReservationId is a required field
@@ -94027,6 +94714,12 @@ func (s *ModifyCapacityReservationInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetAccept sets the Accept field's value.
+func (s *ModifyCapacityReservationInput) SetAccept(v bool) *ModifyCapacityReservationInput {
+	s.Accept = &v
+	return s
 }
 
 // SetCapacityReservationId sets the CapacityReservationId field's value.
@@ -94724,8 +95417,8 @@ type ModifyHostsInput struct {
 	HostIds []*string `locationName:"hostId" locationNameList:"item" type:"list" required:"true"`
 
 	// Indicates whether to enable or disable host recovery for the Dedicated Host.
-	// For more information, see Host Recovery (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-recovery.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// For more information, see Host recovery (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-recovery.html)
+	// in the Amazon EC2 User Guide.
 	HostRecovery *string `type:"string" enum:"HostRecovery"`
 
 	// Specifies the instance family to be supported by the Dedicated Host. Specify
@@ -95156,7 +95849,7 @@ type ModifyInstanceAttributeInput struct {
 	// To add instance store volumes to an Amazon EBS-backed instance, you must
 	// add them when you launch the instance. For more information, see Updating
 	// the block device mapping when launching an instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#Using_OverridingAMIBDM)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	BlockDeviceMappings []*InstanceBlockDeviceMappingSpecification `locationName:"blockDeviceMapping" locationNameList:"item" type:"list"`
 
 	// If the value is true, you can't terminate the instance using the Amazon EC2
@@ -95198,8 +95891,9 @@ type ModifyInstanceAttributeInput struct {
 	InstanceInitiatedShutdownBehavior *AttributeValue `locationName:"instanceInitiatedShutdownBehavior" type:"structure"`
 
 	// Changes the instance type to the specified value. For more information, see
-	// Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).
-	// If the instance type is not valid, the error returned is InvalidInstanceAttributeValue.
+	// Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+	// in the Amazon EC2 User Guide. If the instance type is not valid, the error
+	// returned is InvalidInstanceAttributeValue.
 	InstanceType *AttributeValue `locationName:"instanceType" type:"structure"`
 
 	// Changes the instance's kernel to the specified value. We recommend that you
@@ -97936,6 +98630,8 @@ type ModifyVpcEndpointInput struct {
 
 	// (Interface endpoint) Indicates whether a private hosted zone is associated
 	// with the VPC.
+	//
+	// Private DNS is not supported for Amazon S3 interface endpoints.
 	PrivateDnsEnabled *bool `type:"boolean"`
 
 	// (Gateway endpoint) One or more route table IDs to disassociate from the endpoint.
@@ -102579,6 +103275,48 @@ func (s *ProvisionedBandwidth) SetStatus(v string) *ProvisionedBandwidth {
 	return s
 }
 
+// The status of an updated pointer (PTR) record for an Elastic IP address.
+type PtrUpdateStatus struct {
+	_ struct{} `type:"structure"`
+
+	// The reason for the PTR record update.
+	Reason *string `locationName:"reason" type:"string"`
+
+	// The status of the PTR record update.
+	Status *string `locationName:"status" type:"string"`
+
+	// The value for the PTR record update.
+	Value *string `locationName:"value" type:"string"`
+}
+
+// String returns the string representation
+func (s PtrUpdateStatus) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PtrUpdateStatus) GoString() string {
+	return s.String()
+}
+
+// SetReason sets the Reason field's value.
+func (s *PtrUpdateStatus) SetReason(v string) *PtrUpdateStatus {
+	s.Reason = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *PtrUpdateStatus) SetStatus(v string) *PtrUpdateStatus {
+	s.Status = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *PtrUpdateStatus) SetValue(v string) *PtrUpdateStatus {
+	s.Value = &v
+	return s
+}
+
 // Describes an IPv4 address pool.
 type PublicIpv4Pool struct {
 	_ struct{} `type:"structure"`
@@ -102803,7 +103541,7 @@ type PurchaseHostReservationInput struct {
 	_ struct{} `type:"structure"`
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency
-	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	// of the request. For more information, see Ensuring Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
 	ClientToken *string `type:"string"`
 
 	// The currency in which the totalUpfrontPrice, LimitPrice, and totalHourlyPrice
@@ -102898,7 +103636,7 @@ type PurchaseHostReservationOutput struct {
 	_ struct{} `type:"structure"`
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency
-	// of the request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+	// of the request. For more information, see Ensuring Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
 	ClientToken *string `locationName:"clientToken" type:"string"`
 
 	// The currency in which the totalUpfrontPrice and totalHourlyPrice amounts
@@ -103372,6 +104110,12 @@ type RegisterImageInput struct {
 	BillingProducts []*string `locationName:"BillingProduct" locationNameList:"item" type:"list"`
 
 	// The block device mapping entries.
+	//
+	// If you create an AMI on an Outpost, then all backing snapshots must be on
+	// the same Outpost or in the Region of that Outpost. AMIs on an Outpost that
+	// include local snapshots can be used to launch instances on the same Outpost
+	// only. For more information, Amazon EBS local snapshots on Outposts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#ami)
+	// in the Amazon Elastic Compute Cloud User Guide.
 	BlockDeviceMappings []*BlockDeviceMapping `locationName:"BlockDeviceMapping" locationNameList:"BlockDeviceMapping" type:"list"`
 
 	// A description for your AMI.
@@ -106922,6 +107666,93 @@ func (s *ReservedInstancesOffering) SetUsagePrice(v float64) *ReservedInstancesO
 	return s
 }
 
+type ResetAddressAttributeInput struct {
+	_ struct{} `type:"structure"`
+
+	// [EC2-VPC] The allocation ID.
+	//
+	// AllocationId is a required field
+	AllocationId *string `type:"string" required:"true"`
+
+	// The attribute of the IP address.
+	//
+	// Attribute is a required field
+	Attribute *string `type:"string" required:"true" enum:"AddressAttributeName"`
+
+	// Checks whether you have the required permissions for the action, without
+	// actually making the request, and provides an error response. If you have
+	// the required permissions, the error response is DryRunOperation. Otherwise,
+	// it is UnauthorizedOperation.
+	DryRun *bool `type:"boolean"`
+}
+
+// String returns the string representation
+func (s ResetAddressAttributeInput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ResetAddressAttributeInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *ResetAddressAttributeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "ResetAddressAttributeInput"}
+	if s.AllocationId == nil {
+		invalidParams.Add(request.NewErrParamRequired("AllocationId"))
+	}
+	if s.Attribute == nil {
+		invalidParams.Add(request.NewErrParamRequired("Attribute"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetAllocationId sets the AllocationId field's value.
+func (s *ResetAddressAttributeInput) SetAllocationId(v string) *ResetAddressAttributeInput {
+	s.AllocationId = &v
+	return s
+}
+
+// SetAttribute sets the Attribute field's value.
+func (s *ResetAddressAttributeInput) SetAttribute(v string) *ResetAddressAttributeInput {
+	s.Attribute = &v
+	return s
+}
+
+// SetDryRun sets the DryRun field's value.
+func (s *ResetAddressAttributeInput) SetDryRun(v bool) *ResetAddressAttributeInput {
+	s.DryRun = &v
+	return s
+}
+
+type ResetAddressAttributeOutput struct {
+	_ struct{} `type:"structure"`
+
+	// Information about the IP address.
+	Address *AddressAttribute `locationName:"address" type:"structure"`
+}
+
+// String returns the string representation
+func (s ResetAddressAttributeOutput) String() string {
+	return awsutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ResetAddressAttributeOutput) GoString() string {
+	return s.String()
+}
+
+// SetAddress sets the Address field's value.
+func (s *ResetAddressAttributeOutput) SetAddress(v *AddressAttribute) *ResetAddressAttributeOutput {
+	s.Address = v
+	return s
+}
+
 type ResetEbsDefaultKmsKeyIdInput struct {
 	_ struct{} `type:"structure"`
 
@@ -108630,14 +109461,14 @@ type RunInstancesInput struct {
 
 	// The CPU options for the instance. For more information, see Optimizing CPU
 	// options (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	CpuOptions *CpuOptionsRequest `type:"structure"`
 
 	// The credit option for CPU usage of the burstable performance instance. Valid
 	// values are standard and unlimited. To change this attribute after launch,
 	// use ModifyInstanceCreditSpecification (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyInstanceCreditSpecification.html).
 	// For more information, see Burstable performance instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	//
 	// Default: standard (T2 instances) or unlimited (T3/T3a instances)
 	CreditSpecification *CreditSpecificationRequest `type:"structure"`
@@ -108669,7 +109500,7 @@ type RunInstancesInput struct {
 	// An elastic GPU to associate with the instance. An Elastic GPU is a GPU resource
 	// that you can attach to your Windows instance to accelerate the graphics performance
 	// of your applications. For more information, see Amazon EC2 Elastic GPUs (https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/elastic-graphics.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	ElasticGpuSpecification []*ElasticGpuSpecification `locationNameList:"item" type:"list"`
 
 	// An elastic inference accelerator to associate with the instance. Elastic
@@ -108688,7 +109519,7 @@ type RunInstancesInput struct {
 
 	// Indicates whether an instance is enabled for hibernation. For more information,
 	// see Hibernate your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	//
 	// You can't enable hibernation and AWS Nitro Enclaves on the same instance.
 	HibernationOptions *HibernationOptionsRequest `type:"structure"`
@@ -108713,7 +109544,7 @@ type RunInstancesInput struct {
 	InstanceMarketOptions *InstanceMarketOptionsRequest `type:"structure"`
 
 	// The instance type. For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	//
 	// Default: m1.small
 	InstanceType *string `type:"string" enum:"InstanceType"`
@@ -108741,7 +109572,7 @@ type RunInstancesInput struct {
 	//
 	// We recommend that you use PV-GRUB instead of kernels and RAM disks. For more
 	// information, see PV-GRUB (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	KernelId *string `type:"string"`
 
 	// The name of the key pair. You can create a key pair using CreateKeyPair (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateKeyPair.html)
@@ -108817,7 +109648,7 @@ type RunInstancesInput struct {
 	//
 	// We recommend that you use PV-GRUB instead of kernels and RAM disks. For more
 	// information, see PV-GRUB (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	RamdiskId *string `type:"string"`
 
 	// The IDs of the security groups. You can create a security group using CreateSecurityGroup
@@ -109784,8 +110615,7 @@ type ScheduledInstancesBlockDeviceMapping struct {
 	// launched.
 	Ebs *ScheduledInstancesEbs `type:"structure"`
 
-	// Suppresses the specified device included in the block device mapping of the
-	// AMI.
+	// To omit the device from the block device mapping, specify an empty string.
 	NoDevice *string `type:"string"`
 
 	// The virtual device name (ephemeralN). Instance store volumes are numbered
@@ -109849,10 +110679,11 @@ type ScheduledInstancesEbs struct {
 	// The number of I/O operations per second (IOPS) to provision for an io1 or
 	// io2 volume, with a maximum ratio of 50 IOPS/GiB for io1, and 500 IOPS/GiB
 	// for io2. Range is 100 to 64,000 IOPS for volumes in most Regions. Maximum
-	// IOPS of 64,000 is guaranteed only on Nitro-based instances (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
+	// IOPS of 64,000 is guaranteed only on instances built on the Nitro System
+	// (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
 	// Other instance families guarantee performance up to 32,000 IOPS. For more
-	// information, see Amazon EBS Volume Types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+	// in the Amazon EC2 User Guide.
 	//
 	// This parameter is valid only for Provisioned IOPS SSD (io1 and io2) volumes.
 	Iops *int64 `type:"integer"`
@@ -111379,6 +112210,11 @@ type Snapshot struct {
 	// key for the parent volume.
 	KmsKeyId *string `locationName:"kmsKeyId" type:"string"`
 
+	// The ARN of the AWS Outpost on which the snapshot is stored. For more information,
+	// see EBS Local Snapshot on Outposts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	OutpostArn *string `locationName:"outpostArn" type:"string"`
+
 	// The AWS owner alias, from an Amazon-maintained list (amazon). This is not
 	// the user-configured AWS account alias set using the IAM console.
 	OwnerAlias *string `locationName:"ownerAlias" type:"string"`
@@ -111449,6 +112285,12 @@ func (s *Snapshot) SetEncrypted(v bool) *Snapshot {
 // SetKmsKeyId sets the KmsKeyId field's value.
 func (s *Snapshot) SetKmsKeyId(v string) *Snapshot {
 	s.KmsKeyId = &v
+	return s
+}
+
+// SetOutpostArn sets the OutpostArn field's value.
+func (s *Snapshot) SetOutpostArn(v string) *Snapshot {
+	s.OutpostArn = &v
 	return s
 }
 
@@ -111682,6 +112524,11 @@ type SnapshotInfo struct {
 	// Indicates whether the snapshot is encrypted.
 	Encrypted *bool `locationName:"encrypted" type:"boolean"`
 
+	// The ARN of the AWS Outpost on which the snapshot is stored. For more information,
+	// see EBS Local Snapshot on Outposts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	OutpostArn *string `locationName:"outpostArn" type:"string"`
+
 	// Account id used when creating this snapshot.
 	OwnerId *string `locationName:"ownerId" type:"string"`
 
@@ -111727,6 +112574,12 @@ func (s *SnapshotInfo) SetDescription(v string) *SnapshotInfo {
 // SetEncrypted sets the Encrypted field's value.
 func (s *SnapshotInfo) SetEncrypted(v bool) *SnapshotInfo {
 	s.Encrypted = &v
+	return s
+}
+
+// SetOutpostArn sets the OutpostArn field's value.
+func (s *SnapshotInfo) SetOutpostArn(v string) *SnapshotInfo {
+	s.OutpostArn = &v
 	return s
 }
 
@@ -113020,8 +113873,8 @@ type SpotMarketOptions struct {
 	MaxPrice *string `type:"string"`
 
 	// The Spot Instance request type. For RunInstances (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances),
-	// persistent Spot Instance requests are only supported when InstanceInterruptionBehavior
-	// is set to either hibernate or stop.
+	// persistent Spot Instance requests are only supported when the instance interruption
+	// behavior is either hibernate or stop.
 	SpotInstanceType *string `type:"string" enum:"SpotInstanceType"`
 
 	// The end date of the request, in UTC format (YYYY-MM-DDTHH:MM:SSZ). Supported
@@ -113885,7 +114738,7 @@ type StopInstancesInput struct {
 	// Hibernates the instance if the instance was enabled for hibernation at launch.
 	// If the instance cannot hibernate successfully, a normal shutdown occurs.
 	// For more information, see Hibernate your instance (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// in the Amazon EC2 User Guide.
 	//
 	// Default: false
 	Hibernate *bool `type:"boolean"`
@@ -114505,7 +115358,7 @@ func (s *TagSpecification) SetTags(v []*Tag) *TagSpecification {
 // you're willing to pay is reached, the fleet stops launching instances even
 // if it hasn’t met the target capacity. The MaxTotalPrice parameters are
 // located in OnDemandOptions (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptions.html)
-// and SpotOptions (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions)
+// and SpotOptions (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions).
 type TargetCapacitySpecification struct {
 	_ struct{} `type:"structure"`
 
@@ -121084,6 +121937,18 @@ func ActivityStatus_Values() []string {
 		ActivityStatusPendingFulfillment,
 		ActivityStatusPendingTermination,
 		ActivityStatusFulfilled,
+	}
+}
+
+const (
+	// AddressAttributeNameDomainName is a AddressAttributeName enum value
+	AddressAttributeNameDomainName = "domain-name"
+)
+
+// AddressAttributeName_Values returns all elements of the AddressAttributeName enum
+func AddressAttributeName_Values() []string {
+	return []string{
+		AddressAttributeNameDomainName,
 	}
 }
 
