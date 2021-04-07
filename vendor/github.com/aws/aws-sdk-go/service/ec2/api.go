@@ -36732,11 +36732,24 @@ func (c *EC2) RegisterImageRequest(input *RegisterImageInput) (req *request.Requ
 // For Amazon EBS-backed instances, CreateImage creates and registers the AMI
 // in a single request, so you don't have to register the AMI yourself.
 //
-// You can also use RegisterImage to create an Amazon EBS-backed Linux AMI from
-// a snapshot of a root device volume. You specify the snapshot using the block
-// device mapping. For more information, see Launching a Linux instance from
-// a backup (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-launch-snapshot.html)
+// If needed, you can deregister an AMI at any time. Any modifications you make
+// to an AMI backed by an instance store volume invalidates its registration.
+// If you make changes to an image, deregister the previous image and register
+// the new image.
+//
+// Register a snapshot of a root device volume
+//
+// You can use RegisterImage to create an Amazon EBS-backed Linux AMI from a
+// snapshot of a root device volume. You specify the snapshot using a block
+// device mapping. You can't set the encryption state of the volume using the
+// block device mapping. If the snapshot is encrypted, or encryption by default
+// is enabled, the root volume of an instance launched from the AMI is encrypted.
+//
+// For more information, see Create a Linux AMI from a snapshot (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#creating-launching-ami-from-snapshot)
+// and Use encryption with EBS-backed AMIs (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIEncryption.html)
 // in the Amazon Elastic Compute Cloud User Guide.
+//
+// AWS Marketplace product codes
 //
 // If any snapshots have AWS Marketplace product codes, they are copied to the
 // new AMI.
@@ -36762,11 +36775,6 @@ func (c *EC2) RegisterImageRequest(input *RegisterImageInput) (req *request.Requ
 // how to obtain the platform details and billing information of an AMI, see
 // Obtaining billing information (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-billing-info.html)
 // in the Amazon Elastic Compute Cloud User Guide.
-//
-// If needed, you can deregister an AMI at any time. Any modifications you make
-// to an AMI backed by an instance store volume invalidates its registration.
-// If you make changes to an image, deregister the previous image and register
-// the new image.
 //
 // Returns awserr.Error for service API and SDK errors. Use runtime type assertions
 // with awserr.Error's Code and Message methods to get detailed information about
@@ -42770,8 +42778,10 @@ func (s *ApplySecurityGroupsToClientVpnTargetNetworkOutput) SetSecurityGroupIds(
 type AssignIpv6AddressesInput struct {
 	_ struct{} `type:"structure"`
 
-	// The number of IPv6 addresses to assign to the network interface. Amazon EC2
-	// automatically selects the IPv6 addresses from the subnet range. You can't
+	// The number of additional IPv6 addresses to assign to the network interface.
+	// The specified number of IPv6 addresses are assigned in addition to the existing
+	// IPv6 addresses that are already assigned to the network interface. Amazon
+	// EC2 automatically selects the IPv6 addresses from the subnet range. You can't
 	// use this option if specifying specific IPv6 addresses.
 	Ipv6AddressCount *int64 `locationName:"ipv6AddressCount" type:"integer"`
 
@@ -42829,7 +42839,8 @@ func (s *AssignIpv6AddressesInput) SetNetworkInterfaceId(v string) *AssignIpv6Ad
 type AssignIpv6AddressesOutput struct {
 	_ struct{} `type:"structure"`
 
-	// The IPv6 addresses assigned to the network interface.
+	// The new IPv6 addresses assigned to the network interface. Existing IPv6 addresses
+	// that were assigned to the network interface before the request are not included.
 	AssignedIpv6Addresses []*string `locationName:"assignedIpv6Addresses" locationNameList:"item" type:"list"`
 
 	// The ID of the network interface.
@@ -43007,10 +43018,10 @@ type AssociateAddressInput struct {
 	// it is UnauthorizedOperation.
 	DryRun *bool `locationName:"dryRun" type:"boolean"`
 
-	// The ID of the instance. This is required for EC2-Classic. For EC2-VPC, you
-	// can specify either the instance ID or the network interface ID, but not both.
-	// The operation fails if you specify an instance ID unless exactly one network
-	// interface is attached.
+	// The ID of the instance. The instance must have exactly one attached network
+	// interface. For EC2-VPC, you can specify either the instance ID or the network
+	// interface ID, but not both. For EC2-Classic, you must specify an instance
+	// ID and the instance must be in the running state.
 	InstanceId *string `type:"string"`
 
 	// [EC2-VPC] The ID of the network interface. If the instance has more than
@@ -43025,8 +43036,8 @@ type AssociateAddressInput struct {
 	// address is associated with the primary private IP address.
 	PrivateIpAddress *string `locationName:"privateIpAddress" type:"string"`
 
-	// The Elastic IP address to associate with the instance. This is required for
-	// EC2-Classic.
+	// [EC2-Classic] The Elastic IP address to associate with the instance. This
+	// is required for EC2-Classic.
 	PublicIp *string `type:"string"`
 }
 
@@ -43359,7 +43370,7 @@ type AssociateEnclaveCertificateIamRoleOutput struct {
 	CertificateS3BucketName *string `locationName:"certificateS3BucketName" type:"string"`
 
 	// The Amazon S3 object key where the certificate, certificate chain, and encrypted
-	// private key bundle are stored. The object key is formatted as follows: certificate_arn/role_arn.
+	// private key bundle are stored. The object key is formatted as follows: role_arn/certificate_arn.
 	CertificateS3ObjectKey *string `locationName:"certificateS3ObjectKey" type:"string"`
 
 	// The ID of the AWS KMS CMK used to encrypt the private key of the certificate.
@@ -43964,7 +43975,7 @@ type AssociatedRole struct {
 
 	// The key of the Amazon S3 object ey where the certificate, certificate chain,
 	// and encrypted private key bundle is stored. The object key is formated as
-	// follows: certificate_arn/role_arn.
+	// follows: role_arn/certificate_arn.
 	CertificateS3ObjectKey *string `locationName:"certificateS3ObjectKey" type:"string"`
 
 	// The ID of the KMS customer master key (CMK) used to encrypt the private key.
@@ -48688,8 +48699,8 @@ type CopyImageInput struct {
 	_ struct{} `type:"structure"`
 
 	// Unique, case-sensitive identifier you provide to ensure idempotency of the
-	// request. For more information, see How to Ensure Idempotency (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Run_Instance_Idempotency.html)
-	// in the Amazon Elastic Compute Cloud User Guide.
+	// request. For more information, see Ensuring idempotency (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html)
+	// in the Amazon EC2 API Reference.
 	ClientToken *string `type:"string"`
 
 	// A description for the new AMI in the destination Region.
@@ -51191,7 +51202,7 @@ type CreateInstanceExportTaskInput struct {
 	// maximum length is 255 characters.
 	Description *string `locationName:"description" type:"string"`
 
-	// The format and location for an instance export task.
+	// The format and location for an export instance task.
 	//
 	// ExportToS3Task is a required field
 	ExportToS3Task *ExportToS3TaskSpecification `locationName:"exportToS3" type:"structure" required:"true"`
@@ -51201,7 +51212,7 @@ type CreateInstanceExportTaskInput struct {
 	// InstanceId is a required field
 	InstanceId *string `locationName:"instanceId" type:"string" required:"true"`
 
-	// The tags to apply to the instance export task during creation.
+	// The tags to apply to the export instance task during creation.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 
 	// The target virtualization environment.
@@ -51272,7 +51283,7 @@ func (s *CreateInstanceExportTaskInput) SetTargetEnvironment(v string) *CreateIn
 type CreateInstanceExportTaskOutput struct {
 	_ struct{} `type:"structure"`
 
-	// Information about the instance export task.
+	// Information about the export instance task.
 	ExportTask *ExportTask `locationName:"exportTask" type:"structure"`
 }
 
@@ -56142,9 +56153,7 @@ type CreateVpcEndpointInput struct {
 	// true: enableDnsHostnames and enableDnsSupport. Use ModifyVpcAttribute to
 	// set the VPC attributes.
 	//
-	// Private DNS is not supported for Amazon S3 interface endpoints.
-	//
-	// Default: true for supported endpoints
+	// Default: true
 	PrivateDnsEnabled *bool `type:"boolean"`
 
 	// (Gateway endpoint) One or more route table IDs.
@@ -65865,9 +65874,9 @@ type DescribeImageAttributeInput struct {
 
 	// The AMI attribute.
 	//
-	// Note: Depending on your account privileges, the blockDeviceMapping attribute
-	// may return a Client.AuthFailure error. If this happens, use DescribeImages
-	// to get information about the block device mapping for the AMI.
+	// Note: The blockDeviceMapping attribute is deprecated. Using this attribute
+	// returns the Client.AuthFailure error. To get information about the block
+	// device mappings for an AMI, use the DescribeImages action.
 	//
 	// Attribute is a required field
 	Attribute *string `type:"string" required:"true" enum:"ImageAttributeName"`
@@ -65935,6 +65944,9 @@ type DescribeImageAttributeOutput struct {
 	// The block device mapping entries.
 	BlockDeviceMappings []*BlockDeviceMapping `locationName:"blockDeviceMapping" locationNameList:"item" type:"list"`
 
+	// Describes a value for a resource attribute that is a String.
+	BootMode *AttributeValue `locationName:"bootMode" type:"structure"`
+
 	// A description for the AMI.
 	Description *AttributeValue `locationName:"description" type:"structure"`
 
@@ -65971,6 +65983,12 @@ func (s DescribeImageAttributeOutput) GoString() string {
 // SetBlockDeviceMappings sets the BlockDeviceMappings field's value.
 func (s *DescribeImageAttributeOutput) SetBlockDeviceMappings(v []*BlockDeviceMapping) *DescribeImageAttributeOutput {
 	s.BlockDeviceMappings = v
+	return s
+}
+
+// SetBootMode sets the BootMode field's value.
+func (s *DescribeImageAttributeOutput) SetBootMode(v *AttributeValue) *DescribeImageAttributeOutput {
+	s.BootMode = v
 	return s
 }
 
@@ -66494,9 +66512,12 @@ type DescribeInstanceAttributeOutput struct {
 	// The device name of the root device volume (for example, /dev/sda1).
 	RootDeviceName *AttributeValue `locationName:"rootDeviceName" type:"structure"`
 
-	// Indicates whether source/destination checking is enabled. A value of true
-	// means that checking is enabled, and false means that checking is disabled.
-	// This value must be false for a NAT instance to perform NAT.
+	// Enable or disable source/destination checks, which ensure that the instance
+	// is either the source or the destination of any traffic that it receives.
+	// If the value is true, source/destination checks are enabled; otherwise, they
+	// are disabled. The default value is true. You must disable source/destination
+	// checks if the instance runs services such as network address translation,
+	// routing, or firewalls.
 	SourceDestCheck *AttributeBooleanValue `locationName:"sourceDestCheck" type:"structure"`
 
 	// Indicates whether enhanced networking with the Intel 82599 Virtual Function
@@ -67156,6 +67177,8 @@ type DescribeInstanceTypesInput struct {
 	//    * processor-info.sustained-clock-speed-in-ghz - The CPU clock speed, in
 	//    GHz.
 	//
+	//    * supported-boot-mode - The boot mode (legacy-bios | uefi).
+	//
 	//    * supported-root-device-type - The root device type (ebs | instance-store).
 	//
 	//    * supported-usage-class - The usage class (on-demand | spot).
@@ -67464,6 +67487,8 @@ type DescribeInstancesInput struct {
 	//    * network-interface.subnet-id - The ID of the subnet for the network interface.
 	//
 	//    * network-interface.vpc-id - The ID of the VPC for the network interface.
+	//
+	//    * outpost-arn - The Amazon Resource Name (ARN) of the Outpost.
 	//
 	//    * owner-id - The AWS account ID of the instance owner.
 	//
@@ -70078,8 +70103,8 @@ type DescribeNetworkInterfacesInput struct {
 	//
 	//    * private-dns-name - The private DNS name of the network interface (IPv4).
 	//
-	//    * requester-id - The ID of the entity that launched the instance on your
-	//    behalf (for example, AWS Management Console, Auto Scaling, and so on).
+	//    * requester-id - The alias or AWS account ID of the principal or service
+	//    that created the network interface.
 	//
 	//    * requester-managed - Indicates whether the network interface is being
 	//    managed by an AWS service (for example, AWS Management Console, Auto Scaling,
@@ -71824,7 +71849,7 @@ type DescribeSecurityGroupsInput struct {
 	//    been referenced in an outbound security group rule.
 	//
 	//    * egress.ip-permission.group-name - The name of a security group that
-	//    has been referenced in an outbound security group rule.
+	//    is referenced in an outbound security group rule.
 	//
 	//    * egress.ip-permission.ipv6-cidr - An IPv6 CIDR block for an outbound
 	//    security group rule.
@@ -71833,7 +71858,7 @@ type DescribeSecurityGroupsInput struct {
 	//    a security group rule allows outbound access.
 	//
 	//    * egress.ip-permission.protocol - The IP protocol for an outbound security
-	//    group rule (tcp | udp | icmp or a protocol number).
+	//    group rule (tcp | udp | icmp, a protocol number, or -1 for all protocols).
 	//
 	//    * egress.ip-permission.to-port - For an outbound rule, the end of port
 	//    range for the TCP and UDP protocols, or an ICMP code.
@@ -71854,8 +71879,8 @@ type DescribeSecurityGroupsInput struct {
 	//    * ip-permission.group-id - The ID of a security group that has been referenced
 	//    in an inbound security group rule.
 	//
-	//    * ip-permission.group-name - The name of a security group that has been
-	//    referenced in an inbound security group rule.
+	//    * ip-permission.group-name - The name of a security group that is referenced
+	//    in an inbound security group rule.
 	//
 	//    * ip-permission.ipv6-cidr - An IPv6 CIDR block for an inbound security
 	//    group rule.
@@ -71864,7 +71889,7 @@ type DescribeSecurityGroupsInput struct {
 	//    security group rule allows inbound access.
 	//
 	//    * ip-permission.protocol - The IP protocol for an inbound security group
-	//    rule (tcp | udp | icmp or a protocol number).
+	//    rule (tcp | udp | icmp, a protocol number, or -1 for all protocols).
 	//
 	//    * ip-permission.to-port - For an inbound rule, the end of port range for
 	//    the TCP and UDP protocols, or an ICMP code.
@@ -76044,6 +76069,8 @@ type DescribeVpcEndpointServicesInput struct {
 	// One or more filters.
 	//
 	//    * service-name - The name of the service.
+	//
+	//    * service-type - The type of service (Interface | Gateway).
 	//
 	//    * tag:<key> - The key/value combination of a tag assigned to the resource.
 	//    Use the tag key in the filter name and the tag value as the filter value.
@@ -81236,7 +81263,7 @@ type ExportImageInput struct {
 	// S3ExportLocation is a required field
 	S3ExportLocation *ExportTaskS3LocationRequest `type:"structure" required:"true"`
 
-	// The tags to apply to the image being exported.
+	// The tags to apply to the export image task during creation.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 }
 
@@ -81354,7 +81381,7 @@ type ExportImageOutput struct {
 	// The status message for the export image task.
 	StatusMessage *string `locationName:"statusMessage" type:"string"`
 
-	// Any tags assigned to the image being exported.
+	// Any tags assigned to the export image task.
 	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
 }
 
@@ -81454,7 +81481,7 @@ type ExportImageTask struct {
 	// The status message for the export image task.
 	StatusMessage *string `locationName:"statusMessage" type:"string"`
 
-	// Any tags assigned to the image being exported.
+	// Any tags assigned to the export image task.
 	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
 }
 
@@ -81516,7 +81543,7 @@ func (s *ExportImageTask) SetTags(v []*Tag) *ExportImageTask {
 	return s
 }
 
-// Describes an instance export task.
+// Describes an export instance task.
 type ExportTask struct {
 	_ struct{} `type:"structure"`
 
@@ -81675,7 +81702,7 @@ func (s *ExportTaskS3LocationRequest) SetS3Prefix(v string) *ExportTaskS3Locatio
 	return s
 }
 
-// Describes the format and location for an instance export task.
+// Describes the format and location for the export task.
 type ExportToS3Task struct {
 	_ struct{} `type:"structure"`
 
@@ -81728,7 +81755,7 @@ func (s *ExportToS3Task) SetS3Key(v string) *ExportToS3Task {
 	return s
 }
 
-// Describes an instance export task.
+// Describes an export instance task.
 type ExportToS3TaskSpecification struct {
 	_ struct{} `type:"structure"`
 
@@ -82005,29 +82032,7 @@ func (s *FederatedAuthenticationRequest) SetSelfServiceSAMLProviderArn(v string)
 
 // A filter name and value pair that is used to return a more specific list
 // of results from a describe operation. Filters can be used to match a set
-// of resources by specific criteria, such as tags, attributes, or IDs. The
-// filters supported by a describe operation are documented with the describe
-// operation. For example:
-//
-//    * DescribeAvailabilityZones
-//
-//    * DescribeImages
-//
-//    * DescribeInstances
-//
-//    * DescribeKeyPairs
-//
-//    * DescribeSecurityGroups
-//
-//    * DescribeSnapshots
-//
-//    * DescribeSubnets
-//
-//    * DescribeTags
-//
-//    * DescribeVolumes
-//
-//    * DescribeVpcs
+// of resources by specific criteria, such as tags, attributes, or IDs.
 type Filter struct {
 	_ struct{} `type:"structure"`
 
@@ -82329,6 +82334,9 @@ type FleetLaunchTemplateConfigRequest struct {
 
 	// Any parameters that you specify override the same parameters in the launch
 	// template.
+	//
+	// For fleets of type request and maintain, a maximum of 300 items is allowed
+	// across all launch templates.
 	Overrides []*FleetLaunchTemplateOverridesRequest `locationNameList:"item" type:"list"`
 }
 
@@ -82385,12 +82393,21 @@ type FleetLaunchTemplateOverrides struct {
 	// The location where the instance launched, if applicable.
 	Placement *PlacementResponse `locationName:"placement" type:"structure"`
 
-	// The priority for the launch template override. If AllocationStrategy is set
-	// to prioritized, EC2 Fleet uses priority to determine which launch template
-	// override to use first in fulfilling On-Demand capacity. The highest priority
-	// is launched first. Valid values are whole numbers starting at 0. The lower
-	// the number, the higher the priority. If no number is set, the override has
-	// the lowest priority.
+	// The priority for the launch template override. The highest priority is launched
+	// first.
+	//
+	// If the On-Demand AllocationStrategy is set to prioritized, EC2 Fleet uses
+	// priority to determine which launch template override to use first in fulfilling
+	// On-Demand capacity.
+	//
+	// If the Spot AllocationStrategy is set to capacity-optimized-prioritized,
+	// EC2 Fleet uses priority on a best-effort basis to determine which launch
+	// template override to use first in fulfilling Spot capacity, but optimizes
+	// for capacity first.
+	//
+	// Valid values are whole numbers starting at 0. The lower the number, the higher
+	// the priority. If no number is set, the override has the lowest priority.
+	// You can set the same priority for different launch template overrides.
 	Priority *float64 `locationName:"priority" type:"double"`
 
 	// The ID of the subnet in which to launch the instances.
@@ -82468,12 +82485,21 @@ type FleetLaunchTemplateOverridesRequest struct {
 	// The location where the instance launched, if applicable.
 	Placement *Placement `type:"structure"`
 
-	// The priority for the launch template override. If AllocationStrategy is set
-	// to prioritized, EC2 Fleet uses priority to determine which launch template
-	// override to use first in fulfilling On-Demand capacity. The highest priority
-	// is launched first. Valid values are whole numbers starting at 0. The lower
-	// the number, the higher the priority. If no number is set, the launch template
-	// override has the lowest priority.
+	// The priority for the launch template override. The highest priority is launched
+	// first.
+	//
+	// If the On-Demand AllocationStrategy is set to prioritized, EC2 Fleet uses
+	// priority to determine which launch template override to use first in fulfilling
+	// On-Demand capacity.
+	//
+	// If the Spot AllocationStrategy is set to capacity-optimized-prioritized,
+	// EC2 Fleet uses priority on a best-effort basis to determine which launch
+	// template override to use first in fulfilling Spot capacity, but optimizes
+	// for capacity first.
+	//
+	// Valid values are whole numbers starting at 0. The lower the number, the higher
+	// the priority. If no number is set, the launch template override has the lowest
+	// priority. You can set the same priority for different launch template overrides.
 	Priority *float64 `type:"double"`
 
 	// The IDs of the subnets in which to launch the instances. Separate multiple
@@ -86585,6 +86611,10 @@ type Image struct {
 	// Any block device mapping entries.
 	BlockDeviceMappings []*BlockDeviceMapping `locationName:"blockDeviceMapping" locationNameList:"item" type:"list"`
 
+	// The boot mode of the image. For more information, see Boot modes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	BootMode *string `locationName:"bootMode" type:"string" enum:"BootModeValues"`
+
 	// The date and time the image was created.
 	CreationDate *string `locationName:"creationDate" type:"string"`
 
@@ -86692,6 +86722,12 @@ func (s *Image) SetArchitecture(v string) *Image {
 // SetBlockDeviceMappings sets the BlockDeviceMappings field's value.
 func (s *Image) SetBlockDeviceMappings(v []*BlockDeviceMapping) *Image {
 	s.BlockDeviceMappings = v
+	return s
+}
+
+// SetBootMode sets the BootMode field's value.
+func (s *Image) SetBootMode(v string) *Image {
+	s.BootMode = &v
 	return s
 }
 
@@ -86851,7 +86887,7 @@ type ImageDiskContainer struct {
 
 	// The format of the disk image being imported.
 	//
-	// Valid values: OVA | VHD | VHDX |VMDK
+	// Valid values: OVA | VHD | VHDX | VMDK | RAW
 	Format *string `type:"string"`
 
 	// The ID of the EBS snapshot to be used for importing the snapshot.
@@ -87094,7 +87130,7 @@ type ImportImageInput struct {
 	// The name of the role to use when not using the default role, 'vmimport'.
 	RoleName *string `type:"string"`
 
-	// The tags to apply to the image being imported.
+	// The tags to apply to the import image task during creation.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 }
 
@@ -87286,7 +87322,7 @@ type ImportImageOutput struct {
 	// A detailed status message of the import task.
 	StatusMessage *string `locationName:"statusMessage" type:"string"`
 
-	// Any tags assigned to the image being imported.
+	// Any tags assigned to the import image task.
 	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
 }
 
@@ -88091,7 +88127,7 @@ type ImportSnapshotInput struct {
 	// The name of the role to use when not using the default role, 'vmimport'.
 	RoleName *string `type:"string"`
 
-	// The tags to apply to the snapshot being imported.
+	// The tags to apply to the import snapshot task during creation.
 	TagSpecifications []*TagSpecification `locationName:"TagSpecification" locationNameList:"item" type:"list"`
 }
 
@@ -88171,7 +88207,7 @@ type ImportSnapshotOutput struct {
 	// Information about the import snapshot task.
 	SnapshotTaskDetail *SnapshotTaskDetail `locationName:"snapshotTaskDetail" type:"structure"`
 
-	// Any tags assigned to the snapshot being imported.
+	// Any tags assigned to the import snapshot task.
 	Tags []*Tag `locationName:"tagSet" locationNameList:"item" type:"list"`
 }
 
@@ -88520,6 +88556,10 @@ type Instance struct {
 	// Any block device mapping entries for the instance.
 	BlockDeviceMappings []*InstanceBlockDeviceMapping `locationName:"blockDeviceMapping" locationNameList:"item" type:"list"`
 
+	// The boot mode of the instance. For more information, see Boot modes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
+	// in the Amazon EC2 User Guide.
+	BootMode *string `locationName:"bootMode" type:"string" enum:"BootModeValues"`
+
 	// The ID of the Capacity Reservation.
 	CapacityReservationId *string `locationName:"capacityReservationId" type:"string"`
 
@@ -88645,12 +88685,7 @@ type Instance struct {
 	// The security groups for the instance.
 	SecurityGroups []*GroupIdentifier `locationName:"groupSet" locationNameList:"item" type:"list"`
 
-	// Specifies whether to enable an instance launched in a VPC to perform NAT.
-	// This controls whether source/destination checking is enabled on the instance.
-	// A value of true means that checking is enabled, and false means that checking
-	// is disabled. The value must be false for the instance to perform NAT. For
-	// more information, see NAT instances (https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_NAT_Instance.html)
-	// in the Amazon VPC User Guide.
+	// Indicates whether source/destination checking is enabled.
 	SourceDestCheck *bool `locationName:"sourceDestCheck" type:"boolean"`
 
 	// If the request is a Spot Instance request, the ID of the request.
@@ -88707,6 +88742,12 @@ func (s *Instance) SetArchitecture(v string) *Instance {
 // SetBlockDeviceMappings sets the BlockDeviceMappings field's value.
 func (s *Instance) SetBlockDeviceMappings(v []*InstanceBlockDeviceMapping) *Instance {
 	s.BlockDeviceMappings = v
+	return s
+}
+
+// SetBootMode sets the BootMode field's value.
+func (s *Instance) SetBootMode(v string) *Instance {
+	s.BootMode = &v
 	return s
 }
 
@@ -90570,6 +90611,10 @@ type InstanceTypeInfo struct {
 	// Describes the processor.
 	ProcessorInfo *ProcessorInfo `locationName:"processorInfo" type:"structure"`
 
+	// The supported boot modes. For more information, see Boot modes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
+	// in the Amazon EC2 User Guide.
+	SupportedBootModes []*string `locationName:"supportedBootModes" locationNameList:"item" type:"list"`
+
 	// The supported root device types.
 	SupportedRootDeviceTypes []*string `locationName:"supportedRootDeviceTypes" locationNameList:"item" type:"list"`
 
@@ -90704,6 +90749,12 @@ func (s *InstanceTypeInfo) SetPlacementGroupInfo(v *PlacementGroupInfo) *Instanc
 // SetProcessorInfo sets the ProcessorInfo field's value.
 func (s *InstanceTypeInfo) SetProcessorInfo(v *ProcessorInfo) *InstanceTypeInfo {
 	s.ProcessorInfo = v
+	return s
+}
+
+// SetSupportedBootModes sets the SupportedBootModes field's value.
+func (s *InstanceTypeInfo) SetSupportedBootModes(v []*string) *InstanceTypeInfo {
+	s.SupportedBootModes = v
 	return s
 }
 
@@ -91606,8 +91657,7 @@ type LaunchTemplateBlockDeviceMapping struct {
 	// Information about the block device for an EBS volume.
 	Ebs *LaunchTemplateEbsBlockDevice `locationName:"ebs" type:"structure"`
 
-	// Suppresses the specified device included in the block device mapping of the
-	// AMI.
+	// To omit the device from the block device mapping, specify an empty string.
 	NoDevice *string `locationName:"noDevice" type:"string"`
 
 	// The virtual device name (ephemeralN).
@@ -91659,8 +91709,7 @@ type LaunchTemplateBlockDeviceMappingRequest struct {
 	// launched.
 	Ebs *LaunchTemplateEbsBlockDeviceRequest `type:"structure"`
 
-	// Suppresses the specified device included in the block device mapping of the
-	// AMI.
+	// To omit the device from the block device mapping, specify an empty string.
 	NoDevice *string `type:"string"`
 
 	// The virtual device name (ephemeralN). Instance store volumes are numbered
@@ -92025,9 +92074,8 @@ type LaunchTemplateEbsBlockDeviceRequest struct {
 	// on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
 	// Other instance families guarantee performance up to 32,000 IOPS.
 	//
-	// This parameter is required for io1 and io2 volumes. The default for gp3 volumes
-	// is 3,000 IOPS. This parameter is not supported for gp2, st1, sc1, or standard
-	// volumes.
+	// This parameter is supported for io1, io2, and gp3 volumes only. This parameter
+	// is not supported for gp2, st1, sc1, or standard volumes.
 	Iops *int64 `type:"integer"`
 
 	// The ARN of the symmetric AWS Key Management Service (AWS KMS) CMK used for
@@ -92043,11 +92091,8 @@ type LaunchTemplateEbsBlockDeviceRequest struct {
 	Throughput *int64 `type:"integer"`
 
 	// The size of the volume, in GiBs. You must specify either a snapshot ID or
-	// a volume size. If you specify a snapshot, the default is the snapshot size.
-	// You can specify a volume size that is equal to or larger than the snapshot
-	// size.
-	//
-	// The following are the supported volumes sizes for each volume type:
+	// a volume size. The following are the supported volumes sizes for each volume
+	// type:
 	//
 	//    * gp2 and gp3: 1-16,384
 	//
@@ -92058,8 +92103,7 @@ type LaunchTemplateEbsBlockDeviceRequest struct {
 	//    * standard: 1-1,024
 	VolumeSize *int64 `type:"integer"`
 
-	// The volume type. The default is gp2. For more information, see Amazon EBS
-	// volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+	// The volume type. For more information, see Amazon EBS volume types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
 	// in the Amazon Elastic Compute Cloud User Guide.
 	VolumeType *string `type:"string" enum:"VolumeType"`
 }
@@ -92972,12 +93016,21 @@ type LaunchTemplateOverrides struct {
 	// The instance type.
 	InstanceType *string `locationName:"instanceType" type:"string" enum:"InstanceType"`
 
-	// The priority for the launch template override. If OnDemandAllocationStrategy
-	// is set to prioritized, Spot Fleet uses priority to determine which launch
-	// template override to use first in fulfilling On-Demand capacity. The highest
-	// priority is launched first. Valid values are whole numbers starting at 0.
-	// The lower the number, the higher the priority. If no number is set, the launch
-	// template override has the lowest priority.
+	// The priority for the launch template override. The highest priority is launched
+	// first.
+	//
+	// If OnDemandAllocationStrategy is set to prioritized, Spot Fleet uses priority
+	// to determine which launch template override to use first in fulfilling On-Demand
+	// capacity.
+	//
+	// If the Spot AllocationStrategy is set to capacityOptimizedPrioritized, Spot
+	// Fleet uses priority on a best-effort basis to determine which launch template
+	// override to use first in fulfilling Spot capacity, but optimizes for capacity
+	// first.
+	//
+	// Valid values are whole numbers starting at 0. The lower the number, the higher
+	// the priority. If no number is set, the launch template override has the lowest
+	// priority. You can set the same priority for different launch template overrides.
 	Priority *float64 `locationName:"priority" type:"double"`
 
 	// The maximum price per unit hour that you are willing to pay for a Spot Instance.
@@ -95906,9 +95959,12 @@ type ModifyInstanceAttributeInput struct {
 	// PV-GRUB (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html).
 	Ramdisk *AttributeValue `locationName:"ramdisk" type:"structure"`
 
-	// Specifies whether source/destination checking is enabled. A value of true
-	// means that checking is enabled, and false means that checking is disabled.
-	// This value must be false for a NAT instance to perform NAT.
+	// Enable or disable source/destination checks, which ensure that the instance
+	// is either the source or the destination of any traffic that it receives.
+	// If the value is true, source/destination checks are enabled; otherwise, they
+	// are disabled. The default value is true. You must disable source/destination
+	// checks if the instance runs services such as network address translation,
+	// routing, or firewalls.
 	SourceDestCheck *AttributeBooleanValue `type:"structure"`
 
 	// Set to simple to enable enhanced networking with the Intel 82599 Virtual
@@ -98630,8 +98686,6 @@ type ModifyVpcEndpointInput struct {
 
 	// (Interface endpoint) Indicates whether a private hosted zone is associated
 	// with the VPC.
-	//
-	// Private DNS is not supported for Amazon S3 interface endpoints.
 	PrivateDnsEnabled *bool `type:"boolean"`
 
 	// (Gateway endpoint) One or more route table IDs to disassociate from the endpoint.
@@ -100920,8 +100974,8 @@ type NetworkInterface struct {
 	// The private IPv4 addresses associated with the network interface.
 	PrivateIpAddresses []*NetworkInterfacePrivateIpAddress `locationName:"privateIpAddressesSet" locationNameList:"item" type:"list"`
 
-	// The ID of the entity that launched the instance on your behalf (for example,
-	// AWS Management Console or Auto Scaling).
+	// The alias or AWS account ID of the principal or service that created the
+	// network interface.
 	RequesterId *string `locationName:"requesterId" type:"string"`
 
 	// Indicates whether the network interface is being managed by AWS.
@@ -104111,12 +104165,19 @@ type RegisterImageInput struct {
 
 	// The block device mapping entries.
 	//
+	// If you specify an EBS volume using the ID of an EBS snapshot, you can't specify
+	// the encryption state of the volume.
+	//
 	// If you create an AMI on an Outpost, then all backing snapshots must be on
 	// the same Outpost or in the Region of that Outpost. AMIs on an Outpost that
 	// include local snapshots can be used to launch instances on the same Outpost
 	// only. For more information, Amazon EBS local snapshots on Outposts (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshots-outposts.html#ami)
 	// in the Amazon Elastic Compute Cloud User Guide.
 	BlockDeviceMappings []*BlockDeviceMapping `locationName:"BlockDeviceMapping" locationNameList:"BlockDeviceMapping" type:"list"`
+
+	// The boot mode of the AMI. For more information, see Boot modes (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
+	// in the Amazon Elastic Compute Cloud User Guide.
+	BootMode *string `type:"string" enum:"BootModeValues"`
 
 	// A description for your AMI.
 	Description *string `locationName:"description" type:"string"`
@@ -104212,6 +104273,12 @@ func (s *RegisterImageInput) SetBillingProducts(v []*string) *RegisterImageInput
 // SetBlockDeviceMappings sets the BlockDeviceMappings field's value.
 func (s *RegisterImageInput) SetBlockDeviceMappings(v []*BlockDeviceMapping) *RegisterImageInput {
 	s.BlockDeviceMappings = v
+	return s
+}
+
+// SetBootMode sets the BootMode field's value.
+func (s *RegisterImageInput) SetBootMode(v string) *RegisterImageInput {
+	s.BootMode = &v
 	return s
 }
 
@@ -106033,7 +106100,7 @@ type RequestLaunchTemplateData struct {
 	// in the Amazon Elastic Compute Cloud User Guide.
 	HibernationOptions *LaunchTemplateHibernationOptionsRequest `type:"structure"`
 
-	// The IAM instance profile.
+	// The name or Amazon Resource Name (ARN) of an IAM instance profile.
 	IamInstanceProfile *LaunchTemplateIamInstanceProfileSpecificationRequest `type:"structure"`
 
 	// The ID of the AMI.
@@ -109524,7 +109591,7 @@ type RunInstancesInput struct {
 	// You can't enable hibernation and AWS Nitro Enclaves on the same instance.
 	HibernationOptions *HibernationOptionsRequest `type:"structure"`
 
-	// The IAM instance profile.
+	// The name or Amazon Resource Name (ARN) of an IAM instance profile.
 	IamInstanceProfile *IamInstanceProfileSpecification `locationName:"iamInstanceProfile" type:"structure"`
 
 	// The ID of the AMI. An AMI ID is required to launch an instance and must be
@@ -112468,7 +112535,7 @@ type SnapshotDiskContainer struct {
 
 	// The format of the disk image being imported.
 	//
-	// Valid values: VHD | VMDK
+	// Valid values: VHD | VMDK | RAW
 	Format *string `type:"string"`
 
 	// The URL to the Amazon S3-based disk image being imported. It can either be
@@ -113165,9 +113232,16 @@ type SpotFleetRequestConfigData struct {
 	// If the allocation strategy is diversified, Spot Fleet launches instances
 	// from all the Spot Instance pools that you specify.
 	//
-	// If the allocation strategy is capacityOptimized, Spot Fleet launches instances
-	// from Spot Instance pools with optimal capacity for the number of instances
-	// that are launching.
+	// If the allocation strategy is capacityOptimized (recommended), Spot Fleet
+	// launches instances from Spot Instance pools with optimal capacity for the
+	// number of instances that are launching. To give certain instance types a
+	// higher chance of launching first, use capacityOptimizedPrioritized. Set a
+	// priority for each instance type by using the Priority parameter for LaunchTemplateOverrides.
+	// You can assign the same priority to different LaunchTemplateOverrides. EC2
+	// implements the priorities on a best-effort basis, but optimizes for capacity
+	// first. capacityOptimizedPrioritized is supported only if your Spot Fleet
+	// uses a launch template. Note that if the OnDemandAllocationStrategy is set
+	// to prioritized, the same priority is applied when fulfilling On-Demand capacity.
 	AllocationStrategy *string `locationName:"allocationStrategy" type:"string" enum:"AllocationStrategy"`
 
 	// A unique, case-sensitive identifier that you provide to ensure the idempotency
@@ -113943,9 +114017,16 @@ type SpotOptions struct {
 	// If the allocation strategy is diversified, EC2 Fleet launches instances from
 	// all of the Spot Instance pools that you specify.
 	//
-	// If the allocation strategy is capacity-optimized, EC2 Fleet launches instances
-	// from Spot Instance pools with optimal capacity for the number of instances
-	// that are launching.
+	// If the allocation strategy is capacity-optimized (recommended), EC2 Fleet
+	// launches instances from Spot Instance pools with optimal capacity for the
+	// number of instances that are launching. To give certain instance types a
+	// higher chance of launching first, use capacity-optimized-prioritized. Set
+	// a priority for each instance type by using the Priority parameter for LaunchTemplateOverrides.
+	// You can assign the same priority to different LaunchTemplateOverrides. EC2
+	// implements the priorities on a best-effort basis, but optimizes for capacity
+	// first. capacity-optimized-prioritized is supported only if your fleet uses
+	// a launch template. Note that if the On-Demand AllocationStrategy is set to
+	// prioritized, the same priority is applied when fulfilling On-Demand capacity.
 	AllocationStrategy *string `locationName:"allocationStrategy" type:"string" enum:"SpotAllocationStrategy"`
 
 	// The behavior when a Spot Instance is interrupted. The default is terminate.
@@ -114049,9 +114130,16 @@ type SpotOptionsRequest struct {
 	// If the allocation strategy is diversified, EC2 Fleet launches instances from
 	// all of the Spot Instance pools that you specify.
 	//
-	// If the allocation strategy is capacity-optimized, EC2 Fleet launches instances
-	// from Spot Instance pools with optimal capacity for the number of instances
-	// that are launching.
+	// If the allocation strategy is capacity-optimized (recommended), EC2 Fleet
+	// launches instances from Spot Instance pools with optimal capacity for the
+	// number of instances that are launching. To give certain instance types a
+	// higher chance of launching first, use capacity-optimized-prioritized. Set
+	// a priority for each instance type by using the Priority parameter for LaunchTemplateOverrides.
+	// You can assign the same priority to different LaunchTemplateOverrides. EC2
+	// implements the priorities on a best-effort basis, but optimizes for capacity
+	// first. capacity-optimized-prioritized is supported only if your fleet uses
+	// a launch template. Note that if the On-Demand AllocationStrategy is set to
+	// prioritized, the same priority is applied when fulfilling On-Demand capacity.
 	AllocationStrategy *string `type:"string" enum:"SpotAllocationStrategy"`
 
 	// The behavior when a Spot Instance is interrupted. The default is terminate.
@@ -122009,6 +122097,9 @@ const (
 
 	// AllocationStrategyCapacityOptimized is a AllocationStrategy enum value
 	AllocationStrategyCapacityOptimized = "capacityOptimized"
+
+	// AllocationStrategyCapacityOptimizedPrioritized is a AllocationStrategy enum value
+	AllocationStrategyCapacityOptimizedPrioritized = "capacityOptimizedPrioritized"
 )
 
 // AllocationStrategy_Values returns all elements of the AllocationStrategy enum
@@ -122017,6 +122108,7 @@ func AllocationStrategy_Values() []string {
 		AllocationStrategyLowestPrice,
 		AllocationStrategyDiversified,
 		AllocationStrategyCapacityOptimized,
+		AllocationStrategyCapacityOptimizedPrioritized,
 	}
 }
 
@@ -122317,6 +122409,38 @@ func BgpStatus_Values() []string {
 	return []string{
 		BgpStatusUp,
 		BgpStatusDown,
+	}
+}
+
+const (
+	// BootModeTypeLegacyBios is a BootModeType enum value
+	BootModeTypeLegacyBios = "legacy-bios"
+
+	// BootModeTypeUefi is a BootModeType enum value
+	BootModeTypeUefi = "uefi"
+)
+
+// BootModeType_Values returns all elements of the BootModeType enum
+func BootModeType_Values() []string {
+	return []string{
+		BootModeTypeLegacyBios,
+		BootModeTypeUefi,
+	}
+}
+
+const (
+	// BootModeValuesLegacyBios is a BootModeValues enum value
+	BootModeValuesLegacyBios = "legacy-bios"
+
+	// BootModeValuesUefi is a BootModeValues enum value
+	BootModeValuesUefi = "uefi"
+)
+
+// BootModeValues_Values returns all elements of the BootModeValues enum
+func BootModeValues_Values() []string {
+	return []string{
+		BootModeValuesLegacyBios,
+		BootModeValuesUefi,
 	}
 }
 
@@ -123673,6 +123797,9 @@ const (
 
 	// ImageAttributeNameSriovNetSupport is a ImageAttributeName enum value
 	ImageAttributeNameSriovNetSupport = "sriovNetSupport"
+
+	// ImageAttributeNameBootMode is a ImageAttributeName enum value
+	ImageAttributeNameBootMode = "bootMode"
 )
 
 // ImageAttributeName_Values returns all elements of the ImageAttributeName enum
@@ -123685,6 +123812,7 @@ func ImageAttributeName_Values() []string {
 		ImageAttributeNameProductCodes,
 		ImageAttributeNameBlockDeviceMapping,
 		ImageAttributeNameSriovNetSupport,
+		ImageAttributeNameBootMode,
 	}
 }
 
@@ -125127,6 +125255,33 @@ const (
 
 	// InstanceTypeMac1Metal is a InstanceType enum value
 	InstanceTypeMac1Metal = "mac1.metal"
+
+	// InstanceTypeX2gdMedium is a InstanceType enum value
+	InstanceTypeX2gdMedium = "x2gd.medium"
+
+	// InstanceTypeX2gdLarge is a InstanceType enum value
+	InstanceTypeX2gdLarge = "x2gd.large"
+
+	// InstanceTypeX2gdXlarge is a InstanceType enum value
+	InstanceTypeX2gdXlarge = "x2gd.xlarge"
+
+	// InstanceTypeX2gd2xlarge is a InstanceType enum value
+	InstanceTypeX2gd2xlarge = "x2gd.2xlarge"
+
+	// InstanceTypeX2gd4xlarge is a InstanceType enum value
+	InstanceTypeX2gd4xlarge = "x2gd.4xlarge"
+
+	// InstanceTypeX2gd8xlarge is a InstanceType enum value
+	InstanceTypeX2gd8xlarge = "x2gd.8xlarge"
+
+	// InstanceTypeX2gd12xlarge is a InstanceType enum value
+	InstanceTypeX2gd12xlarge = "x2gd.12xlarge"
+
+	// InstanceTypeX2gd16xlarge is a InstanceType enum value
+	InstanceTypeX2gd16xlarge = "x2gd.16xlarge"
+
+	// InstanceTypeX2gdMetal is a InstanceType enum value
+	InstanceTypeX2gdMetal = "x2gd.metal"
 )
 
 // InstanceType_Values returns all elements of the InstanceType enum
@@ -125521,6 +125676,15 @@ func InstanceType_Values() []string {
 		InstanceTypeM6gd12xlarge,
 		InstanceTypeM6gd16xlarge,
 		InstanceTypeMac1Metal,
+		InstanceTypeX2gdMedium,
+		InstanceTypeX2gdLarge,
+		InstanceTypeX2gdXlarge,
+		InstanceTypeX2gd2xlarge,
+		InstanceTypeX2gd4xlarge,
+		InstanceTypeX2gd8xlarge,
+		InstanceTypeX2gd12xlarge,
+		InstanceTypeX2gd16xlarge,
+		InstanceTypeX2gdMetal,
 	}
 }
 
@@ -126957,6 +127121,9 @@ const (
 
 	// SpotAllocationStrategyCapacityOptimized is a SpotAllocationStrategy enum value
 	SpotAllocationStrategyCapacityOptimized = "capacity-optimized"
+
+	// SpotAllocationStrategyCapacityOptimizedPrioritized is a SpotAllocationStrategy enum value
+	SpotAllocationStrategyCapacityOptimizedPrioritized = "capacity-optimized-prioritized"
 )
 
 // SpotAllocationStrategy_Values returns all elements of the SpotAllocationStrategy enum
@@ -126965,6 +127132,7 @@ func SpotAllocationStrategy_Values() []string {
 		SpotAllocationStrategyLowestPrice,
 		SpotAllocationStrategyDiversified,
 		SpotAllocationStrategyCapacityOptimized,
+		SpotAllocationStrategyCapacityOptimizedPrioritized,
 	}
 }
 
